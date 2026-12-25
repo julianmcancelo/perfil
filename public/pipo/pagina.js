@@ -1,6 +1,6 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js';
-import { crearCarrera } from './carrera.js';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=3fdae58d';
+import { crearCarrera } from './carrera.js?v=3fdae58d';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
