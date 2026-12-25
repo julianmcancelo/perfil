@@ -21,6 +21,8 @@ const M = [
 
 export const U = { // valores compartidos por todos los materiales
   tiempo: { value: 0 }, luces: { value: 0 }, nieblaM: { value: .5 }, detalle: { value: null },
+  // El arcoíris del cielo empieza gris y cada banda se pinta cuando se gana su color.
+  banda: { value: ['F0706A', 'FFA552', 'FFD85A', '7FCF68', '66C9F3', '6488EA', 'A98BEE'].map(C) }, bandaF: { value: [0, 0, 0, 0, 0, 0, 0] },
 };
 
 // ---------- carga con progreso real ----------
@@ -40,25 +42,25 @@ const textura = (url, color, voltear = true) => new Promise((si, no) => new THRE
 
 // ---------- materiales ----------
 // La columna de la paleta (u*16) dice qué superficie es: hojas, madera, piedra...
-function preparar(mat, { viento = 0, brillo = null, curva = true, bosque = true } = {}) {
+function preparar(mat, { viento = 0, brillo = null, curva = true, bosque = true, tinte = null, bandas = false } = {}) {
   mat.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U, { brillo: brillo || { value: 0 } });
+    Object.assign(s.uniforms, U, { brillo: brillo || { value: 0 }, tinte: { value: tinte } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
-      uniform float tiempo; ${bosque ? 'attribute vec2 det; varying vec2 vDet;' : ''}`)
+      uniform float tiempo; ${bosque ? 'attribute vec2 det; varying vec2 vDet;' : ''} ${bandas ? 'varying float vRadio;' : ''}`)
       .replace('#include <project_vertex>', `
       vec4 wp = vec4(transformed, 1.0);
       #ifdef USE_INSTANCING
         wp = instanceMatrix * wp;
       #endif
       wp = modelMatrix * wp;
-      ${bosque ? 'vDet = det / 500.0;' : ''}
+      ${bosque ? 'vDet = det / 500.0;' : ''} ${bandas ? 'vRadio = length(position.xy);' : ''}
       ${viento ? `float hoja = step(uv.x*16.0, 4.0) + step(13.0, uv.x*16.0)*step(uv.x*16.0, 14.0);
       wp.x += sin(tiempo*1.7 + wp.x*.6 + wp.z*.35) * .018 * max(transformed.y, 0.0) * hoja;` : ''}
       ${curva ? `wp.y -= wp.z*wp.z*${CURVA};` : ''}
       vec4 mvPosition = viewMatrix * wp;
       gl_Position = projectionMatrix * mvPosition;`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      uniform float luces, nieblaM, brillo; uniform sampler2D detalle; ${bosque ? 'varying vec2 vDet; float alto = .5;' : ''}`)
+      uniform float luces, nieblaM, brillo; uniform sampler2D detalle; ${bosque ? 'varying vec2 vDet; float alto = .5;' : ''} ${tinte ? 'uniform vec3 tinte;' : ''} ${bandas ? 'varying float vRadio; uniform vec3 banda[7]; uniform float bandaF[7];' : ''}`)
       .replace('#include <fog_fragment>', `
       #ifdef USE_FOG
       float niebla = pow(smoothstep(fogNear, fogFar, vFogDepth), .8) * nieblaM;
@@ -69,6 +71,9 @@ function preparar(mat, { viento = 0, brillo = null, curva = true, bosque = true 
       if (col==4.0||col==5.0) { alto = d3.r; fz = .6; }
       else if (col>5.5&&col<8.5) { alto = d3.g; fz = .5; }
       else if (col<3.5||col==13.0) { alto = d3.b; fz = .42; }
+      ${tinte ? 'if (col==11.0) diffuseColor.rgb = tinte;' : ''}
+      ${bandas ? `if (col!=10.0) { fz = 0.0; float b = clamp((15.0 - vRadio) / 4.5 * 7.0, 0.0, 6.99);
+        for (int i=0;i<7;i++) if (int(b)==i) diffuseColor.rgb = mix(vec3(.62,.6,.64) + .1*mod(float(i),2.0), banda[i], bandaF[i]); }` : ''}
       #ifdef USE_FOG
       fz *= 1.0 - smoothstep(12.0, 60.0, vFogDepth);
       #endif
@@ -84,11 +89,11 @@ function preparar(mat, { viento = 0, brillo = null, curva = true, bosque = true 
       totalEmissiveRadiance += diffuseColor.rgb * brillo;
       if (vDet.y < -57.0) totalEmissiveRadiance += vec3(1.0,.6,.16) * luces * 1.3;`);
   };
-  mat.customProgramCacheKey = () => [viento, !!brillo, curva, bosque].join();
+  mat.customProgramCacheKey = () => [viento, !!brillo, curva, bosque, !!tinte, bandas].join();
   return mat;
 }
 
-export async function crearMundo(lienzo, avanceUI) {
+export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   const bytes = {}, total = PESO['arte/bosque.json'] + PESO['arte/pipo.json'];
   const avance = (u, n) => { bytes[u] = n; avanceUI(Math.min(1, Object.values(bytes).reduce((a, b) => a + b, 0) / total)); };
   const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
@@ -120,7 +125,7 @@ export async function crearMundo(lienzo, avanceUI) {
   }
   const lambert = o => preparar(new THREE.MeshLambertMaterial({ map: paleta, side: THREE.DoubleSide }), o);
   const brilloEstrella = { value: 0 }, brilloLuna = { value: .42 };
-  const matBosque = lambert({ viento: quieto ? 0 : 1 }), matFijo = lambert({}), matLejos = lambert({ curva: false });
+  const matBosque = lambert({ viento: quieto ? 0 : 1 }), matFijo = lambert({}), matLejos = lambert({ curva: false }), matArco = lambert({ curva: false, bandas: true });
   const matEstrella = lambert({ brillo: brilloEstrella }), matLuna = lambert({ brillo: brilloLuna, curva: false });
   matLuna.fog = false;
   const suelto = (n, m = matFijo, sombra = true) => { const o = new THREE.Mesh(geo[n], m); o.castShadow = sombra; o.receiveShadow = sombra; return o; };
@@ -185,7 +190,7 @@ export async function crearMundo(lienzo, avanceUI) {
   for (const s of [-1, 1]) {
     const lejos = new THREE.Group(); lejos.rotation.y = s > 0 ? Math.PI : 0; escena.add(lejos);
     for (const [x, z, n, e] of [[34, -105, 1, 1.5], [-32, -112, 2, 1.7], [3, -128, 1, 1.9], [-60, -130, 1, 2], [66, -122, 2, 1.9], [40, -66, 1, 1], [-41, -70, 1, 1.1], [88, -60, 2, 1.6], [-88, -62, 1, 1.7]]) { const o = suelto('Hill_0' + n, matLejos, false); o.position.set(x, -7.5, z); o.scale.setScalar(e); lejos.add(o); }
-    const a = suelto('Rainbow_01', matLejos, false); a.position.set(-2, -7, -132); a.scale.setScalar(2.7); lejos.add(a); arcos.push(a);
+    const a = suelto('Rainbow_01', matArco, false); a.position.set(-2, -7, -132); a.scale.setScalar(2.7); lejos.add(a); arcos.push(a);
     for (const [x, y, z, n, e] of [[25, 17, -90, 1, 3], [-19, 22, -95, 3, 3.4], [-47, 18, -110, 3, 3.4], [43, 21, -80, 1, 2.6], [7, 29, -125, 1, 3.4]]) { const o = suelto('Cloud_0' + n, matLejos, false); o.position.set(x, y, z); o.scale.setScalar(e); lejos.add(o); nubes.push(o); }
     for (const [x, y, z] of [[13, 12, -58], [-15, 14, -84]]) { const o = suelto('Balloon_01', matLejos, false); o.position.set(x, y, z); o.scale.setScalar(2.2); lejos.add(o); globos.push(o); }
     const l = suelto('Moon_01', matLuna, false); l.position.set(-16, 27, -240); l.scale.setScalar(15); l.lookAt(-16, 27, 0); l.visible = false; lejos.add(l); lunas.push(l);
@@ -304,7 +309,8 @@ export async function crearMundo(lienzo, avanceUI) {
     for (let i = cD.length - 1; i >= 0; i--) { const c = cD[i]; c.t += dt; if (c.t > c.vida) { cD.splice(i, 1); continue; } c.vy -= 5 * dt; c.x += c.vx * dt; c.y = Math.max(.03, c.y + c.vy * dt); c.z += c.vz * dt; }
     chis.count = cD.length; cD.forEach((c, i) => { m4.compose(v3.set(c.x, c.y, c.z), camara.quaternion, esc.setScalar(c.tam * (1 - c.t / c.vida))); chis.setMatrixAt(i, m4); chis.setColorAt(i, c.c); });
     if (cD.length) { chis.instanceMatrix.needsUpdate = true; chis.instanceColor.needsUpdate = true; }
+    for (let i = 0; i < 7; i++) U.bandaF.value[i] += ((ganadas.has(i) ? 1 : 0) - U.bandaF.value[i]) * Math.min(1, dt * 1.6);
     cuidar(dt);
   }
-  return { escena, camara, render, pipo, clips, animar, actualizar, encuadrar, ponerHora, chispas, suelto, copias, matriz, matFijo, matEstrella, dibujar: () => render.render(escena, camara), actual: () => actual };
+  return { escena, camara, render, pipo, clips, animar, actualizar, encuadrar, ponerHora, chispas, suelto, copias, matriz, lambert, matFijo, matEstrella, dibujar: () => render.render(escena, camara), actual: () => actual };
 }

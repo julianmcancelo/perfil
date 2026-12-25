@@ -7,7 +7,7 @@ export function crearCarrera(mundo, avisar) {
   const mallas = {}, estrellas = mundo.copias('Col_Star', 90, mundo.matEstrella);
   for (const t in PIEZA) { mallas[t] = mundo.copias(PIEZA[t], 24, mundo.matFijo); mundo.escena.add(mallas[t]); }
   mundo.escena.add(estrellas);
-  const e = { dist: 2, vel: 0, x: 0, y: 0, vy: 0, carril: 0, aire: false, vidas: 3, puntos: 0, corridos: 0, inmune: 0, fin: false, modo: 'libre', demo: 'log', buffer: 0 };
+  const e = { dist: 2, vel: 0, x: 0, y: 0, vy: 0, carril: 0, aire: false, vidas: 3, puntos: 0, corridos: 0, inmune: 0, fin: false, modo: 'libre', demo: 'log', demoV: 6, buffer: 0 };
   let cosas = [], sig = 0, ultimo = '', t = 0, suelo = 'Run';
   const pon = (tipo, carril, z, y = 0) => cosas.push({ tipo, carril, z, y, r: Math.random() * 6 });
 
@@ -32,7 +32,7 @@ export function crearCarrera(mundo, avisar) {
       Object.assign(e, { vel: V0, x: 0, y: 0, vy: 0, carril: 0, aire: false, vidas: 3, puntos: 0, corridos: 0, inmune: 0, fin: false, modo: 'juego', buffer: 0 });
       cosas = []; ultimo = ''; for (let i = 0; i < 5; i++) pon('star', 0, e.dist + 9 + i * 1.3, .72); sig = e.dist + 24; mundo.animar('Run', .2, 1.1);
     },
-    demostrar(tipo) { e.modo = 'demo'; e.demo = tipo; cosas = []; sig = e.dist + 11; },
+    demostrar(tipo, v = 6) { e.modo = 'demo'; e.demo = tipo; e.demoV = v; cosas = []; sig = e.dist + Math.max(11, v * 1.6); },
     soltar() { e.modo = 'libre'; cosas = []; e.carril = 0; e.fin = false; e.inmune = 0; },
     mover(d) { if (e.fin) return; const c = Math.max(-1, Math.min(1, e.carril + d)); if (c !== e.carril) { e.carril = c; avisar('carril'); } },
     saltar() {
@@ -42,7 +42,7 @@ export function crearCarrera(mundo, avisar) {
     paso(dt, velLibre) {
       t += dt;
       if (e.modo === 'juego' && !e.fin) { const meta = Math.min(VMAX, V0 + e.corridos * .0065); e.vel += (meta - e.vel) * Math.min(1, dt * 1.6); e.corridos += e.vel * dt; }
-      else e.vel += ((e.fin ? 0 : e.modo === 'demo' ? 6 : velLibre) - e.vel) * Math.min(1, dt * (e.fin ? 5 : 3));
+      else e.vel += ((e.fin ? 0 : e.modo === 'demo' ? e.demoV : velLibre) - e.vel) * Math.min(1, dt * (e.fin ? 5 : 3));
       e.dist += e.vel * dt; e.inmune = Math.max(0, e.inmune - dt); e.buffer = Math.max(0, e.buffer - dt);
       // Movimiento de Pipo
       const paso = CARRIL / .2 * dt, dx = e.carril * CARRIL - e.x; e.x += Math.abs(dx) < paso ? dx : Math.sign(dx) * paso;
@@ -55,9 +55,14 @@ export function crearCarrera(mundo, avisar) {
       // Qué viene adelante
       if (e.modo === 'juego' && !e.fin) while (sig < e.dist + 95) { fila(sig); sig += Math.max(10, Math.min(VMAX, V0 + (sig - e.dist + e.corridos) * .0065) * (1.75 - Math.min(.45, e.corridos / 1100))); }
       if (e.modo === 'demo') {
-        while (sig < e.dist + 60) { pon(e.demo, 0, sig); if (e.demo === 'rock') for (let i = -1; i <= 1; i++) pon('star', 1, sig + i * 1.2, .72); else for (let i = -1; i <= 1; i++) pon('star', 0, sig + i * 1.1, 1.72 - Math.abs(i) * .22); sig += 13; }
+        while (sig < e.dist + 60 + e.demoV * 3) {
+          const q = e.demo === 'mezcla' ? ['log', 'puddle', 'rock'][Math.floor(Math.random() * 3)] : e.demo, sep = 1.1 + e.demoV * .02; pon(q, 0, sig);
+          for (let i = -1; i <= 1; i++) q === 'rock' ? pon('star', 1, sig + i * 1.2, .72) : pon('star', 0, sig + i * sep, 1.72 - Math.abs(i) * .22);
+          sig += Math.max(13, e.demoV * 1.75);
+        }
+        // Pipo resuelve solo: salta o esquiva a tiempo según lo rápido que va.
         const o = cosas.find(c => c.tipo !== 'star' && c.z > e.dist - 1.1), d = o ? o.z - e.dist : 99;
-        if (e.demo === 'rock') e.carril = d < 4.6 ? 1 : 0; else { e.carril = 0; if (!e.aire && d > 0 && d < 1.95) api.saltar(); }
+        if (o && o.tipo === 'rock') e.carril = d < e.vel * .76 ? 1 : 0; else { e.carril = 0; if (!e.aire && d > 0 && d < e.vel * .325) api.saltar(); }
       }
       // Choques y estrellas
       cosas = cosas.filter(c => c.z > e.dist - 12);

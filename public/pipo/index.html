@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>PIPO: Rainbow Rush</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Corré con Pipo por el Bosque Arcoíris: una mini carrera en 3D para jugar en el navegador. El juego completo llega próximamente a Windows.">
+<meta name="description" content="Conocé a Pipo y explorá el Bosque Arcoíris en 3D. El juego llega próximamente a Windows.">
 <link rel="canonical" href="https://juliancancelo.com.ar/pipo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="PIPO: Rainbow Rush">
-<meta property="og:description" content="Corré con Pipo por el Bosque Arcoíris, acá mismo en el navegador.">
+<meta property="og:description" content="Ayudá a Pipo a devolverle los colores al arcoíris. El juego llega próximamente a Windows.">
 <meta property="og:url" content="https://juliancancelo.com.ar/pipo">
 <meta property="og:image" content="https://juliancancelo.com.ar/pipo/arte/compartir.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -20,11 +20,21 @@
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
 
+<p id="carga" role="status">Preparando el bosque…</p>
+
 <header id="barra">
  <nav aria-label="Secciones">
-  <a href="#obstaculos">Obstáculos</a><a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#juego">Juego</a>
+  <a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#descarga">Descarga</a>
  </nav>
- <button id="sonido" class="chico" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path class="on" d="M16.500 8.800a4.500 4.500 0 0 1 0 6.400M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16.800 9.500l5 5M21.800 9.500l-5 5"/></svg><span>Activar sonido</span></button>
+ <div class="der">
+  <button id="colores" class="chico" aria-expanded="false" aria-controls="faltan"><svg class="arco" viewBox="0 0 100 54" aria-hidden="true" style="--an:5"><path data-color="0" d="M4 52A46 46 0 0 1 96 52"/><path data-color="1" d="M9 52A41 41 0 0 1 91 52"/><path data-color="2" d="M14 52A36 36 0 0 1 86 52"/><path data-color="3" d="M19 52A31 31 0 0 1 81 52"/><path data-color="4" d="M24 52A26 26 0 0 1 76 52"/><path data-color="5" d="M29 52A21 21 0 0 1 71 52"/><path data-color="6" d="M34 52A16 16 0 0 1 66 52"/></svg><span id="cuantos">0 de 7</span></button>
+  <button id="sonido" class="chico" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path class="on" d="M16.500 8.800a4.500 4.500 0 0 1 0 6.400M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16.800 9.500l5 5M21.800 9.500l-5 5"/></svg><span>Activar sonido</span></button>
+ </div>
+ <div id="faltan" class="panel" hidden>
+  <h2>El arcoíris perdió sus colores</h2>
+  <p>Cada uno aparece cuando hacés algo en el bosque.</p>
+  <ol><li data-color="0" style="--k:#F0605A"><a href="#inicio">Saludá a Pipo</a></li><li data-color="1" style="--k:#FF9A3C"><a href="#pipo">Hacele cosquillas</a></li><li data-color="2" style="--k:#FFD23F"><a href="#bosque">Hacé que sea de noche</a></li><li data-color="3" style="--k:#6CC655"><a href="#bosque">Encontrá a los seis animalitos</a></li><li data-color="4" style="--k:#55C3F2"><a href="#hongos">Repetí la canción de los hongos</a></li><li data-color="5" style="--k:#4F7BE8"><a href="#obstaculos">Mirá los tres obstáculos</a></li><li data-color="6" style="--k:#9B7BEA"><a href="#niveles">Probá los tres niveles</a></li></ol>
+ </div>
 </header>
 
 <main>
@@ -32,35 +42,22 @@
  <div class="texto">
   <h1><img src="/pipo/arte/logo.webp" alt="PIPO: Rainbow Rush" width="1000" height="485"></h1>
   <div class="panel">
-   <p class="grande">Pipo no para de correr por el Bosque Arcoíris. Esquivá, saltá y juntá estrellas con él.</p>
-   <button id="jugar" class="jugar" disabled>Cargando…</button>
-   <p class="nota" id="aviso">Se juega acá mismo. El juego completo llega próximamente a Windows.</p>
+   <p class="grande">El arcoíris del bosque perdió sus siete colores. ¿Ayudás a Pipo a encontrarlos?</p>
+   <a class="jugar" href="#pipo">Explorar el bosque</a>
+   <p class="nota" id="aviso">El juego completo llega próximamente a Windows. <a href="#descarga">Ver cómo es</a></p>
   </div>
- </div>
-</section>
-
-<section class="ventana" id="obstaculos" data-modo="obst">
- <div class="panel">
-  <h2>Tres obstáculos, dos maneras de pasarlos</h2>
-  <p>Elegí uno y mirá cómo lo resuelve Pipo.</p>
-  <div class="opciones" role="group" aria-label="Obstáculo">
-   <button data-obst="log" aria-pressed="true">Tronco</button>
-   <button data-obst="puddle" aria-pressed="false">Charco</button>
-   <button data-obst="rock" aria-pressed="false">Roca</button>
-  </div>
-  <p id="consejo" class="consejo" aria-live="polite">El tronco es bajito: se salta o se esquiva.</p>
  </div>
 </section>
 
 <section class="ventana" id="pipo" data-modo="pipo">
  <div class="panel">
   <h2>Este es Pipo</h2>
-  <p>Un zorrito naranja con pañuelo azul. Arrastralo para darlo vuelta y tocalo para hacerle cosquillas.</p>
+  <p>Arrastralo para darlo vuelta. Tocale el jopo, la panza, las patas o la cola: cada parte le hace algo distinto.</p>
   <div class="opciones" role="group" aria-label="Movimientos de Pipo">
    <button data-gesto="Celebrate">Festejar</button>
    <button data-gesto="Jump">Saltar</button>
    <button data-gesto="Run">Correr</button>
-   <button data-gesto="Stumble">Tropezar</button>
+   <button data-gesto="Cosquillas">Cosquillas</button>
   </div>
  </div>
 </section>
@@ -79,27 +76,64 @@
  </div>
 </section>
 
-<section class="banda" id="juego">
- <div class="ancho">
-  <h2>Así se ve el juego completo</h2>
-  <p>Cada carrera arranca al atardecer y sigue por la noche, el amanecer y el día. Son capturas del juego en desarrollo.</p>
-  <div class="capturas">
-   <figure><img src="/pipo/arte/juego_atardecer.webp" width="965" height="543" loading="lazy" alt="Pipo corre al atardecer por un camino de piedra, entre estrellas y un tronco"><figcaption>Atardecer</figcaption></figure>
-   <figure><img src="/pipo/arte/juego_noche.webp" width="965" height="543" loading="lazy" alt="Pipo salta de noche, con una luna sonriente y luciérnagas"><figcaption>Noche</figcaption></figure>
-   <figure><img src="/pipo/arte/juego_amanecer.webp" width="965" height="543" loading="lazy" alt="El bosque al amanecer, con arcoíris y globos"><figcaption>Amanecer</figcaption></figure>
-   <figure><img src="/pipo/arte/juego_dia.webp" width="965" height="543" loading="lazy" alt="El bosque de día, con cielo celeste y arcoíris"><figcaption>Día</figcaption></figure>
+<section class="ventana" id="hongos" data-modo="hongos">
+ <div class="panel">
+  <h2>Los hongos cantan</h2>
+  <p>Tocalos como quieras, o pedile a Pipo una canción y repetila.</p>
+  <div class="notas" role="group" aria-label="Hongos musicales">
+   <button data-nota="0" style="--k:#FF8FB8" aria-label="Hongo 1, el más grave"></button><button data-nota="1" style="--k:#FFB35C" aria-label="Hongo 2, grave"></button><button data-nota="2" style="--k:#FFE066" aria-label="Hongo 3, del medio"></button><button data-nota="3" style="--k:#8FD673" aria-label="Hongo 4, agudo"></button><button data-nota="4" style="--k:#7CCDF5" aria-label="Hongo 5, el más agudo"></button>
   </div>
+  <p id="cancion" class="consejo" aria-live="polite">El hongo más grande suena más grave.</p>
+  <p class="fila"><button id="cantar">Pedir una canción</button><button id="oir" class="suave">Activar sonido</button></p>
  </div>
 </section>
 
-<section class="banda niveles" id="niveles">
- <div class="ancho">
+<section class="ventana" id="obstaculos" data-modo="obst">
+ <div class="panel">
+  <h2>Tres obstáculos, dos maneras de pasarlos</h2>
+  <p>Elegí uno y mirá cómo lo resuelve Pipo.</p>
+  <div class="opciones" role="group" aria-label="Obstáculo">
+   <button data-obst="log" aria-pressed="true">Tronco</button>
+   <button data-obst="puddle" aria-pressed="false">Charco</button>
+   <button data-obst="rock" aria-pressed="false">Roca</button>
+  </div>
+  <p id="consejo" class="consejo" aria-live="polite">El tronco es bajito: se salta o se esquiva.</p>
+ </div>
+</section>
+
+<section class="ventana" id="niveles" data-modo="niveles">
+ <div class="panel">
   <h2>Un nivel para cada uno</h2>
-  <p>Se elige antes de correr, y cada nivel guarda su propio récord.</p>
-  <div class="tres">
-   <article><img src="/pipo/arte/nivel_tranquilo.webp" width="720" height="560" loading="lazy" alt="Pipo parado junto a un caracol"><h3>Tranquilo</h3><p>Despacito y con tres corazones. Para los que recién empiezan.</p></article>
-   <article><img src="/pipo/arte/nivel_normal.webp" width="720" height="560" loading="lazy" alt="Pipo corre hacia una estrella"><h3>Normal</h3><p>Acelera de a poco y hay un corazón de ayuda.</p></article>
-   <article><img src="/pipo/arte/nivel_desafio.webp" width="720" height="560" loading="lazy" alt="Pipo salta un tronco"><h3>Desafío</h3><p>Muy rápido y sin corazones. Para los grandes que se animen.</p></article>
+  <p>Elegí uno y mirá qué rápido corre Pipo.</p>
+  <div class="opciones" role="group" aria-label="Nivel">
+   <button data-nivel="0" aria-pressed="false">Tranquilo</button>
+   <button data-nivel="1" aria-pressed="true">Normal</button>
+   <button data-nivel="2" aria-pressed="false">Desafío</button>
+  </div>
+  <div class="consejo"><p id="corazones"></p><p id="nivel" aria-live="polite"></p></div>
+ </div>
+</section>
+
+<section class="banda" id="descarga">
+ <div class="ancho">
+  <div class="compu">
+   <div class="pantalla" id="pantalla">
+    <img class="ve" src="/pipo/arte/juego_atardecer.webp" width="965" height="543" alt="Pipo corre al atardecer por un camino de piedra, entre estrellas y un tronco">
+    <img src="/pipo/arte/juego_noche.webp" width="965" height="543" loading="lazy" alt="Pipo salta de noche, con una luna sonriente y luciérnagas">
+    <img src="/pipo/arte/juego_amanecer.webp" width="965" height="543" loading="lazy" alt="El bosque al amanecer, con arcoíris y globos">
+    <img src="/pipo/arte/juego_dia.webp" width="965" height="543" loading="lazy" alt="El bosque de día, con cielo celeste y arcoíris">
+   </div>
+   <div class="horas" role="group" aria-label="Capturas del juego">
+    <button data-foto="0" aria-pressed="true">Atardecer</button><button data-foto="1" aria-pressed="false">Noche</button><button data-foto="2" aria-pressed="false">Amanecer</button><button data-foto="3" aria-pressed="false">Día</button>
+   </div>
+   <p class="pie">Capturas del juego en desarrollo.</p>
+  </div>
+  <div>
+   <h2>El juego se descarga a la compu</h2>
+   <p class="grande">Es para Windows. Se baja una sola vez y después se juega sin internet.</p>
+   <p class="estado"><b>Próximamente</b>La descarga va a estar en este mismo lugar.</p>
+   <div id="muestra"><p>Mientras tanto, acá hay una carrera cortita para probar sin bajar nada.</p>
+   <button id="jugar" disabled>Probar una mini carrera</button></div>
   </div>
  </div>
 </section>
@@ -125,10 +159,10 @@
   <div class="ancho">
    <div>
     <h2>Se hizo de noche en el bosque</h2>
-    <p class="grande">Pipo todavía tiene ganas de una carrera más.</p>
-    <button id="jugar2" class="jugar" hidden>Correr otra vez</button>
+    <p class="grande" id="cierre">Pipo te espera para seguir buscando colores.</p>
+    <a class="jugar" href="#inicio">Volver al bosque</a>
    </div>
-   <img src="/pipo/arte/pipo_sentado.webp" width="494" height="760" loading="lazy" alt="Pipo sentado en el camino">
+   <div class="sentado"><svg class="arco" viewBox="0 0 100 54" aria-hidden="true" style="--an:3.6"><path data-color="0" d="M4.0 52A46.0 46.0 0 0 1 96.0 52"/><path data-color="1" d="M7.6 52A42.4 42.4 0 0 1 92.4 52"/><path data-color="2" d="M11.2 52A38.8 38.8 0 0 1 88.8 52"/><path data-color="3" d="M14.8 52A35.2 35.2 0 0 1 85.2 52"/><path data-color="4" d="M18.4 52A31.6 31.6 0 0 1 81.6 52"/><path data-color="5" d="M22.0 52A28.0 28.0 0 0 1 78.0 52"/><path data-color="6" d="M25.6 52A24.4 24.4 0 0 1 74.4 52"/></svg><button id="dormilon" aria-label="Tocar a Pipo"><img src="/pipo/arte/pipo_sentado.webp" width="494" height="760" loading="lazy" alt="Pipo sentado en el camino"></button></div>
   </div>
  </div>
  <div class="firma">
@@ -159,6 +193,7 @@
  <p class="fila"><button id="otra" class="jugar"></button><button id="salir">Volver a la página</button></p>
 </div></div>
 <div id="nombre" hidden></div>
+<div id="logro" role="status"></div>
 <audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
 <script type="module" src="/pipo/pagina.js"></script>
 </body>
