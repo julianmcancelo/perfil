@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=3fdae58d">
+<link rel="stylesheet" href="/pipo/estilo.css?v=4a2de0de">
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -117,16 +117,21 @@
 <section class="banda" id="descarga">
  <div class="ancho">
   <div class="compu">
-   <div class="pantalla" id="pantalla">
-    <img class="ve" src="/pipo/arte/juego_atardecer.webp" width="965" height="543" alt="Pipo corre al atardecer por un camino de piedra, entre estrellas y un tronco">
-    <img src="/pipo/arte/juego_noche.webp" width="965" height="543" loading="lazy" alt="Pipo salta de noche, con una luna sonriente y luciérnagas">
-    <img src="/pipo/arte/juego_amanecer.webp" width="965" height="543" loading="lazy" alt="El bosque al amanecer, con arcoíris y globos">
-    <img src="/pipo/arte/juego_dia.webp" width="965" height="543" loading="lazy" alt="El bosque de día, con cielo celeste y arcoíris">
+   <div class="equipo" id="equipo">
+    <img class="base" src="/pipo/arte/compu.webp" width="1600" height="1072" loading="lazy" alt="Una compu con el juego en la pantalla; las teclas para jugar son naranjas">
+    <div class="pantalla" id="pantalla">
+     <video class=ve poster="/pipo/arte/video_atardecer.webp" src="/pipo/arte/video_atardecer.mp4" muted playsinline preload="none" aria-label="Pipo corre al atardecer por un camino de piedra"></video>
+     <video poster="/pipo/arte/video_noche.webp" src="/pipo/arte/video_noche.mp4" muted playsinline preload="none" aria-label="Pipo corre de noche, con luna y luciérnagas"></video>
+     <video poster="/pipo/arte/video_amanecer.webp" src="/pipo/arte/video_amanecer.mp4" muted playsinline preload="none" aria-label="Pipo corre al amanecer, con arcoíris y globos"></video>
+     <video poster="/pipo/arte/video_dia.webp" src="/pipo/arte/video_dia.mp4" muted playsinline preload="none" aria-label="Pipo corre de día, con cielo celeste"></video>
+     <div class="mandos"><button id="frenar" aria-label="Pausar el video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="s" d="M8 4.500l11 7.500-11 7.500z"/></svg></button><button id="grande" aria-label="Ver en pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+    </div>
+    <button id="muneco" aria-label="Tocar a Pipo"></button>
    </div>
-   <div class="horas" role="group" aria-label="Capturas del juego">
+   <div class="horas" role="group" aria-label="Momento del día en el juego">
     <button data-foto="0" aria-pressed="true">Atardecer</button><button data-foto="1" aria-pressed="false">Noche</button><button data-foto="2" aria-pressed="false">Amanecer</button><button data-foto="3" aria-pressed="false">Día</button>
    </div>
-   <p class="pie">Capturas del juego en desarrollo.</p>
+   <p class="pie">Video real del juego en desarrollo.</p>
   </div>
   <div>
    <h2>El juego se descarga a la compu</h2>
@@ -195,6 +200,6 @@
 <div id="nombre" hidden></div>
 <div id="logro" role="status"></div>
 <audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
-<script type="module" src="/pipo/pagina.js?v=3fdae58d"></script>
+<script type="module" src="/pipo/pagina.js?v=4a2de0de"></script>
 </body>
 </html>

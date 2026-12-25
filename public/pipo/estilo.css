@@ -106,11 +106,23 @@ button:disabled{cursor:progress}
 .clara{--c:var(--clara);padding-bottom:0}
 .ancho{max-width:1240px;margin:auto;position:relative}
 .ancho h2+p{margin-top:12px}
-#descarga .ancho{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
-.pantalla{position:relative;aspect-ratio:965/484;background:#2c1d17;border:clamp(9px,1.2vw,15px) solid var(--tinta);border-radius:clamp(18px,2.2vw,30px);overflow:hidden}
-.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .6s}.pantalla .ve{opacity:1}
-.compu::before{content:none}
-.compu .horas{background:var(--crema);border-radius:24px;padding:6px;margin:-4px auto 0;width:min(100%,460px);position:relative}
+#descarga .ancho{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,3vw,44px);align-items:center}
+#descarga[data-momento=noche]{--c:#a59cf4}#descarga[data-momento=amanecer]{--c:#f7b2c8}#descarga[data-momento=dia]{--c:#86d6f4}#descarga[data-momento=atardecer]{--c:#ff9e86}
+.equipo{position:relative;margin-inline:-4%}
+.equipo .base{width:100%}
+/* El lugar exacto de la pantalla dentro del render. */
+.pantalla{position:absolute;left:21.3%;top:16.95%;width:57.4%;height:48.2%;background:#120c0a;overflow:hidden;border-radius:1% / 1.8%;cursor:pointer}
+.pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.pantalla .ve{opacity:1}
+.pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#fff3 0,#fff0 26%,#fff0 100%);pointer-events:none}
+.pantalla:fullscreen{border-radius:0}.pantalla:fullscreen video{object-fit:contain}.pantalla:fullscreen::after{content:none}
+.mandos{position:absolute;z-index:1;right:2%;bottom:3%;display:flex;gap:8px}
+.mandos button{width:42px;height:42px;min-height:0;padding:0;display:grid;place-items:center;background:var(--crema);box-shadow:none}
+.mandos svg{width:24px;height:24px;fill:currentColor}.mandos .l{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mandos .s,.quieto .p{display:none}.quieto .s{display:inline}
+#muneco{position:absolute;left:74%;top:36%;width:26%;height:56%;padding:0;background:none;border-radius:0;box-shadow:none;translate:none}
+.ya #muneco{background:url(arte/muneco.webp) 0 0/1000% 600%}
+.compu .horas button{position:relative;overflow:hidden}.compu .horas button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;transform-origin:0 0;transform:scaleX(var(--p,0));background:var(--mango)}
+.compu .horas{background:var(--crema);border-radius:24px;padding:6px;margin:4px auto 0;width:min(100%,460px);position:relative}
 .compu .pie{text-align:center;margin:10px auto 0;font-size:15px}
 #descarga h2+p{margin-top:14px}
 .estado{background:var(--crema);border-radius:24px;padding:16px 22px;margin-top:22px}.estado b{display:block;font-size:27px;line-height:1.2}
@@ -177,6 +189,8 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
  .firma .ancho{grid-template-columns:minmax(0,1fr)}.firma .ancho>img{width:200px}
 }
 @media(max-width:640px){
+ .mandos{gap:4px;bottom:auto;top:4%}.mandos button{width:34px;height:34px;opacity:.92}.mandos svg{width:19px;height:19px}
+
  #barra{padding-inline:12px}#barra nav{padding:0 4px}#barra a{padding:8px;font-size:15px}
  #sonido{width:44px;padding:0;justify-content:center}#sonido span{display:none}
  #colores{padding-inline:12px;gap:7px}#colores .arco{width:36px}#barra .der{gap:6px}

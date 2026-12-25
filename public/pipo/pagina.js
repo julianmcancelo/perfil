@@ -1,6 +1,6 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=3fdae58d';
-import { crearCarrera } from './carrera.js?v=3fdae58d';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=4a2de0de';
+import { crearCarrera } from './carrera.js?v=4a2de0de';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -47,7 +47,22 @@ addEventListener('pointerdown', ev => { if (!ev.target.closest('#barra')) abrirC
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#faltan').hidden) { abrirColores(false); $('#colores').focus(); } });
 
 // ---------- lo que funciona sin esperar al bosque ----------
-$$('[data-foto]').forEach(b => b.onclick = () => { $$('[data-foto]').forEach(x => x.setAttribute('aria-pressed', x === b)); $$('#pantalla img').forEach((im, i) => im.classList.toggle('ve', i === +b.dataset.foto)); });
+// La compu: cuatro partidas grabadas que pasan solas; los botones cambian el momento del día.
+{
+  const videos = $$('#pantalla video'), botones = $$('[data-foto]'), frenar = $('#frenar'), seccion = $('#descarga'), equipo = $('#equipo'), muneco = $('#muneco');
+  const sinMovimiento = matchMedia('(prefers-reduced-motion:reduce)').matches; let cual = 0, corre = !sinMovimiento, cerca = false;
+  const seguir = () => { videos.forEach((v, i) => { if (i === cual && corre && cerca) v.play().catch(() => {}); else v.pause(); }); frenar.classList.toggle('quieto', !corre); frenar.setAttribute('aria-label', corre ? 'Pausar el video' : 'Seguir el video'); };
+  const poner = i => { cual = i; videos.forEach((v, k) => v.classList.toggle('ve', k === i)); try { videos[i].currentTime = 0; } catch {} botones.forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.style.setProperty('--p', 0); }); seccion.dataset.momento = ['atardecer', 'noche', 'amanecer', 'dia'][i]; videos[(i + 1) % 4].preload = 'auto'; seguir(); };
+  botones.forEach((b, i) => b.onclick = () => { corre = true; poner(i); });
+  videos.forEach((v, i) => { v.onended = () => { if (i === cual) poner((i + 1) % 4); }; v.ontimeupdate = () => { if (i === cual && v.duration) botones[i].style.setProperty('--p', v.currentTime / v.duration); }; });
+  frenar.onclick = () => { corre = !corre; seguir(); }; $('#pantalla').onclick = ev => { if (!ev.target.closest('button')) frenar.click(); };
+  const p = $('#pantalla'); if (!p.requestFullscreen) $('#grande').hidden = true; else $('#grande').onclick = () => document.fullscreenElement ? document.exitFullscreen() : p.requestFullscreen().catch(() => {});
+  // Pipo mira la pantalla y, si lo tocan o cambia el momento, festeja. Son dos tiras de 30 cuadros.
+  let festeja = false, t0 = 0, antes = -1; const festejar = () => { if (!festeja) { festeja = true; t0 = performance.now(); } };
+  muneco.onclick = () => { SON.risa(); festejar(); }; botones.forEach(b => b.addEventListener('click', festejar));
+  const cuadro = t => { if (!cerca) return; requestAnimationFrame(cuadro); if (sinMovimiento && !festeja) return; let n = festeja ? Math.floor((t - t0) / 66) : Math.floor(t / 100) % 30; if (festeja && n >= 30) { festeja = false; n = 0; } n = Math.max(0, n) + (festeja ? 30 : 0); if (n === antes) return; antes = n; muneco.style.backgroundPosition = `${(n % 10) / 9 * 100}% ${Math.floor(n / 10) / 5 * 100}%`; };
+  new IntersectionObserver(l => { const si = l[0].isIntersecting; if (si === cerca) return; cerca = si; if (si) { equipo.classList.add('ya'); requestAnimationFrame(cuadro); } seguir(); }, { threshold: .15 }).observe(equipo);
+}
 { const d = $('#dormilon'), DICE = ['¿Un ratito más?', '¡Ja, ja!', 'Ya casi me duermo…', '¡Buenas noches!']; let n = 0; d.onclick = () => { SON.risa(); d.classList.remove('salta'); void d.offsetWidth; d.classList.add('salta'); $('#cierre').textContent = `«${DICE[n++ % 4]}»`; }; }
 
 // ---------- arranque: la portada ya se ve; el bosque se carga detrás ----------
@@ -229,12 +244,14 @@ function iniciar() {
   // Distancia para que algo de `alto` metros llene el lugar libre, sin pasarse del ancho.
   const lejos = (alto, fov, lleno = .92) => { const t = 2 * Math.tan(fov * Math.PI / 360); return Math.max(alto / (Math.max(.12, zona.b - zona.a) * lleno * t), alto * .92 / (t * innerWidth / innerHeight)); };
   const centro = () => .5 - (zona.a + zona.b) / 2;
+  // Hasta qué parte del ancho llega el panel de los hongos: el resto queda libre para la fila.
+  const libre = () => document.querySelector('#hongos .panel').getBoundingClientRect().right / innerWidth;
   const tomas = {
     inicio: (a, T) => a ? (d => ({ pos: [-d * .09, .85, -d], mira: [0, .62, 0], fov: 38, dy: centro() }))(lejos(1.26, 38)) : { pos: [-1.1 + px * .3 + Math.sin(T * .25) * .15, 1.0 - py * .1, -3.9], mira: [0, .82, 0], fov: 38, dx: -.2, dy: .03 },
     obst: a => a ? { pos: [-2.3, 2.7, 5.6], mira: [.5, .5, -2], fov: 46, dy: centro() + .02 } : { pos: [-2.5, 2.3, 4.3], mira: [.4, .6, -1.8], fov: 44, dx: -.17 },
     pipo: a => ({ pos: [0, .9, a ? -lejos(1.26, 32) : -3.1], mira: [0, .62, 0], fov: 32, dx: a ? 0 : -.17, dy: a ? centro() : 0 }),
     bosque: a => ({ pos: [0, 2, a ? 6 : 5], mira: [0, .8, -4], fov: a ? 50 : 46, dx: a ? 0 : -.17, dy: a ? centro() + .1 : 0 }),
-    hongos: a => ({ pos: [0, 1.75, a ? 1 + Math.max(lejos(1.5, 40), 3.3 / (.728 * innerWidth / innerHeight)) : 5.5], mira: [0, .62, .4], fov: 40, dx: a ? 0 : -.17, dy: a ? centro() : 0 }),
+    hongos: a => ({ pos: [0, 1.75, a ? 1 + Math.max(lejos(1.5, 40), 3.3 / (.728 * innerWidth / innerHeight)) : 5.5], mira: [0, .62, .4], fov: 40, dx: a ? 0 : -libre() / 2, dy: a ? centro() : 0 }),
     niveles: a => ({ pos: [0, 2.6 + e.y * .1, a ? 6.2 : 4.9], mira: [e.x * .3, .7, -2.6], fov: (a ? 50 : 44) + Math.max(0, e.vel - 5) * 1.5, dx: a ? 0 : -.17, dy: a ? centro() + .04 : 0 }),
     juego: a => ({ pos: [e.x * .55, 2.75 + e.y * .15, a ? 5.6 : 4.6], mira: [e.x * .62, a ? .9 : 1.15, -3], fov: a ? 56 : 46, rapidez: 5 }),
   };
@@ -253,7 +270,7 @@ function iniciar() {
     if (modo !== 'juego' && !e.aire && !gesto) { if (e.vel > .8) W.animar('Run', .2, Math.min(1.5, .75 + e.vel * .055)); else W.animar('Idle', .25); }
     K.paso(dt, v);
     claro.visible = m === 'bosque'; if (claro.visible) claro.position.z = -(meta - e.dist);
-    coro.scale.setScalar(alto ? .66 : .82); coro.visible = m === 'hongos'; if (coro.visible) coro.position.z = -(meta - e.dist);
+    coro.scale.setScalar(alto ? .66 : Math.min(.82, (1 - libre()) * 1.36 * innerWidth / innerHeight / 2)); coro.visible = m === 'hongos'; if (coro.visible) coro.position.z = -(meta - e.dist);
     for (const h of hongos) { h.t += dt; const g = Math.max(0, 1 - h.t / .45), k = Math.sin(h.t * 22) * g * .16; h.brillo.value = g * .75; h.o.scale.set(h.s * (1 + k), h.s * (1 - k), h.s * (1 + k)); }
     animales.forEach((a, k) => { a.t += dt; const s = a.t < 1.2 ? Math.abs(Math.sin(a.t * 7.8)) * .35 * (1.2 - a.t) : 0, r = quieto ? 0 : Math.sin(tiempo * 2 + k * 1.7) * .03; a.o.position.y = a.y + s + (k === 5 ? Math.sin(tiempo * 1.6) * .25 : 0); a.o.rotation.z = r; if (k === 5) { a.o.position.x = -2.2 + Math.sin(tiempo * .7) * .7; a.o.scale.x = 2.2 * (.55 + .45 * Math.abs(Math.sin(tiempo * 11))); } });
     if (!ap) { giroPipo += giroV; giroV *= Math.exp(-dt * 4); } W.pipo.rotation.y += ((m === 'pipo' ? giroPipo : m === 'bosque' || m === 'hongos' ? (e.vel > 1.2 ? 0 : Math.PI) : modo === 'juego' && !e.fin ? (e.x - e.carril * 2) * .22 : e.fin && !cartel.hidden ? Math.PI : 0) - W.pipo.rotation.y) * Math.min(1, dt * 10);
