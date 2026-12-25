@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-hora="atardecer">
+<head>
+<meta charset="utf-8">
+<title>PIPO: Rainbow Rush</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Corré con Pipo por el Bosque Arcoíris: una mini carrera en 3D para jugar en el navegador. El juego completo llega próximamente a Windows.">
+<link rel="canonical" href="https://juliancancelo.com.ar/pipo">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="PIPO: Rainbow Rush">
+<meta property="og:description" content="Corré con Pipo por el Bosque Arcoíris, acá mismo en el navegador.">
+<meta property="og:url" content="https://juliancancelo.com.ar/pipo">
+<meta property="og:image" content="https://juliancancelo.com.ar/pipo/arte/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/pipo/arte/icono.png">
+<link rel="stylesheet" href="/pipo/estilo.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<header id="barra">
+ <nav aria-label="Secciones">
+  <a href="#obstaculos">Obstáculos</a><a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#juego">Juego</a>
+ </nav>
+ <button id="sonido" class="chico" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path class="on" d="M16.500 8.800a4.500 4.500 0 0 1 0 6.400M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16.800 9.500l5 5M21.800 9.500l-5 5"/></svg><span>Activar sonido</span></button>
+</header>
+
+<main>
+<section class="ventana" id="inicio" data-modo="inicio">
+ <div class="texto">
+  <h1><img src="/pipo/arte/logo.webp" alt="PIPO: Rainbow Rush" width="1000" height="485"></h1>
+  <div class="panel">
+   <p class="grande">Pipo no para de correr por el Bosque Arcoíris. Esquivá, saltá y juntá estrellas con él.</p>
+   <button id="jugar" class="jugar" disabled>Cargando…</button>
+   <p class="nota" id="aviso">Se juega acá mismo. El juego completo llega próximamente a Windows.</p>
+  </div>
+ </div>
+</section>
+
+<section class="ventana" id="obstaculos" data-modo="obst">
+ <div class="panel">
+  <h2>Tres obstáculos, dos maneras de pasarlos</h2>
+  <p>Elegí uno y mirá cómo lo resuelve Pipo.</p>
+  <div class="opciones" role="group" aria-label="Obstáculo">
+   <button data-obst="log" aria-pressed="true">Tronco</button>
+   <button data-obst="puddle" aria-pressed="false">Charco</button>
+   <button data-obst="rock" aria-pressed="false">Roca</button>
+  </div>
+  <p id="consejo" class="consejo" aria-live="polite">El tronco es bajito: se salta o se esquiva.</p>
+ </div>
+</section>
+
+<section class="ventana" id="pipo" data-modo="pipo">
+ <div class="panel">
+  <h2>Este es Pipo</h2>
+  <p>Un zorrito naranja con pañuelo azul. Arrastralo para darlo vuelta y tocalo para hacerle cosquillas.</p>
+  <div class="opciones" role="group" aria-label="Movimientos de Pipo">
+   <button data-gesto="Celebrate">Festejar</button>
+   <button data-gesto="Jump">Saltar</button>
+   <button data-gesto="Run">Correr</button>
+   <button data-gesto="Stumble">Tropezar</button>
+  </div>
+ </div>
+</section>
+
+<section class="ventana" id="bosque" data-modo="bosque">
+ <div class="panel">
+  <h2>El bosque cambia de hora</h2>
+  <p>Mové el sol. De noche se prenden los faroles y salen las luciérnagas.</p>
+  <label class="dial"><span class="oculto">Hora del día</span><input id="hora" type="range" min="0" max="3.99" step="0.01" value="2"></label>
+  <div class="horas" role="group" aria-label="Momento del día">
+   <button data-hora="0">Amanecer</button><button data-hora="1">Día</button><button data-hora="2">Atardecer</button><button data-hora="3">Noche</button>
+  </div>
+  <h3>¿Los encontrás? <span id="cuenta">0 de 6</span></h3>
+  <p>Hay seis animalitos en el bosque. Arrastrá para mirar alrededor y tocalos.</p>
+  <ul id="lista"></ul>
+ </div>
+</section>
+
+<section class="banda" id="juego">
+ <div class="ancho">
+  <h2>Así se ve el juego completo</h2>
+  <p>Cada carrera arranca al atardecer y sigue por la noche, el amanecer y el día. Son capturas del juego en desarrollo.</p>
+  <div class="capturas">
+   <figure><img src="/pipo/arte/juego_atardecer.webp" width="965" height="543" loading="lazy" alt="Pipo corre al atardecer por un camino de piedra, entre estrellas y un tronco"><figcaption>Atardecer</figcaption></figure>
+   <figure><img src="/pipo/arte/juego_noche.webp" width="965" height="543" loading="lazy" alt="Pipo salta de noche, con una luna sonriente y luciérnagas"><figcaption>Noche</figcaption></figure>
+   <figure><img src="/pipo/arte/juego_amanecer.webp" width="965" height="543" loading="lazy" alt="El bosque al amanecer, con arcoíris y globos"><figcaption>Amanecer</figcaption></figure>
+   <figure><img src="/pipo/arte/juego_dia.webp" width="965" height="543" loading="lazy" alt="El bosque de día, con cielo celeste y arcoíris"><figcaption>Día</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="banda niveles" id="niveles">
+ <div class="ancho">
+  <h2>Un nivel para cada uno</h2>
+  <p>Se elige antes de correr, y cada nivel guarda su propio récord.</p>
+  <div class="tres">
+   <article><img src="/pipo/arte/nivel_tranquilo.webp" width="720" height="560" loading="lazy" alt="Pipo parado junto a un caracol"><h3>Tranquilo</h3><p>Despacito y con tres corazones. Para los que recién empiezan.</p></article>
+   <article><img src="/pipo/arte/nivel_normal.webp" width="720" height="560" loading="lazy" alt="Pipo corre hacia una estrella"><h3>Normal</h3><p>Acelera de a poco y hay un corazón de ayuda.</p></article>
+   <article><img src="/pipo/arte/nivel_desafio.webp" width="720" height="560" loading="lazy" alt="Pipo salta un tronco"><h3>Desafío</h3><p>Muy rápido y sin corazones. Para los grandes que se animen.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="banda clara" id="adultos">
+ <div class="ancho dos">
+  <img src="/pipo/arte/pipo_saluda.webp" width="578" height="900" loading="lazy" alt="Pipo saluda con la mano">
+  <div>
+   <h2>Tranquilidad para quien acompaña</h2>
+   <dl>
+    <div><dt>Sin publicidad ni compras</dt><dd>Tampoco pide crear una cuenta ni tiene chat.</dd></div>
+    <div><dt>Funciona sin internet</dt><dd>El récord y las opciones quedan guardados en la compu.</dd></div>
+    <div><dt>Perder da risa</dt><dd>Pipo tropieza, se levanta y se vuelve a intentar enseguida.</dd></div>
+    <div><dt>Enlaces con permiso</dt><dd>Para abrir una página, una persona adulta resuelve una cuenta.</dd></div>
+   </dl>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="noche">
+  <div class="ancho">
+   <div>
+    <h2>Se hizo de noche en el bosque</h2>
+    <p class="grande">Pipo todavía tiene ganas de una carrera más.</p>
+    <button id="jugar2" class="jugar" hidden>Correr otra vez</button>
+   </div>
+   <img src="/pipo/arte/pipo_sentado.webp" width="494" height="760" loading="lazy" alt="Pipo sentado en el camino">
+  </div>
+ </div>
+ <div class="firma">
+  <div class="ancho">
+   <img src="/pipo/arte/estudio.webp" alt="Julian Cancelo Studio" width="700" height="424" loading="lazy">
+   <div>
+    <p class="grande">PIPO: Rainbow Rush es un juego original de Jc Studio.</p>
+    <nav aria-label="Contacto">
+     <a href="https://juliancancelo.com.ar"><b>Sitio web</b>juliancancelo.com.ar</a>
+     <a href="https://github.com/julianmcancelo"><b>GitHub</b>julianmcancelo</a>
+     <a href="https://www.linkedin.com/in/juliancancelo"><b>LinkedIn</b>juliancancelo</a>
+    </nav>
+   </div>
+   <p class="legal">Personaje, escenario, música y sonidos originales de Jc Studio. Hecho con Blender y Unreal® Engine; esta página usa three.js. Tipografía Fredoka, con licencia OFL 1.1. Unreal® es una marca registrada de Epic Games, Inc. en Estados Unidos y otros países.</p>
+  </div>
+ </div>
+</footer>
+
+<div id="hud" hidden>
+ <div class="pildora" aria-label="Estrellas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b id="estrellas">0</b></div>
+ <div class="pildora" id="vidas" aria-label="Intentos"></div>
+ <div class="pildora"><b id="metros">0 m</b></div>
+ <button id="pausa" class="chico">Pausa</button>
+ <p id="ayuda"></p>
+</div>
+<div id="cartel" hidden role="dialog" aria-modal="true" aria-labelledby="ct"><div class="panel">
+ <h2 id="ct"></h2><p id="cx" class="grande"></p>
+ <p class="fila"><button id="otra" class="jugar"></button><button id="salir">Volver a la página</button></p>
+</div></div>
+<div id="nombre" hidden></div>
+<audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
+<script type="module" src="/pipo/pagina.js"></script>
+</body>
+</html>
