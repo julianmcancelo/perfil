@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "channels": {
+    "windowsStore": {
+      "latestVersion": "0.1.5",
+      "minRequiredVersion": "0.1.4",
+      "updateUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6",
+      "notesEs": "Dragoncito que vuela al saltar, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+    },
+    "windowsDirect": {
+      "latestVersion": "0.1.5",
+      "minRequiredVersion": "0.1.4",
+      "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
+      "notesEs": "Versión portátil 0.1.5 con Dragoncito jugable, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+    },
+    "androidPlay": {
+      "latestVersion": "0.1.5",
+      "minRequiredVersion": "0.1.4",
+      "updateUrl": "",
+      "notesEs": "Próximamente en Google Play."
+    },
+    "androidDirect": {
+      "latestVersion": "0.1.5",
+      "minRequiredVersion": "0.1.4",
+      "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
+      "notesEs": "APK 0.1.5 con Dragoncito jugable, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+    }
+  }
+}
