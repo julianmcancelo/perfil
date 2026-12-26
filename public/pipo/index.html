@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title>PIPO: Rainbow Rush</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Conocé a Pipo y explorá el Bosque Arcoíris en 3D. El juego llega próximamente a Windows.">
+<meta name="description" content="Conocé a Pipo y a Dragoncito y explorá el Bosque Arcoíris en 3D. Versión 0.1.4 con 52 prendas en el Ropero para Windows y Android.">
 <link rel="canonical" href="https://juliancancelo.com.ar/pipo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="PIPO: Rainbow Rush">
-<meta property="og:description" content="Ayudá a Pipo a devolverle los colores al arcoíris. El juego llega próximamente a Windows.">
+<meta property="og:description" content="Ayudá a Pipo a devolverle los colores al arcoíris. Versión 0.1.4 con Dragoncito que vuela al saltar y 52 prendas en el Ropero.">
 <meta property="og:url" content="https://juliancancelo.com.ar/pipo">
 <meta property="og:image" content="https://juliancancelo.com.ar/pipo/arte/compartir.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=4a2de0de">
+<link rel="stylesheet" href="/pipo/estilo.css?v=014">
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -24,7 +24,7 @@
 
 <header id="barra">
  <nav aria-label="Secciones">
-  <a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#descarga">Descarga</a>
+  <a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#novedades">v0.1.4</a><a href="#descarga">Descarga</a>
  </nav>
  <div class="der">
   <button id="colores" class="chico" aria-expanded="false" aria-controls="faltan"><svg class="arco" viewBox="0 0 100 54" aria-hidden="true" style="--an:5"><path data-color="0" d="M4 52A46 46 0 0 1 96 52"/><path data-color="1" d="M9 52A41 41 0 0 1 91 52"/><path data-color="2" d="M14 52A36 36 0 0 1 86 52"/><path data-color="3" d="M19 52A31 31 0 0 1 81 52"/><path data-color="4" d="M24 52A26 26 0 0 1 76 52"/><path data-color="5" d="M29 52A21 21 0 0 1 71 52"/><path data-color="6" d="M34 52A16 16 0 0 1 66 52"/></svg><span id="cuantos">0 de 7</span></button>
@@ -44,7 +44,7 @@
   <div class="panel">
    <p class="grande">El arcoíris del bosque perdió sus siete colores. ¿Ayudás a Pipo a encontrarlos?</p>
    <a class="jugar" href="#pipo">Explorar el bosque</a>
-   <p class="nota" id="aviso">El juego completo llega próximamente a Windows. <a href="#descarga">Ver cómo es</a></p>
+   <p class="nota" id="aviso">Versión 0.1.4: ahora con Ropero de 52 prendas y Dragoncito que vuela al saltar. <a href="#descarga">Ver descarga</a></p>
   </div>
  </div>
 </section>
@@ -135,10 +135,54 @@
   </div>
   <div>
    <h2>El juego se descarga a la compu</h2>
-   <p class="grande">Es para Windows. Se baja una sola vez y después se juega sin internet.</p>
-   <p class="estado"><b>Próximamente</b>La descarga va a estar en este mismo lugar.</p>
+   <p class="grande">Es gratis para Windows y Android. Se baja una sola vez y después se juega 100 % sin internet.</p>
+   <p class="estado"><b>Versión 0.1.4 · Disponible en Windows</b>Con Ropero de 52 prendas y el nuevo personaje jugable Dragoncito. <a class="jugar chico-cta" href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Ver en Microsoft Store</a></p>
    <div id="muestra"><p>Mientras tanto, acá hay una carrera cortita para probar sin bajar nada.</p>
    <button id="jugar" disabled>Probar una mini carrera</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="banda novedades" id="novedades" aria-labelledby="novedades-title">
+ <div class="ancho">
+  <div class="dragon-card">
+   <img src="/pipo/arte/dragoncito.png" width="512" height="512" loading="lazy" alt="Dragoncito, nuevo personaje jugable de PIPO: Rainbow Rush">
+   <div>
+    <p class="etiqueta">Novedad en versión 0.1.4</p>
+    <h2 id="novedades-title">¡Conocé a Dragoncito, que vuela al saltar!</h2>
+    <p class="grande">Elegilo directo desde el Ropero para salir a correr por el Bosque Arcoíris. Cada vez que saltás, Dragoncito extiende sus alitas, planea suavemente por el aire y deja una estela cálida dorada-anaranjada.</p>
+   </div>
+  </div>
+  <div class="ropero-bloque">
+   <h3>El Ropero creció a 52 prendas (3 sets nuevos)</h3>
+   <p>Las estrellas de cada carrera se guardan para canjear ropa y accesorios 100 % estéticos en 7 solapas (Cabeza, Cara, Cuello, Cuerpo, Espalda, Pies y Estela), sin plata real ni cajas al azar:</p>
+   <div class="sets-grid">
+    <div class="tarjeta"><b>Guardianes del Bosque</b><p>Gorrito tortuguita, antiparras de burbujas, buzo de dragoncito, mochila caparazón y botitas de rayito.</p></div>
+    <div class="tarjeta"><b>Explorador de Flora</b><p>Gorrito explorador, lentes de botánico, chaleco de guardabosques, alitas de pétalos y botitas de explorador.</p></div>
+    <div class="tarjeta"><b>Pijama Dragoncito</b><p>Capucha Dragoncito con cuernitos, pijama con llamita en la panza, alitas de dragón y pantuflas con garritas.</p></div>
+   </div>
+  </div>
+  <div class="actualizaciones-bloque" id="actualizaciones">
+   <h3>Actualizaciones</h3>
+   <p>En «Acerca de» podés ver qué versión tenés. Para consultar si hay una nueva, pedile ayuda a una persona adulta.</p>
+   <details>
+    <summary class="chico-cta">Soy una persona adulta y quiero ver las opciones</summary>
+    <div class="sets-grid">
+     <div class="tarjeta">
+      <b>Microsoft Store</b>
+      <p>Si instalaste PIPO desde la tienda de Windows, abrí la ficha y elegí «Actualizar» si aparece. La tienda puede ofrecer una versión distinta de la que ves acá.</p>
+      <a class="chico-cta" href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Ver en Microsoft Store</a>
+     </div>
+     <div class="tarjeta">
+      <b>Windows portátil</b>
+      <p>Si abrís el juego desde una carpeta, consultá a quien te pasó la copia. Conservá la carpeta anterior y usá una nueva para la próxima versión. La tienda no actualiza esa copia.</p>
+     </div>
+     <div class="tarjeta">
+      <b>Android</b>
+      <p>Si usás un APK de prueba, no desinstales PIPO ni borres sus datos. Podés perder la partida. Pedí una actualización con la misma firma. Por ahora no hay una ficha pública confirmada en Google Play.</p>
+     </div>
+    </div>
+   </details>
   </div>
  </div>
 </section>
@@ -152,7 +196,7 @@
     <div><dt>Sin publicidad ni compras</dt><dd>Tampoco pide crear una cuenta ni tiene chat.</dd></div>
     <div><dt>Funciona sin internet</dt><dd>El récord y las opciones quedan guardados en la compu.</dd></div>
     <div><dt>Perder da risa</dt><dd>Pipo tropieza, se levanta y se vuelve a intentar enseguida.</dd></div>
-    <div><dt>Enlaces con permiso</dt><dd>Para abrir una página, una persona adulta resuelve una cuenta.</dd></div>
+    <div><dt>Enlaces con permiso</dt><dd>Para abrir una página, una persona adulta resuelve una cuenta. <a href="/pipo/privacidad">Ver política de privacidad</a>.</dd></div>
    </dl>
   </div>
  </div>
