@@ -2,28 +2,28 @@
   "schema": 2,
   "channels": {
     "windowsStore": {
-      "latestVersion": "0.1.5",
-      "minRequiredVersion": "0.1.4",
+      "latestVersion": "0.1.6",
+      "minRequiredVersion": "0.1.5",
       "updateUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6",
-      "notesEs": "Dragoncito que vuela al saltar, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+      "notesEs": "Nuevo menú de Personajes, Dragoncito vestible con paridad total (meta 500 estrellas) y Ranking global con apodos seguros."
     },
     "windowsDirect": {
-      "latestVersion": "0.1.5",
-      "minRequiredVersion": "0.1.4",
+      "latestVersion": "0.1.6",
+      "minRequiredVersion": "0.1.5",
       "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "Versión portátil 0.1.5 con Dragoncito jugable, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+      "notesEs": "Versión portátil 0.1.6: menú de Personajes, Dragoncito vestible con misma física que Pipo y Ranking global con apodos curados."
     },
     "androidPlay": {
-      "latestVersion": "0.1.5",
-      "minRequiredVersion": "0.1.4",
+      "latestVersion": "0.1.6",
+      "minRequiredVersion": "0.1.5",
       "updateUrl": "",
       "notesEs": "Próximamente en Google Play."
     },
     "androidDirect": {
-      "latestVersion": "0.1.5",
-      "minRequiredVersion": "0.1.4",
+      "latestVersion": "0.1.6",
+      "minRequiredVersion": "0.1.5",
       "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "APK 0.1.5 con Dragoncito jugable, 52 prendas en el Ropero y aviso seguro de actualizaciones."
+      "notesEs": "APK 0.1.6: menú de Personajes, Dragoncito vestible con misma física que Pipo y Ranking global con apodos curados."
     }
   }
 }
