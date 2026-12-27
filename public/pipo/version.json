@@ -2,28 +2,28 @@
   "schema": 2,
   "channels": {
     "windowsStore": {
-      "latestVersion": "0.1.6",
+      "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
       "updateUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6",
-      "notesEs": "Nuevo menú de Personajes, Dragoncito vestible con paridad total (meta 500 estrellas) y Ranking global con apodos seguros."
+      "notesEs": "Nuevo gatito Argón con Doble Salto Felino (4.000 ★), Pipo con Imán Arcoíris, Dragoncito con Planeo con Alas (2.000 ★), filtro por personaje en Ranking y piloto OTA con Estela Cometa."
     },
     "windowsDirect": {
-      "latestVersion": "0.1.6",
+      "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
       "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "Versión portátil 0.1.6: menú de Personajes, Dragoncito vestible con misma física que Pipo y Ranking global con apodos curados."
+      "notesEs": "Versión portátil 0.1.7: gatito Argón con Doble Salto, Pipo con Imán Arcoíris, Dragoncito con Planeo, Ranking por personaje y piloto OTA verificado."
     },
     "androidPlay": {
-      "latestVersion": "0.1.6",
+      "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
       "updateUrl": "",
-      "notesEs": "Próximamente en Google Play."
+      "notesEs": "Pendiente ficha oficial de Google Play."
     },
     "androidDirect": {
-      "latestVersion": "0.1.6",
+      "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
       "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "APK 0.1.6: menú de Personajes, Dragoncito vestible con misma física que Pipo y Ranking global con apodos curados."
+      "notesEs": "APK 0.1.7: gatito Argón con Doble Salto, Pipo con Imán Arcoíris, Dragoncito con Planeo, Ranking por personaje y piloto OTA verificado."
     }
   }
 }
