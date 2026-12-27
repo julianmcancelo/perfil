@@ -208,8 +208,23 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
 .dragon-card{background:var(--crema);border-radius:30px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center}
 .dragon-card img{width:100%;max-width:200px;margin:0 auto;border-radius:24px;background:#fff;padding:10px}
 .etiqueta{display:inline-block;background:#fff0a3;border:2px solid var(--mango);border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
-.ropero-bloque,.actualizaciones-bloque{background:var(--crema);border-radius:30px;padding:clamp(22px,3vw,34px)}
-.ropero-bloque h3,.actualizaciones-bloque h3{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);display:block}
+.ropero-bloque,.actualizaciones-bloque,.personajes-bloque{background:var(--crema);border-radius:30px;padding:clamp(22px,3vw,34px)}
+.ropero-bloque h3,.actualizaciones-bloque h3,.personajes-bloque h3{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);display:block}
+.chars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:20px}
+.char-card{background:#fff;border-radius:24px;padding:20px 18px;text-align:center;box-shadow:0 5px 0 #ead7b7;display:flex;flex-direction:column;align-items:center}
+.char-card img{width:144px;height:144px;object-fit:contain;border-radius:20px;background:#fff8ea;padding:8px;margin-bottom:12px}
+.char-meta{display:inline-block;background:#fff0a3;border:2px solid var(--mango);border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
+.char-card b{display:block;font-size:23px;line-height:1.15;margin-bottom:4px}
+.char-hab{font-weight:700;font-size:17px;margin-bottom:6px}
+.char-card p{font-size:16px;margin:0 auto}
+.soon-sub{margin:26px 0 6px;font-size:clamp(20px,2.4vw,25px);display:block}
+.soon-card{background:#f7efe1;border:2.5px dashed #c8b093;border-radius:22px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.silueta{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff6e2,#ead7bc);display:grid;place-items:center;margin-bottom:10px;position:relative}
+.silueta svg{width:84px;height:84px;fill:#4a3228}
+.silueta .q{position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;background:var(--mango);color:var(--tinta);font-weight:700;font-size:18px;display:grid;place-items:center;border:2px solid #fff}
+.soon-badge{display:inline-block;background:#e7dffc;color:var(--tinta);border-radius:99px;padding:2px 12px;font-weight:700;font-size:13px;margin-bottom:6px}
+.soon-card b{display:block;font-size:19px;margin-bottom:4px}
+.soon-card p{font-size:15px;margin:0 auto}
 .sets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:18px}
 .tarjeta{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #ead7b7}
 .tarjeta b{display:block;font-size:20px;margin-bottom:6px}

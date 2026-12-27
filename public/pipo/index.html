@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=015">
+<link rel="stylesheet" href="/pipo/estilo.css?v=017">
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -145,12 +145,62 @@
 
 <section class="banda novedades" id="novedades" aria-labelledby="novedades-title">
  <div class="ancho">
-  <div class="dragon-card">
-   <img src="/pipo/arte/argon.png" width="512" height="512" loading="lazy" alt="Argón, nuevo gatito jugable de PIPO: Rainbow Rush">
-   <div>
-    <p class="etiqueta">Novedad en versión 0.1.7</p>
-    <h2 id="novedades-title">¡Llegó Argón y ahora cada personaje tiene su habilidad única!</h2>
-    <p class="grande">Elegí entre <b>Pipo</b> (0 ★, Imán Arcoíris), <b>Dragoncito</b> (2.000 ★, Planeo con Alas; quienes lo ganaron en 0.1.6 lo conservan) y el gatito <b>Argón</b> (4.000 ★, Doble Salto Felino). Todos se visten en el Ropero, sin botones nuevos y respetando siempre la roca de 150 cm. Además sumamos filtro por personaje en el Ranking y piloto OTA verificado con SHA-256 (Estela Cometa OTA, 150 ★).</p>
+  <div class="personajes-bloque" id="personajes">
+   <p class="etiqueta">Novedad en versión 0.1.7 · 0 botones nuevos</p>
+   <h2 id="novedades-title">Personajes y Habilidades</h2>
+   <p class="grande">Elegí entre los 3 personajes jugables —todos vestibles en el Ropero (52 prendas + piloto OTA) y con Ranking global filtrado por personaje— y conocé las siluetas de quienes llegan pronto:</p>
+   <div class="chars-grid">
+    <article class="char-card">
+     <img src="/pipo/arte/nivel_tranquilo.webp" width="290" height="290" loading="lazy" alt="Pipo, zorrito del Bosque Arcoíris">
+     <span class="char-meta">0 ★ · Inicio</span>
+     <b>Pipo</b>
+     <div class="char-hab">Imán Arcoíris</div>
+     <p>Atrae suavemente las estrellas cercanas mientras corre por el bosque.</p>
+    </article>
+    <article class="char-card">
+     <img src="/pipo/arte/dragoncito.png" width="512" height="512" loading="lazy" alt="Dragoncito con alas esculpidas">
+     <span class="char-meta">2.000 ★ acumuladas</span>
+     <b>Dragoncito</b>
+     <div class="char-hab">Planeo con Alas</div>
+     <p>Planea suave (~0,8 s) al bajar del salto. Quienes lo ganaron en 0.1.6 lo conservan.</p>
+    </article>
+    <article class="char-card">
+     <img src="/pipo/arte/argon.png" width="512" height="512" loading="lazy" alt="Argón, gatito jugable de PIPO: Rainbow Rush">
+     <span class="char-meta">4.000 ★ acumuladas</span>
+     <b>Argón</b>
+     <div class="char-hab">Doble Salto Felino</div>
+     <p>Hace un salto extra en el aire con pirueta y chispas, respetando siempre la roca.</p>
+    </article>
+   </div>
+   <h3 class="soon-sub">Próximamente en el Bosque Arcoíris</h3>
+   <div class="chars-grid">
+    <article class="soon-card">
+     <div class="silueta" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><ellipse cx="38" cy="24" rx="9" ry="22" transform="rotate(-10 38 24)"/><ellipse cx="62" cy="24" rx="9" ry="22" transform="rotate(10 62 24)"/><circle cx="50" cy="52" r="22"/><ellipse cx="50" cy="79" rx="18" ry="15"/><circle cx="72" cy="80" r="7"/></svg>
+      <span class="q">?</span>
+     </div>
+     <span class="soon-badge">Próximamente</span>
+     <b>Conejito Saltarín</b>
+     <p>¡Muy pronto en próximas actualizaciones!</p>
+    </article>
+    <article class="soon-card">
+     <div class="silueta" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M22 64 C22 36, 78 36, 78 64 Z"/><circle cx="79" cy="55" r="11"/><ellipse cx="34" cy="72" rx="8" ry="6"/><ellipse cx="64" cy="72" rx="8" ry="6"/><ellipse cx="18" cy="62" rx="6" ry="4"/></svg>
+      <span class="q">?</span>
+     </div>
+     <span class="soon-badge">Próximamente</span>
+     <b>Tortuguita Mágica</b>
+     <p>¡Muy pronto en próximas actualizaciones!</p>
+    </article>
+    <article class="soon-card">
+     <div class="silueta" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="31" cy="29" r="11"/><circle cx="69" cy="29" r="11"/><circle cx="50" cy="46" r="22"/><ellipse cx="50" cy="76" rx="22" ry="17"/><circle cx="29" cy="70" r="8"/><circle cx="71" cy="70" r="8"/></svg>
+      <span class="q">?</span>
+     </div>
+     <span class="soon-badge">Próximamente</span>
+     <b>Osito Nube</b>
+     <p>¡Muy pronto en próximas actualizaciones!</p>
+    </article>
    </div>
   </div>
   <div class="ropero-bloque">
