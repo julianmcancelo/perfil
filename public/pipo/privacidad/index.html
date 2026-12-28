@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacidad de PIPO: Rainbow Rush</title>
-<meta name="description" content="PIPO: Rainbow Rush no pide ni envía datos personales.">
+<meta name="description" content="Qué guarda PIPO: Rainbow Rush, qué consulta en internet y qué envía el ranking, que viene apagado.">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;src:url(/pipo/arte/Fredoka-Medium.ttf);font-display:swap}
 @font-face{font-family:Fredoka;font-weight:700;src:url(/pipo/arte/Fredoka-Bold.ttf);font-display:swap}
@@ -25,14 +25,30 @@ section[lang=en]{border-top:3px solid #ffaa42;margin-top:48px}
 <main>
 <a href="/pipo">Volver a la página de PIPO</a>
 <h1>Privacidad de PIPO: Rainbow Rush</h1>
-<p class="breve">El juego no pide, no guarda ni envía datos personales de quien juega, sea grande o chico.</p>
+<p class="breve">El juego no pide nombre, correo, edad ni ubicación, y no tiene publicidad. Desde la versión 0.1.9, el ranking en internet viene apagado y solo lo prende una persona adulta. Las versiones 0.1.6, 0.1.7 y 0.1.8 lo traen prendido: <a href="#anteriores">qué hacen y qué guardamos</a>.</p>
 <p>Vigente desde el 28 de diciembre de 2026.</p>
-<h2>Qué guarda el juego</h2>
-<p>Los récords, las estrellas juntadas, los accesorios del Ropero (incluyendo caché local verificado de accesorios estéticos OTA), el personaje elegido, los personajes desbloqueados, un apodo ficticio curado y un identificador aleatorio anónimo (UUID) por instalación. Todo se guarda localmente en tu dispositivo.</p>
-<h2>Ranking global, contenido OTA y red mínima</h2>
-<p>El juego funciona completamente sin internet. Si hay conexión, puede hacer tres consultas: leer la política de versiones (<code>/api/config</code> con respaldo en <code>version.json</code>) para avisar si hay una versión nueva, descargar accesorios estéticos del piloto OTA verificados criptográficamente con SHA-256 (sin ejecutar código externo ni enviar datos del usuario), y sincronizar el Ranking global enviando únicamente el puntaje, las estrellas y la duración de la carrera, las estrellas acumuladas, el nivel, el personaje, la plataforma, la versión del juego y por dónde se instaló, el apodo ficticio elegido de una lista fija (sin texto libre) y el UUID anónimo (que el servidor guarda solo como resumen criptográfico SHA-256). Nunca se envían nombres reales, correos, ubicación ni datos del dispositivo.</p>
+<h2>Qué guarda el juego en tu aparato</h2>
+<p>Los récords, las estrellas, la ropa del Ropero, los personajes, las opciones, un apodo de fantasía y un código al azar que identifica esa instalación. Desde la versión 0.1.9, mientras el ranking esté apagado, el apodo y el código no salen del aparato.</p>
+<h2>El ranking en internet, desde la versión 0.1.9</h2>
+<p>Viene apagado. Para prenderlo, una persona adulta tiene que resolver una multiplicación en una pantalla que explica qué se envía. Se apaga cuando quieras, sin preguntas, desde Ranking o desde Opciones.</p>
+<p>Si está prendido, el juego envía a nuestro servidor:</p>
+<ul>
+<li>El código al azar de esa instalación. Sirve para reconocer tus puntajes. No dice quién sos, pero es siempre el mismo.</li>
+<li>El apodo de fantasía, que se elige de una lista fija. No se puede escribir un nombre.</li>
+<li>El puntaje, las estrellas y la duración de la carrera, el total de estrellas juntadas, el nivel y el personaje.</li>
+<li>Si es Android o Windows, la versión del juego y desde dónde se instaló.</li>
+</ul>
+<p>El servidor guarda el código transformado (con SHA-256), no el original. En el ranking público se ven el apodo, el puntaje o las estrellas, el personaje y la plataforma. No usamos nada de esto para publicidad, no lo vendemos y no lo compartimos con otras empresas, salvo Cloudflare, que aloja el servidor.</p>
+<p>Apagar el ranking corta los envíos, pero no borra los puntajes ya enviados. Para pedir que los borremos, escribinos y decinos el apodo completo, con su número.</p>
+<h2 id="anteriores">Si tenés la versión 0.1.6, 0.1.7 o 0.1.8</h2>
+<p>El número de versión figura en «Acerca de». Estas versiones traen el ranking prendido, no piden permiso y no tienen un botón para apagarlo. Con internet, envían los datos de la lista de arriba al terminar una carrera con puntaje y al cambiar el apodo. Si algo quedó sin enviar, lo mandan al abrir el juego o el Ranking. Al abrir el Ranking también envían el código, para buscar tu puesto.</p>
+<p>Desde el 28 de diciembre de 2026, nuestro servidor contesta esos envíos pero no guarda lo que traen. Los puntajes que llegaron antes siguen guardados y pueden verse en el ranking. Podés pedir que los borremos, como se explica arriba.</p>
+<p>Para que el juego deje de enviarlos, actualizalo a la 0.1.9 o a una posterior cuando esté disponible donde lo bajaste. Mientras tanto, se puede jugar sin internet.</p>
+<h2>Qué consulta al abrirse</h2>
+<p>Se puede jugar sin internet. Si hay conexión, al abrirse el juego consulta si hay una versión nueva y, salvo en la versión de Microsoft Store, si hay ropa nueva para el Ropero. Esas consultas pueden llevar la plataforma, la versión del juego y la del sistema, nunca el código ni el apodo.</p>
+<p>Como en cualquier conexión, el servidor recibe la dirección IP para poder responder. El juego no la guarda ni la usa para saber quién sos. Los servidores son de Cloudflare y Amazon, que pueden registrarla por seguridad según sus propias reglas.</p>
 <h2>Qué no tiene</h2>
-<p>No tiene cuentas, inicio de sesión, chat, texto libre, publicidad, compras ni herramientas de seguimiento o telemetría.</p>
+<p>No tiene cuentas, inicio de sesión, chat, texto libre, publicidad, compras ni seguimiento de lo que hacés.</p>
 <h2>Enlaces a páginas web</h2>
 <p>En «Acerca de» hay enlaces a otros sitios. Para abrirlos, una persona adulta tiene que resolver una multiplicación. Esos sitios tienen sus propias reglas de privacidad.</p>
 <h2>Si lo bajás de Microsoft Store</h2>
@@ -40,13 +56,21 @@ section[lang=en]{border-top:3px solid #ffaa42;margin-top:48px}
 <h2>Si lo bajás de Google Play</h2>
 <p>Google maneja la descarga y la cuenta con su <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>. A quienes publican les puede mostrar estadísticas, como la cantidad de descargas o de fallas.</p>
 <h2>Cómo borrar lo guardado</h2>
+<p>Esto borra lo que está en tu aparato. Los puntajes ya enviados al ranking se piden aparte, como se explica arriba.</p>
 <p><strong>En Android:</strong> desinstalá el juego, o abrí los ajustes del aparato, entrá en la información de PIPO y borrá sus datos. No se puede deshacer.</p>
 <p><strong>En Windows:</strong> si desinstalás el juego, los récords y las opciones quedan en la computadora. Para borrarlos, cerrá el juego y eliminá la carpeta <span style="overflow-wrap:anywhere">%LOCALAPPDATA%\PipoRush</span>. Podés pegar esa dirección en la barra del Explorador de archivos. No se puede deshacer.</p>
 <h2>Contacto</h2>
 <p>El juego lo hace Jc Studio, de Julian Cancelo. Para consultas, escribí desde <a href="https://juliancancelo.com.ar">juliancancelo.com.ar</a>. Si algo de esta página cambia, vamos a actualizar la fecha de arriba.</p>
 <section lang="en">
 <h2>In English</h2>
-<p>PIPO: Rainbow Rush does not collect, store or send personal information from players of any age, including children under 13. High scores, collected stars, wardrobe items (including a locally cached, SHA-256-verified cosmetic OTA item), unlocked characters, a curated fictional alias, a random anonymous installation UUID, and settings are saved locally on the computer, phone or tablet. On Android, uninstalling the game or clearing its data erases them from the device. On Windows they stay after uninstalling; to erase them, close the game and delete the folder <span style="overflow-wrap:anywhere">%LOCALAPPDATA%\PipoRush</span>. The game has no accounts, login, chat, free text, ads, purchases or tracking, and plays fully offline. When an internet connection is available, it may read public version configuration (<code>/api/config</code> with <code>version.json</code> fallback) to check for updates, fetch SHA-256-verified cosmetic OTA metadata without sending any user data, and sync the global leaderboard using only the curated fictional alias, run score, run stars, run duration, lifetime stars, level, character, platform, game version, install channel, and the random anonymous UUID (stored server-side only as a SHA-256 hash), with zero personal or device data. Links to websites open only after an adult solves a multiplication. Microsoft handles Store downloads under its own <a href="https://privacy.microsoft.com/en-us/privacystatement">privacy statement</a> and Google handles Google Play downloads under its own <a href="https://policies.google.com/privacy?hl=en">privacy policy</a>. Both may show publishers statistics such as downloads or crashes. Contact: <a href="https://juliancancelo.com.ar">juliancancelo.com.ar</a>.</p>
+<p>PIPO: Rainbow Rush does not ask for a name, email, age or location, and it has no ads, purchases, accounts, chat or tracking.</p>
+<p><strong>On your device.</strong> The game saves scores, stars, outfits, characters, settings, a made-up nickname and a random code that identifies that installation. From version 0.1.9, while the online leaderboard is off, the nickname and the code stay on the device.</p>
+<p><strong>From version 0.1.9, the online leaderboard is off by default.</strong> Only an adult can turn it on, by solving a multiplication on a screen that explains what is sent. It can be turned off at any time from the leaderboard or from the options. While it is on, the game sends our server: the random installation code, the nickname (picked from a fixed list, never typed), the score, stars and duration of the run, total stars, level, character, platform, game version and install source. The code is persistent, and the server stores only its SHA-256 hash. The public leaderboard shows the nickname, score or stars, character and platform. We do not use this for advertising, sell it, or share it with anyone except Cloudflare, which hosts the server.</p>
+<p><strong>Versions 0.1.6, 0.1.7 and 0.1.8.</strong> In these versions the leaderboard is on, they do not ask for permission, and there is no button to turn it off. When online, they send the data listed above after a run with a score and when the nickname is changed. Anything left unsent goes out when the game or the leaderboard is opened. Opening the leaderboard also sends the code, to look up your position. Since December 28, 2026, our server replies to those submissions but does not store them. Scores received before that date remain stored and may appear on the leaderboard until you ask us to erase them. To stop the sending, update to 0.1.9 or later when it is available where you got the game, or play offline.</p>
+<p><strong>Deletion.</strong> Turning the leaderboard off stops new data from being sent, but does not erase scores already sent. To have them erased, contact us with the full nickname, including its number.</p>
+<p><strong>When the game opens.</strong> It can be played offline. When there is a connection, it checks for a new version and, except in the Microsoft Store version, for new outfits. Those requests may carry the platform, game version and system version, never the code or the nickname. As with any connection, servers receive the IP address in order to reply. The game does not store it or use it to identify anyone. The servers belong to Cloudflare and Amazon, which may log it for security under their own policies.</p>
+<p><strong>Erasing local data.</strong> On Android, uninstall the game or clear its data. On Windows, saved data stays after uninstalling: close the game and delete the folder <span style="overflow-wrap:anywhere">%LOCALAPPDATA%\PipoRush</span>.</p>
+<p>Links to websites open only after an adult solves a multiplication. Microsoft handles Store downloads under its own <a href="https://privacy.microsoft.com/en-us/privacystatement">privacy statement</a> and Google handles Google Play downloads under its own <a href="https://policies.google.com/privacy?hl=en">privacy policy</a>. Both may show publishers statistics such as downloads or crashes. Contact: <a href="https://juliancancelo.com.ar">juliancancelo.com.ar</a>.</p>
 </section>
 </main>
 </body>
