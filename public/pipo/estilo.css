@@ -202,6 +202,8 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
  .pildora{padding:4px 11px;font-size:19px;min-height:44px;gap:5px}.pildora svg{width:22px;height:22px}
  #pausa{min-height:44px;padding:6px 12px}#hud{gap:6px}
 }
+@media(max-width:480px){#barra{gap:6px;padding-inline:10px}#barra nav{padding:0 5px;flex:none}#barra nav a{padding:8px 5px;font-size:14px}#barra nav a[href="#bosque"]{display:none}#barra .der{gap:5px;flex:none}#colores{padding-inline:9px;gap:5px;font-size:14px;white-space:nowrap}#colores .arco{width:26px}}
+@media(max-width:372px){#barra nav a[href="#ropero"]{display:none}}
 @media(max-width:400px){dl{grid-template-columns:minmax(0,1fr);gap:20px}}
 .novedades{--c:#ffe5b8}
 .novedades h3{margin:0;font-size:clamp(22px,2.4vw,28px);display:block;line-height:1.15}
