@@ -71,7 +71,7 @@ function tunel() {
     for (const [geo, col] of FIG[i]()) { const m = new THREE.MeshStandardMaterial({ color: col || color, roughness: .42, side: THREE.DoubleSide }); m.onBeforeCompile = sh => { sh.vertexShader = 'varying float vY;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvY=position.y;'); sh.fragmentShader = 'varying float vY;\n' + sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb*=.9+.1*sin(vY*3600.);'); }; const o = new THREE.Mesh(geo, m); o.userData.i = i; g.add(o); toca.push(o); }
     box.setFromObject(g); const c = box.getCenter(new THREE.Vector3()), t = box.getSize(new THREE.Vector3()); g.children.forEach(o => o.position.sub(c)); const eje2 = new THREE.Group(); eje2.add(g); eje2.scale.setScalar(.82 / Math.max(t.x, t.y, t.z)); g.rotation.x = i > 1 ? 1.05 : 0; eje2.position.copy(lugar(s, ang, LADO)); scene.add(eje2);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'marca'; b.innerHTML = `<strong>${p.n}</strong><span>${p.s}</span><em>${p.d}</em>`; b.style.setProperty('--k', color); b.hidden = true; marcas.append(b);
-    const o = { i, s, ang, o: eje2, b, vuelta: 0, gira: i, paso: false }; b.onclick = () => tocar(o); return o;
+    const o = { i, s, ang, o: eje2, b, vuelta: 0, gira: i, paso: false }; b.onclick = e => { if (!e.detail) tocar(o); }; return o;
   });
   const tocar = o => { o.vuelta = 9; sfx.star(); const v = !o.b.classList.contains('abre'); cosas.forEach(q => q.b.classList.toggle('abre', q === o && v)); };
 
@@ -83,8 +83,8 @@ function tunel() {
   let s = 0, vel = 0, giro = 0, giroV = 0, auto = false, drag = null, sale = 0, avisado = false, cerca = false, arranco = false; const mira = { x: 0, y: 0, tx: 0, ty: 0, on: 0 };
   const porPx = () => L / (2.1 * Math.max(620, innerHeight)), empezar = () => { if (arranco) return; arranco = true; caja.classList.add('va'); };
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), cual = e => { pt.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(pt, cam); ray.far = 11; const h = ray.intersectObjects(toca, false)[0]; return h ? cosas[h.object.userData.i] : null; };
-  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, d: null, t: e.timeStamp }; caja.classList.add('agarra'); });
-  cv.addEventListener('pointermove', e => {
+  caja.addEventListener('pointerdown', e => { if (drag || e.target.closest('#directo')) return; const m = e.target.closest('.marca'); caja.setPointerCapture(e.pointerId); drag = { m: m && cosas.find(o => o.b === m), id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, d: null, t: e.timeStamp }; caja.classList.add('agarra'); });
+  caja.addEventListener('pointermove', e => {
     mira.tx = e.clientX / innerWidth * 2 - 1; mira.ty = 1 - e.clientY / innerHeight * 2; mira.on = 1;
     if (!drag || drag.id !== e.pointerId) { if (e.pointerType === 'mouse') { const o = cual(e); cv.classList.toggle('toca', !!o); if (o && !o.sobre) { o.vuelta = Math.max(o.vuelta, 4); sfx.tick(); } cosas.forEach(q => { q.sobre = q === o; }); } return; }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y, tx = e.clientX - drag.x0, ty = e.clientY - drag.y0, T = Math.hypot(tx, ty);
@@ -92,8 +92,8 @@ function tunel() {
     drag.x = e.clientX; drag.y = e.clientY; const a = (dx * drag.d[0] + dy * drag.d[1]) * porPx(), dt = Math.max(8, e.timeStamp - drag.t) / 1000; drag.t = e.timeStamp;
     s += a; vel = vel * .7 + THREE.MathUtils.clamp(a / dt, -26, 26) * .3; giroV += dx * .0016;
   });
-  const soltar = e => { if (!drag || drag.id !== e.pointerId) return; const o = !drag.d && e.type === 'pointerup' && cual(e); drag = null; caja.classList.remove('agarra'); if (o) tocar(o); };
-  cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
+  const soltar = e => { if (!drag || drag.id !== e.pointerId) return; const o = !drag.d && e.type === 'pointerup' && (drag.m || cual(e)); drag = null; caja.classList.remove('agarra'); if (o) tocar(o); };
+  caja.addEventListener('pointerup', soltar); caja.addEventListener('pointercancel', soltar);
   caja.addEventListener('wheel', e => { e.preventDefault(); empezar(); if (calm) return ir(); vel = THREE.MathUtils.clamp(vel + e.deltaY * (e.deltaMode ? 1 : .03), -14, 20); }, { passive: false });
   const ir = () => { auto = true; empezar(); if (calm && lista) terminar(); };
   $('#directo').onclick = ir;
