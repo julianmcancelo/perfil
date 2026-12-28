@@ -252,6 +252,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   }
 
   // ---------- los otros personajes y la ropa ----------
+  const propio = new THREE.Color(1, 1, 1);
   // Comparten el esqueleto de Pipo, igual que en el juego: se mueven y se visten con lo mismo. Cada pieza se baja recién cuando se usa.
   let mallaPipo; cuerpo.traverse(o => { if (o.isSkinnedMesh) mallaPipo = o; });
   cuerpo.updateWorldMatrix(true, true);
@@ -280,7 +281,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   };
   async function personaje(n) {
     const v = ++turno;
-    if (!elenco[n]) { const [g, c, r] = await Promise.all([pieza(`arte/${n}.json`), textura(`arte/${n}_color.webp`, true), textura(`arte/${n}_normal.webp`, false)]); c.anisotropy = 4; elenco[n] ||= conHuesos(g, preparar(new THREE.MeshStandardMaterial({ map: c, normalMap: r, normalScale: new THREE.Vector2(.8, -.8), roughness: .82, metalness: 0 }), { bosque: false, curva: false })); }
+    if (!elenco[n]) { const [g, c, r] = await Promise.all([pieza(`arte/${n}.json`), textura(`arte/${n}_color.webp`, true), textura(`arte/${n}_normal.webp`, false)]); c.anisotropy = 4; const m = preparar(new THREE.MeshStandardMaterial({ map: c, normalMap: r, normalScale: new THREE.Vector2(1.25, -1.25), roughness: .82, metalness: 0, color: propio }), { bosque: false, curva: false }); m.color = propio; elenco[n] ||= conHuesos(g, m); }
     if (v !== turno) return false; quien = n;
     await Promise.all(Object.keys(elegida).map(l => l !== 'estela' && elegida[l] && vestir(l, elegida[l]))).catch(() => {}); // cada uno tiene su talle
     if (v !== turno) return false; for (const k in elenco) elenco[k].visible = k === n; acomodar(); return true;
@@ -330,7 +331,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   };
 
   // ---------- hora ----------
-  const cA = new THREE.Color(), dirSol = new THREE.Vector3(); let horaPuesta = -1;
+  const luz = new THREE.Color(), cA = new THREE.Color(), dirSol = new THREE.Vector3(); let horaPuesta = -1;
   function ponerHora(h) {
     h = ((h % 4) + 4) % 4; if (Math.abs(h - horaPuesta) < .0005) return; horaPuesta = h;
     const i = Math.floor(h), a = M[i], b = M[(i + 1) % 4], f = h - i, t = f * f * (3 - 2 * f), n = k => mezcla(a[k], b[k], t);
@@ -340,6 +341,9 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
     sol.position.copy(dirSol).multiplyScalar(38); sol.color.lerpColors(a.solC, b.solC, t); sol.intensity = n('solF');
     ambiente.color.lerpColors(a.amb, b.amb, t); ambiente.groundColor.lerpColors(a.suelo, b.suelo, t); ambiente.intensity = n('ambF');
     frente.color.copy(ambiente.color);
+    // El blanco de Argón se teñía de rosa: se compensa parte del color de la luz, sin cambiar cuánto ilumina.
+    luz.copy(ambiente.color).multiplyScalar(ambiente.intensity * .7 + .4).add(cA.copy(ambiente.groundColor).multiplyScalar(ambiente.intensity * .3)).add(cA.copy(sol.color).multiplyScalar(sol.intensity * .3));
+    const gris = luz.r * .3 + luz.g * .55 + luz.b * .15; propio.setRGB((gris / luz.r) ** .75, (gris / luz.g) ** .75, (gris / luz.b) ** .75);
     escena.fog.color.lerpColors(a.niebla, b.niebla, t); U.nieblaM.value = n('nieblaM'); U.luces.value = n('luces');
     for (let k = 0; k < 5; k++) { cu.p.value[k] = mezcla(a.cieloP[k], b.cieloP[k], t); cu.c.value[k].lerpColors(a.cieloC[k], b.cieloC[k], t); }
     const noche = n('estrellas'); cu.est.value = noche; cu.halo.value.lerpColors(a.halo, b.halo, t); cu.haloF.value = n('haloF');

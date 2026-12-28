@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=ab43dd10';
-import { crearCarrera } from './carrera.js?v=ab43dd10';
-import { PRENDAS, LUGARES } from './ropero.js?v=ab43dd10';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=7a4a2612';
+import { crearCarrera } from './carrera.js?v=7a4a2612';
+import { PRENDAS, LUGARES } from './ropero.js?v=7a4a2612';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -297,8 +297,8 @@ function iniciar() {
     inicio: (a, T) => a ? (d => ({ pos: [-d * .09, .85, -d], mira: [0, .62, 0], fov: 38, dy: centro() }))(lejos(1.26, 38)) : { pos: [-1.1 + px * .3 + Math.sin(T * .25) * .15, 1.0 - py * .1, -3.9], mira: [0, .82, 0], fov: 38, dx: -.2, dy: .03 },
     obst: a => a ? { pos: [-2.3, 2.7, 5.6], mira: [.5, .5, -2], fov: 46, dy: centro() + .02 } : { pos: [-2.5, 2.3, 4.3], mira: [.4, .6, -1.8], fov: 44, dx: -.17 },
     pipo: a => ({ pos: [0, .9, a ? -lejos(1.26, 32) : -3.1], mira: [0, .62, 0], fov: 32, dx: a ? 0 : -.17, dy: a ? centro() : 0 }),
-    amigos: a => { const h = 1.45 + lejosDe * 1.35, d = a ? lejos(h, 32) : 2.9 + lejosDe * 2.9; return { pos: [0, .9 + lejosDe * .4, -d], mira: [0, .64 + lejosDe * .62, 0], fov: 32, dx: a ? 0 : -.17, dy: a ? centro() : 0, rapidez: 5 }; },
-    ropero: a => ({ pos: [0, .9, a ? -lejos(1.5, 32) : -3.2], mira: [0, .66, 0], fov: 32, dx: a ? 0 : -.18, dy: a ? centro() : 0 }),
+    amigos: a => { const h = 1.45 + lejosDe * 1.35, d = a ? lejos(h, 25) : 3.75 + lejosDe * 3.75; return { pos: [0, .84 + lejosDe * .46, -d], mira: [0, .64 + lejosDe * .62, 0], fov: 25, dx: a ? 0 : -.17, dy: a ? centro() : 0, rapidez: 5 }; },
+    ropero: a => ({ pos: [0, .84, a ? -lejos(1.5, 25) : -4.14], mira: [0, .66, 0], fov: 25, dx: a ? 0 : -.18, dy: a ? centro() : 0 }),
     bosque: a => ({ pos: [0, 2, a ? 6 : 5], mira: [0, .8, -4], fov: a ? 50 : 46, dx: a ? 0 : -.17, dy: a ? centro() + .1 : 0 }),
     hongos: a => ({ pos: [0, 1.75, a ? 1 + Math.max(lejos(1.5, 40), 3.3 / (.728 * innerWidth / innerHeight)) : 5.5], mira: [0, .62, .4], fov: 40, dx: a ? 0 : -libre() / 2, dy: a ? centro() : 0 }),
     niveles: a => ({ pos: [0, 2.6 + e.y * .1, a ? 6.2 : 4.9], mira: [e.x * .3, .7, -2.6], fov: (a ? 50 : 44) + Math.max(0, e.vel - 5) * 1.5, dx: a ? 0 : -.17, dy: a ? centro() + .04 : 0 }),
