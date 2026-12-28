@@ -64,6 +64,7 @@ const tecnologias = tech.map(([a, b]) => `<article><h3>${a}</h3><p>${b}</p></art
 <span id="leds" role="group" aria-label="Color de los LED"></span>
 <button id="t-musica" type="button" aria-pressed="false">Música</button>
 <button id="t-puerta" type="button" aria-pressed="true">Puerta</button>
+<button id="t-portada" type="button">Portada</button>
 <button id="t-full" type="button">Pantalla completa</button></div>
 <nav id="nav" aria-label="Secciones"></nav>
 <p id="hint">Arrastrá para mirar alrededor. Tocá las cosas para usarlas.</p>
@@ -75,7 +76,9 @@ const tecnologias = tech.map(([a, b]) => `<article><h3>${a}</h3><p>${b}</p></art
 <button id="back" class="back" type="button" hidden>Volver a la habitación</button>
 <div id="load" role="status"><strong>Julián Manuel Cancelo</strong><span>Entrando a la habitación</span><i><b></b></i></div>
 <section id="entrada" aria-label="Entrada"><canvas id="tunel" aria-hidden="true"></canvas>
-<div class="hola"><h2>Pasá a mi mundo</h2><p>Soy Julián Cancelo, desarrollador <span>back-end</span>. Esta es mi casa, hecha en 3D, y adentro está mi portfolio.</p></div>
+<header id="arriba"><strong>Julián Cancelo</strong><nav aria-label="Ir directo a"><button type="button" data-ir="proyectos">Proyectos</button><button type="button" data-ir="experiencia">Experiencia</button><button type="button" data-ir="contacto">Contacto</button><button type="button" id="musica" aria-pressed="false">Música</button></nav></header>
+<div class="hola"><h2>Pasá a mi mundo</h2><p>Soy desarrollador <span>back-end</span>. Esta es mi casa, hecha en 3D, y adentro está mi portfolio.</p></div>
+<div id="hilo" role="group" aria-label="Paradas del túnel"></div>
 <div id="marcas"></div>
 <p class="tira"><i></i>Arrastrá para entrar</p>
 <p id="carga" role="status">Prendiendo las luces de casa</p>
