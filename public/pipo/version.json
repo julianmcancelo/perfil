@@ -2,16 +2,16 @@
   "schema": 2,
   "channels": {
     "windowsStore": {
-      "latestVersion": "0.1.7",
-      "minRequiredVersion": "0.1.5",
+      "latestVersion": "0.1.1",
+      "minRequiredVersion": "0.1.1",
       "updateUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6",
-      "notesEs": "Nuevo gatito Argón con Doble Salto Felino (4.000 ★), Pipo con Imán Arcoíris, Dragoncito con Planeo con Alas (2.000 ★), filtro por personaje en Ranking y piloto OTA con Estela Cometa."
+      "notesEs": "Primera versión de PIPO en Microsoft Store."
     },
     "windowsDirect": {
       "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
-      "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "Versión portátil 0.1.7: gatito Argón con Doble Salto, Pipo con Imán Arcoíris, Dragoncito con Planeo, Ranking por personaje y piloto OTA verificado."
+      "updateUrl": "",
+      "notesEs": "Sin descarga pública de la versión portátil."
     },
     "androidPlay": {
       "latestVersion": "0.1.7",
@@ -22,8 +22,8 @@
     "androidDirect": {
       "latestVersion": "0.1.7",
       "minRequiredVersion": "0.1.5",
-      "updateUrl": "https://juliancancelo.com.ar/pipo#actualizaciones",
-      "notesEs": "APK 0.1.7: gatito Argón con Doble Salto, Pipo con Imán Arcoíris, Dragoncito con Planeo, Ranking por personaje y piloto OTA verificado."
+      "updateUrl": "",
+      "notesEs": "Sin descarga pública del APK."
     }
   }
 }
