@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=0970e796';
-import { crearCarrera } from './carrera.js?v=0970e796';
-import { PRENDAS, LUGARES } from './ropero.js?v=0970e796';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=ab43dd10';
+import { crearCarrera } from './carrera.js?v=ab43dd10';
+import { PRENDAS, LUGARES } from './ropero.js?v=ab43dd10';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -140,10 +140,9 @@ function iniciar() {
   const GIRO = { espalda: 2.5, estela: 1.15 }; // lo de atrás se muestra de atrás
   function pintarRopero() {
     $$('[data-lugar]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lugar === solapa); b.classList.toggle('lleva', !!lleva[b.dataset.lugar]); });
-    const ajeno = solapa === 'cuello' && quienes !== 'pipo';
     if (cajon.dataset.de !== solapa) { cajon.dataset.de = solapa; cajon.scrollLeft = 0; cajon.innerHTML = PRENDAS.filter(p => p.lugar === solapa).map(p => `<button data-prenda="${p.i}" aria-label="${p.nombre}" style="--x:${p.i % 8};--y:${Math.floor(p.i / 8)}"></button>`).join(''); }
-    $$('[data-prenda]').forEach(b => { b.disabled = ajeno; b.setAttribute('aria-pressed', lleva[solapa]?.i === +b.dataset.prenda); });
-    const p = lleva[solapa]; etiqueta.innerHTML = ''; if (ajeno) etiqueta.textContent = 'Los pañuelos son solo para Pipo.'; else if (p) { const b = document.createElement('b'); b.textContent = p.nombre; etiqueta.append(b, ` ${p.cuesta} estrellas en el juego`); } else etiqueta.textContent = 'Tocá una prenda para probarla.';
+    $$('[data-prenda]').forEach(b => { b.setAttribute('aria-pressed', lleva[solapa]?.i === +b.dataset.prenda); });
+    const p = lleva[solapa]; etiqueta.innerHTML = ''; if (p) { const b = document.createElement('b'); b.textContent = p.nombre; etiqueta.append(b, ` ${p.cuesta} estrellas en el juego`); } else etiqueta.textContent = 'Tocá una prenda para probarla.';
     $('#sacar').disabled = !Object.values(lleva).some(Boolean);
   }
   async function poner(lugar, p) {
@@ -154,7 +153,7 @@ function iniciar() {
   $('#solapas').onclick = ev => { const b = ev.target.closest('[data-lugar]'); if (!b) return; solapa = b.dataset.lugar; giroPipo = GIRO[solapa] || 0; giroV = 0; SON.carril(); pintarRopero(); const c = $('#solapas'); c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' }); };
   cajon.onclick = async ev => { const b = ev.target.closest('[data-prenda]'); if (!b) return; const p = PRENDAS[+b.dataset.prenda], sacar = lleva[solapa] === p; giroPipo = GIRO[solapa] || 0; giroV = 0; if (await poner(solapa, sacar ? null : p) && !sacar) brillar(); };
   $('#azar').onclick = async () => {
-    const cuales = LUGARES.map(claveDe).filter(l => !(l === 'cuello' && quienes !== 'pipo')), va = cuales.filter(l => Math.random() < (l === 'cuerpo' || l === 'cabeza' ? .95 : .6));
+    const cuales = LUGARES.map(claveDe), va = cuales.filter(l => Math.random() < (l === 'cuerpo' || l === 'cabeza' ? .95 : .6));
     giroPipo = 0; giroV = quieto ? 0 : .5; await Promise.all(cuales.map(l => { const t = PRENDAS.filter(p => p.lugar === l); return poner(l, va.includes(l) ? t[Math.floor(Math.random() * t.length)] : null); }));
     brillar(); if (visible === 'ropero' && !e.aire) hacer('Celebrate'); decir(['¿Qué tal estoy?', '¡Me encanta!', '¡Listo para correr!'][Math.floor(Math.random() * 3)]);
   };

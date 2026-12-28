@@ -236,6 +236,20 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
     a.reset().setEffectiveWeight(1).play(); a.timeScale = vel; if (actual) a.crossFadeFrom(actual, fundido, false); actual = a;
   };
   animar('Idle', 0);
+  // Pestañeo: los párpados van y vuelven hasta el punto más cerrado del tropezón, encima de cualquier animación.
+  const parpados = []; let proximo = 2.5, guino = 1;
+  for (const c of gltf.animations.find(c => c.name.endsWith('Stumble')).tracks) if (/^lid_.*quaternion$/.test(c.name)) {
+    const h = cuerpo.getObjectByName(c.name.split('.')[0]), a = h.quaternion.clone(), b = new THREE.Quaternion(), cierre = a.clone(); let max = 0;
+    for (let i = 0; i < c.values.length; i += 4) { b.fromArray(c.values, i); if (b.angleTo(a) > max) { max = b.angleTo(a); cierre.copy(b); } }
+    parpados.push({ h, cierre, base: a });
+  }
+  function pestanear(dt) {
+    for (const p of parpados) p.h.quaternion.copy(p.base); // el mezclador no reescribe lo que no cambió
+    mezclador.update(dt);
+    if (!quieto && (proximo -= dt) < 0) { proximo = Math.random() < .2 ? .25 : 2 + Math.random() * 3.5; guino = 0; }
+    guino = Math.min(1, guino + dt / .2); const k = Math.sin(guino * Math.PI);
+    for (const p of parpados) { p.base.copy(p.h.quaternion); if (k > .01) p.h.quaternion.slerp(p.cierre, k); }
+  }
 
   // ---------- los otros personajes y la ropa ----------
   // Comparten el esqueleto de Pipo, igual que en el juego: se mueven y se visten con lo mismo. Cada pieza se baja recién cuando se usa.
@@ -246,36 +260,40 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   const PUNTAS = huesos[hueso('scarf_01')], grupo = new THREE.Group(); cuerpo.add(grupo);
   const guardado = new Map(), unaVez = (k, f) => { if (!guardado.has(k)) guardado.set(k, f().catch(err => { guardado.delete(k); throw err; })); return guardado.get(k); };
   const pieza = url => unaVez(url, async () => {
-    const b = await bajar(url, () => {}), l = new DataView(b).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), g = new THREE.BufferGeometry(); let o = 4 + l;
-    const q = new Int16Array(b, o, c.v * 4), f = new Float32Array(c.v * 3); o += c.v * 8; for (let i = 0; i < c.v; i++) for (let k = 0; k < 3; k++) f[i * 3 + k] = q[i * 4 + k] / 32767 * c.s;
+    const b = await bajar(url, () => {}), l = new DataView(b).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), g = new THREE.BufferGeometry(); let o = 4 + l, k = 0;
+    const abrir = (cant, paso, modo = 'ATTRIBUTES') => { const u = new Uint8Array(cant * paso), n = c.c[k++]; MeshoptDecoder.decodeGltfBuffer(u, cant, paso, new Uint8Array(b, o, n), modo); o += n; return u.buffer; };
+    const q = new Int16Array(abrir(c.v, 8)), f = new Float32Array(c.v * 3); for (let i = 0; i < c.v; i++) for (let k = 0; k < 3; k++) f[i * 3 + k] = q[i * 4 + k] / 32767 * c.s;
     g.setAttribute('position', new THREE.BufferAttribute(f, 3));
-    g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(b, o, c.v * 4), 4), 3, 0, true)); o += c.v * 4;
-    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(b, o, c.v * 2), 2, true)); o += c.v * 4;
-    if (c.h) { g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(b, o, c.v * 4), 4)); o += c.v * 4; g.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(b, o, c.v * 4), 4, true)); o += c.v * 4; }
-    g.setIndex(new THREE.BufferAttribute(new Uint16Array(b, o, c.i), 1)); return g;
+    g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(abrir(c.v, 4)), 4), 3, 0, true));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(abrir(c.v, 4)), 2, true));
+    if (c.h) { g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(abrir(c.v, 4)), 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(abrir(c.v, 4)), 4, true)); }
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(abrir(c.i, 2, 'TRIANGLES')), 1)); return g;
   });
   const tela = url => unaVez(url, async () => { const t = await textura(url, true); t.anisotropy = 4; return preparar(new THREE.MeshStandardMaterial({ map: t, roughness: .85, metalness: 0, side: THREE.DoubleSide }), { bosque: false, curva: false }); });
   const conHuesos = (g, m) => { const o = new THREE.SkinnedMesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; grupo.add(o); o.updateWorldMatrix(true, false); o.bind(esqueleto, new THREE.Matrix4()); return o; };
   const elenco = { pipo: mallaPipo }, puesto = {}, elegida = {}, pedido = {}; let quien = 'pipo', turno = 0;
+  const abultar = (g, cm) => { const n = g.clone(), p = n.attributes.position, m = g.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + m.getX(i) * cm, p.getY(i) + m.getY(i) * cm * .4, p.getZ(i) + m.getZ(i) * cm); return n; };
   const acomodar = () => { // con algo en la espalda, las puntas del pañuelo de Pipo lo atravesarían
+    const pa = puesto.cuello; if (pa?.isMesh) { const g = pa.userData; g.fino ||= pa.geometry; if (puesto.cuerpo) g.grueso ||= abultar(g.fino, 4); pa.geometry = puesto.cuerpo ? g.grueso : g.fino; Object.assign(pa.material, { polygonOffset: !!puesto.cuerpo, polygonOffsetFactor: 0, polygonOffsetUnits: -6000 }); } // sobre la ropa, el pañuelo va más suelto
     PUNTAS.scale.setScalar(quien === 'pipo' && puesto.espalda ? .001 : 1);
-    const m = quien === 'pipo' && puesto.cuello || pipoC; if (matPipo.map !== m) matPipo.map = m;
+    const m = quien === 'pipo' && puesto.cuello?.isTexture && puesto.cuello || pipoC; if (matPipo.map !== m) matPipo.map = m;
   };
   async function personaje(n) {
     const v = ++turno;
-    if (!elenco[n]) { const [g, m] = await Promise.all([pieza(`arte/${n}.json`), tela(`arte/${n}_color.png`)]); elenco[n] ||= conHuesos(g, m); }
+    if (!elenco[n]) { const [g, c, r] = await Promise.all([pieza(`arte/${n}.json`), textura(`arte/${n}_color.webp`, true), textura(`arte/${n}_normal.webp`, false)]); c.anisotropy = 4; elenco[n] ||= conHuesos(g, preparar(new THREE.MeshStandardMaterial({ map: c, normalMap: r, normalScale: new THREE.Vector2(.8, -.8), roughness: .82, metalness: 0 }), { bosque: false, curva: false })); }
     if (v !== turno) return false; quien = n;
-    await Promise.all(['cuerpo', 'pies'].map(l => elegida[l] && vestir(l, elegida[l]))).catch(() => {}); // cada uno tiene su talle
+    await Promise.all(Object.keys(elegida).map(l => l !== 'estela' && elegida[l] && vestir(l, elegida[l]))).catch(() => {}); // cada uno tiene su talle
     if (v !== turno) return false; for (const k in elenco) elenco[k].visible = k === n; acomodar(); return true;
   }
   // lugar: cabeza, cara, cuello, cuerpo, espalda, pies o estela. Sin prenda, se saca lo que haya.
   async function vestir(lugar, prenda) {
     const v = pedido[lugar] = (pedido[lugar] || 0) + 1; let nuevo = null; elegida[lugar] = prenda;
     if (prenda && lugar === 'estela') nuevo = cinta;
-    else if (prenda && lugar === 'cuello') nuevo = await unaVez(prenda.id, async () => { const t = await textura(`arte/ropa/${prenda.id}.webp`, true, false); return t; });
+    else if (prenda && lugar === 'cuello' && quien === 'pipo') nuevo = await unaVez(prenda.id, async () => { const t = await textura(`arte/ropa/${prenda.id}.webp`, true, false); return t; });
     else if (prenda) {
-      const [g, m] = await Promise.all([pieza(`arte/ropa/${prenda.malla ? (quien === 'pipo' ? '' : quien + '/') + prenda.malla : prenda.id}.json`), tela(`arte/ropa/${prenda.tela || prenda.id}.webp`)]); if (v !== pedido[lugar]) return;
-      if (prenda.malla) nuevo = conHuesos(g, m);
+      const p = lugar === 'cuello', talle = quien === 'pipo' || prenda.comun?.includes(quien) ? '' : quien + '/'; // los colores de cuerpo y pies también son de cada uno
+      const [g, m] = await Promise.all([pieza(`arte/ropa/${talle}${p ? 'Panuelo' : prenda.malla || prenda.id}.json`), tela(`arte/ropa/${prenda.malla ? talle : ''}${prenda.tela || prenda.id}.webp`)]); if (v !== pedido[lugar]) return;
+      if (prenda.malla || p) nuevo = conHuesos(g, m);
       else { const i = hueso(lugar === 'espalda' ? 'spine_02' : 'head'); nuevo = new THREE.Mesh(g, m); nuevo.castShadow = nuevo.receiveShadow = true; nuevo.matrixAutoUpdate = false; nuevo.matrix.copy(reposo[i]); huesos[i].add(nuevo); }
     }
     if (v !== pedido[lugar]) return;
@@ -357,7 +375,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   function actualizar(dt, { dist, atras, miradaX = 0, miradaY = 0 }) {
     U.tiempo.value += dt; const T = U.tiempo.value;
     rehacer(Math.floor(dist / TRAMO) - atras); mundo.position.z = dist;
-    mezclador.update(dt); if (cinta.visible) ondular(T);
+    pestanear(dt); if (cinta.visible) ondular(T);
     if (cabeza && (miradaX || miradaY)) { // la cabeza sigue al puntero
       cabeza.parent.getWorldQuaternion(padre); giroM.setFromEuler(e3.set(miradaY, miradaX, 0));
       cabeza.quaternion.premultiply(giroM.premultiply(padre.clone().invert()).multiply(padre));

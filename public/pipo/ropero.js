@@ -2,13 +2,13 @@
 // El orden es el de arte/ropa/iconos.webp.
 export const LUGARES = ['Cabeza', 'Cara', 'Cuello', 'Cuerpo', 'Espalda', 'Pies', 'Estela'];
 export const PRENDAS = [
-  { id: 'Monio', nombre: 'Moño rosa', cuesta: 120, lugar: 'cabeza' },
+  { id: 'Monio', nombre: 'Moño rosa', cuesta: 120, lugar: 'cabeza', comun: ['argon', 'dragoncito'] },
   { id: 'Corona', nombre: 'Corona de flores', cuesta: 200, lugar: 'cabeza', tela: 'Base' },
-  { id: 'Pollito', nombre: 'Gorro de pollito', cuesta: 220, lugar: 'cabeza' },
+  { id: 'Pollito', nombre: 'Gorro de pollito', cuesta: 220, lugar: 'cabeza', comun: ['dragoncito'] },
   { id: 'Gorro', nombre: 'Gorro con pompón', cuesta: 250, lugar: 'cabeza', tela: 'Base' },
-  { id: 'Ranita', nombre: 'Gorro de ranita', cuesta: 280, lugar: 'cabeza' },
-  { id: 'Frutilla', nombre: 'Gorro de frutilla', cuesta: 300, lugar: 'cabeza' },
-  { id: 'SombreroPaja', nombre: 'Sombrero de paja', cuesta: 320, lugar: 'cabeza' },
+  { id: 'Ranita', nombre: 'Gorro de ranita', cuesta: 280, lugar: 'cabeza', comun: ['dragoncito'] },
+  { id: 'Frutilla', nombre: 'Gorro de frutilla', cuesta: 300, lugar: 'cabeza', comun: ['dragoncito'] },
+  { id: 'SombreroPaja', nombre: 'Sombrero de paja', cuesta: 320, lugar: 'cabeza', comun: ['dragoncito'] },
   { id: 'CoronaReal', nombre: 'Corona dorada', cuesta: 500, lugar: 'cabeza' },
   { id: 'GorroTortuga', nombre: 'Gorrito tortuguita', cuesta: 180, lugar: 'cabeza' },
   { id: 'GorroExplorador', nombre: 'Gorrito explorador', cuesta: 220, lugar: 'cabeza' },
