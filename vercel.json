@@ -11,6 +11,10 @@
       "has": [{ "type": "host", "value": "www.juliancancelo.com.ar" }],
       "destination": "https://juliancancelo.com.ar/:path*",
       "permanent": true
-    }
+    },
+    { "source": "/pipo", "destination": "https://www.pipo.com.ar/", "permanent": true },
+    { "source": "/pipo/privacidad", "destination": "https://www.pipo.com.ar/privacidad/", "permanent": true },
+    { "source": "/pipo/ayuda", "destination": "https://www.pipo.com.ar/ayuda/", "permanent": true },
+    { "source": "/pipo/:path+", "destination": "https://www.pipo.com.ar/:path+", "permanent": true }
   ]
 }
