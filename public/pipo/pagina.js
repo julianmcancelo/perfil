@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=d96fff30';
-import { crearCarrera } from './carrera.js?v=d96fff30';
-import { PRENDAS, LUGARES } from './ropero.js?v=d96fff30';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=0970e796';
+import { crearCarrera } from './carrera.js?v=0970e796';
+import { PRENDAS, LUGARES } from './ropero.js?v=0970e796';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -118,9 +118,9 @@ function iniciar() {
 
   // ----- personajes: el elegido sigue por toda la página, también en la mini carrera -----
   const ELENCO = {
-    pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Está desde el principio.'],
-    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'En el juego llega al juntar 2.000 estrellas.'],
-    argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'En el juego llega al juntar 4.000 estrellas.'],
+    pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Su imán llega en la próxima actualización.'],
+    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'Llega en la próxima actualización, al juntar 2.000 estrellas.'],
+    argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'Llega en la próxima actualización, al juntar 4.000 estrellas.'],
   };
   let quienes = 'pipo', lejosDe = 0, espera = 0; const nombre = () => ELENCO[quienes][0];
   const contar = n => { const c = ELENCO[n]; $('#poder').innerHTML = `<b>${c[1]}</b>`; $('#poder').append(c[2]); $('#llega').textContent = c[3]; $$('[data-quien]').forEach(b => b.setAttribute('aria-pressed', b.dataset.quien === n)); };
@@ -228,7 +228,7 @@ function iniciar() {
   function mirar() {
     let mejor = 0, cual = null;
     for (const s of secciones) { const r = s.getBoundingClientRect(), v = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (v > mejor) { mejor = v; cual = s.dataset.modo; } }
-    hayVentana = mejor > 4; if (!cual || cual === visible || modo === 'juego') return;
+    hayVentana = mejor > 4; if (!hayVentana) { cuanto = 0; cartelito.hidden = true; } if (!cual || cual === visible || modo === 'juego') return;
     visible = cual; entrar();
   }
   function entrar() {

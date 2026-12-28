@@ -2,6 +2,7 @@
 // Medidas en metros. Pipo está siempre en el origen y mira hacia -Z; lo que avanza es el mundo.
 import * as THREE from './lib/three.module.min.js';
 import { GLTFLoader } from './lib/GLTFLoader.js';
+import { MeshoptDecoder } from './lib/meshopt_decoder.module.js';
 export { THREE };
 
 export const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -26,7 +27,7 @@ export const U = { // valores compartidos por todos los materiales
 };
 
 // ---------- carga con progreso real ----------
-const PESO = { 'arte/bosque.json': 4094244, 'arte/pipo.json': 3109188 };
+const PESO = { 'arte/bosque.json': 2150788, 'arte/pipo.json': 1040308 };
 async function bajar(url, avance) {
   const r = await fetch(new URL(url, import.meta.url));
   if (!r.ok) throw new Error(url + ' ' + r.status);
@@ -109,19 +110,21 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   render.shadowMap.enabled = true; render.shadowMap.type = THREE.PCFSoftShadowMap;
 
   // ---------- piezas ----------
+  await MeshoptDecoder.ready;
   const largo = new DataView(binario).getUint32(0, true), base = 4 + largo;
   const indice = JSON.parse(new TextDecoder().decode(new Uint8Array(binario, 4, largo)));
   const geo = {};
   for (const [n, p] of Object.entries(indice)) {
-    const g = geo[n] = new THREE.BufferGeometry(), b = base;
-    const pos = new Int16Array(binario, b + p.p, p.v * 4), f = new Float32Array(p.v * 3);
+    const g = geo[n] = new THREE.BufferGeometry();
+    const abrir = ([desde, bytes], cant, paso, modo = 'ATTRIBUTES') => { const u = new Uint8Array(cant * paso); MeshoptDecoder.decodeGltfBuffer(u, cant, paso, new Uint8Array(binario, base + desde, bytes), modo); return u.buffer; };
+    const pos = new Int16Array(abrir(p.p, p.v, 8)), f = new Float32Array(p.v * 3);
     for (let i = 0; i < p.v; i++) for (let k = 0; k < 3; k++) f[i * 3 + k] = pos[i * 4 + k] / 32767 * p.s;
     g.setAttribute('position', new THREE.BufferAttribute(f, 3));
-    const nb = new THREE.InterleavedBuffer(new Int8Array(binario, b + p.n, p.v * 4), 4);
+    const nb = new THREE.InterleavedBuffer(new Int8Array(abrir(p.n, p.v, 4)), 4);
     g.setAttribute('normal', new THREE.InterleavedBufferAttribute(nb, 3, 0, true));
-    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(binario, b + p.u, p.v * 2), 2, true));
-    g.setAttribute('det', new THREE.BufferAttribute(new Int16Array(binario, b + p.d, p.v * 2), 2, false));
-    g.setIndex(new THREE.BufferAttribute(p.big ? new Uint32Array(binario, b + p.x, p.i) : new Uint16Array(binario, b + p.x, p.i), 1));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(abrir(p.u, p.v, 4)), 2, true));
+    g.setAttribute('det', new THREE.BufferAttribute(new Int16Array(abrir(p.d, p.v, 4)), 2, false));
+    g.setIndex(new THREE.BufferAttribute(p.a === 4 ? new Uint32Array(abrir(p.x, p.i, 4, 'TRIANGLES')) : new Uint16Array(abrir(p.x, p.i, 2, 'TRIANGLES')), 1));
   }
   const lambert = o => preparar(new THREE.MeshLambertMaterial({ map: paleta, side: THREE.DoubleSide }), o);
   const brilloEstrella = { value: 0 }, brilloLuna = { value: .42 };
@@ -220,7 +223,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   escena.add(sol, sol.target, ambiente, frente, frente.target);
 
   // ---------- Pipo ----------
-  const gltf = await new Promise((si, no) => new GLTFLoader().parse(glb, '', si, no));
+  const gltf = await new Promise((si, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(glb, '', si, no));
   const pipo = new THREE.Group(), cuerpo = gltf.scene; cuerpo.scale.setScalar(.01); cuerpo.rotation.y = Math.PI; pipo.add(cuerpo); escena.add(pipo);
   const matPipo = preparar(new THREE.MeshStandardMaterial({ map: pipoC, normalMap: pipoN, normalScale: new THREE.Vector2(.8, -.8), roughness: .82, metalness: 0 }), { bosque: false, curva: false });
   let cabeza; pipo.traverse(o => { if (o.isSkinnedMesh) { o.material = matPipo; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; } if (o.name === 'head') cabeza = o; });
