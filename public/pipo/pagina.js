@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=7a4a2612';
-import { crearCarrera } from './carrera.js?v=7a4a2612';
-import { PRENDAS, LUGARES } from './ropero.js?v=7a4a2612';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=1eb6f8e8';
+import { crearCarrera } from './carrera.js?v=1eb6f8e8';
+import { PRENDAS, LUGARES } from './ropero.js?v=1eb6f8e8';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -119,7 +119,7 @@ function iniciar() {
   // ----- personajes: el elegido sigue por toda la página, también en la mini carrera -----
   const ELENCO = {
     pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Su imán llega en la próxima actualización.'],
-    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'Llega en la próxima actualización, al juntar 2.000 estrellas.'],
+    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'Ya está en el juego, al juntar 500 estrellas. Su planeo y esta cara nueva llegan en la próxima actualización.'],
     argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'Llega en la próxima actualización, al juntar 4.000 estrellas.'],
   };
   let quienes = 'pipo', lejosDe = 0, espera = 0; const nombre = () => ELENCO[quienes][0];

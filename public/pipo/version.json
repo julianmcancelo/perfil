@@ -2,10 +2,10 @@
   "schema": 2,
   "channels": {
     "windowsStore": {
-      "latestVersion": "0.1.1",
+      "latestVersion": "0.1.6",
       "minRequiredVersion": "0.1.1",
       "updateUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6",
-      "notesEs": "Primera versión de PIPO en Microsoft Store."
+      "notesEs": "Dragoncito, el Ropero con 52 prendas y el ranking."
     },
     "windowsDirect": {
       "latestVersion": "0.1.7",
