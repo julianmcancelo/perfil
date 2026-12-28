@@ -1,5 +1,5 @@
 // Mini carrera: obstáculos, estrellas, salto, choques y puntaje. Valores tomados del GDD.
-const CARRIL = 2, V0 = 6.5, VMAX = 11, SALTO = 8.7, GRAVEDAD = 29;
+const TECHO = 1.32, CARRIL = 2, V0 = 6.5, VMAX = 11, SALTO = 8.7, GRAVEDAD = 29;
 const MEDIO = { log: .42, puddle: .6, rock: .7 }, ALTO = { log: .42, puddle: .08, rock: 9 };
 const PIEZA = { log: 'Obs_Log', puddle: 'Obs_Puddle', rock: 'Obs_Rock' };
 
@@ -7,7 +7,7 @@ export function crearCarrera(mundo, avisar) {
   const mallas = {}, estrellas = mundo.copias('Col_Star', 90, mundo.matEstrella);
   for (const t in PIEZA) { mallas[t] = mundo.copias(PIEZA[t], 24, mundo.matFijo); mundo.escena.add(mallas[t]); }
   mundo.escena.add(estrellas);
-  const e = { dist: 2, vel: 0, x: 0, y: 0, vy: 0, carril: 0, aire: false, vidas: 3, puntos: 0, corridos: 0, inmune: 0, fin: false, modo: 'libre', demo: 'log', demoV: 6, buffer: 0 };
+  const e = { dist: 2, vel: 0, x: 0, y: 0, vy: 0, carril: 0, aire: false, vidas: 3, puntos: 0, corridos: 0, inmune: 0, fin: false, modo: 'libre', demo: 'log', demoV: 6, buffer: 0, poder: 'pipo', planea: 0, doble: false, enAire: 0, vuelta: 0 };
   let cosas = [], sig = 0, ultimo = '', t = 0, suelo = 'Run';
   const pon = (tipo, carril, z, y = 0) => cosas.push({ tipo, carril, z, y, r: Math.random() * 6 });
 
@@ -34,10 +34,19 @@ export function crearCarrera(mundo, avisar) {
     },
     demostrar(tipo, v = 6) { e.modo = 'demo'; e.demo = tipo; e.demoV = v; cosas = []; sig = e.dist + Math.max(11, v * 1.6); },
     soltar() { e.modo = 'libre'; cosas = []; e.carril = 0; e.fin = false; e.inmune = 0; },
+    // Muestra la habilidad de quien está elegido, parado en el lugar.
+    lucirse() {
+      if (e.poder === 'pipo') { cosas = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; cosas.push({ tipo: 'star', carril: Math.cos(a) * .62, z: e.dist + .3, y: 1.15 + Math.sin(a) * .85, r: 0, espera: .5 + i * .13 }); } return; }
+      api.saltar(); if (e.poder === 'argon') setTimeout(() => api.saltar(), 210);
+    },
     mover(d) { if (e.fin) return; const c = Math.max(-1, Math.min(1, e.carril + d)); if (c !== e.carril) { e.carril = c; avisar('carril'); } },
     saltar() {
-      if (e.fin) return; if (e.aire) { e.buffer = .12; return; }
-      e.aire = true; e.vy = SALTO; mundo.animar('Jump', .06, 1.4); avisar('salto'); mundo.chispas(e.x, .05, .1, 8, ['FFF3DC', 'E8C9A0'], 1.2, .45, 1.6);
+      if (e.fin) return;
+      if (e.aire && e.poder === 'argon' && !e.doble && e.enAire > .12) { // nunca pasa de TECHO: la roca sigue sin poder saltarse
+        e.doble = true; e.vuelta = .42; e.vy = Math.min(SALTO * .72, Math.sqrt(Math.max(0, 2 * GRAVEDAD * (TECHO - e.y)))); mundo.animar('Jump', .06, 1.4); avisar('salto'); mundo.chispas(e.x, e.y + .3, 0, 16, ['FFE27A', '9BE0FF', 'FFFFFF'], 2.2, .6, 1.2); return;
+      }
+      if (e.aire) { e.buffer = .12; return; }
+      e.aire = true; e.doble = false; e.enAire = 0; e.planea = e.poder === 'dragoncito' ? .8 : 0; e.vy = SALTO; mundo.animar('Jump', .06, 1.4); avisar('salto'); mundo.chispas(e.x, .05, .1, 8, ['FFF3DC', 'E8C9A0'], 1.2, .45, 1.6);
     },
     paso(dt, velLibre) {
       t += dt;
@@ -47,10 +56,11 @@ export function crearCarrera(mundo, avisar) {
       // Movimiento de Pipo
       const paso = CARRIL / .2 * dt, dx = e.carril * CARRIL - e.x; e.x += Math.abs(dx) < paso ? dx : Math.sign(dx) * paso;
       if (e.aire) {
-        e.vy -= GRAVEDAD * dt; e.y += e.vy * dt; if (e.vy < 1 && mundo.actual() === mundo.clips.Jump) mundo.animar('Fall', .1);
+        e.enAire += dt; const planea = e.vy <= 0 && e.planea > 0; if (planea) { e.planea -= dt; if (Math.random() < dt * 26) mundo.chispas(e.x, e.y + .25, .15, 1, ['FF9F45', 'FFD94F', 'FF5E6C'], .7, .6, 1.3); }
+        e.vy -= GRAVEDAD * dt * (planea ? .42 : 1); if (planea) e.vy = Math.max(e.vy, -2.2); e.y += e.vy * dt; if (e.vy < 1 && mundo.actual() === mundo.clips.Jump) mundo.animar('Fall', .1);
         if (e.y <= 0) { e.y = 0; e.aire = false; mundo.chispas(e.x, .05, 0, 6, ['FFF3DC', 'E8C9A0'], 1.1, .4, 1.5); avisar('piso'); if (e.vel > 2) mundo.animar('Run', .1, 1.1); if (e.buffer) { e.buffer = 0; api.saltar(); } }
       }
-      const p = mundo.pipo; p.position.set(e.x, e.y, 0);
+      const p = mundo.pipo; p.position.set(e.x, e.y, 0); e.vuelta = Math.max(0, e.vuelta - dt); { const g = e.vuelta ? 1 - e.vuelta / .42 : 0, a = g * g * (3 - 2 * g) * Math.PI * 2; p.rotation.x = -a; if (g) { p.position.y += .55 * (1 - Math.cos(a)); p.position.z = Math.sin(a) * .55; } } // gira sobre la panza, no sobre los pies
       p.visible = e.fin || !e.inmune || Math.sin(t * 32) > -.4;
       // Qué viene adelante
       if (e.modo === 'juego' && !e.fin) while (sig < e.dist + 95) { fila(sig); sig += Math.max(10, Math.min(VMAX, V0 + (sig - e.dist + e.corridos) * .0065) * (1.75 - Math.min(.45, e.corridos / 1100))); }
@@ -68,7 +78,13 @@ export function crearCarrera(mundo, avisar) {
       cosas = cosas.filter(c => c.z > e.dist - 12);
       for (const c of cosas) {
         const d = c.z - e.dist, lado = Math.abs(c.carril * CARRIL - e.x);
-        if (c.tipo === 'star') { if (!c.no && Math.abs(d) < .6 && lado < .85 && Math.abs(e.y + .65 - c.y) < .95) { c.no = true; e.puntos++; avisar('estrella'); mundo.chispas(e.x, c.y, -.2, 9, ['FFE27A', 'FFC935', 'FFFFFF'], 2.2, .5); } }
+        if (c.tipo === 'star') {
+          if (c.espera > 0) c.espera -= dt;
+          else if (e.poder === 'pipo' && !c.no && e.modo !== 'demo') { // imán: las que están cerca se le acercan
+            const fx = e.x - c.carril * CARRIL, fz = -d, fy = e.y + .65 - c.y, l = Math.hypot(fx, fz, fy); if (l < 2.6 && l > .05) { const k = Math.min(1, 9.5 * dt / l); c.carril += fx * k / CARRIL; c.z += fz * k; c.y += fy * k; }
+          }
+          if (!c.no && Math.abs(d) < .6 && lado < .85 && Math.abs(e.y + .65 - c.y) < .95) { c.no = true; e.puntos++; avisar('estrella'); mundo.chispas(e.x, c.y, -.2, 9, ['FFE27A', 'FFC935', 'FFFFFF'], 2.2, .5); }
+        }
         else if (e.modo === 'juego' && !e.fin && !e.inmune && Math.abs(d) < MEDIO[c.tipo] && lado < .95 && e.y < ALTO[c.tipo]) {
           e.vidas--; e.inmune = 1.7; e.vel = 3; e.y = 0; e.aire = false; avisar('choque');
           mundo.chispas(e.x, .3, -.3, 16, c.tipo === 'puddle' ? ['BDF1FF', '45B0E8', 'FFFFFF'] : ['FFF3DC', 'FFE27A', 'FFB7D0'], 2.6, .7, 1.5);

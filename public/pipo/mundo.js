@@ -234,6 +234,64 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   };
   animar('Idle', 0);
 
+  // ---------- los otros personajes y la ropa ----------
+  // Comparten el esqueleto de Pipo, igual que en el juego: se mueven y se visten con lo mismo. Cada pieza se baja recién cuando se usa.
+  let mallaPipo; cuerpo.traverse(o => { if (o.isSkinnedMesh) mallaPipo = o; });
+  cuerpo.updateWorldMatrix(true, true);
+  const huesos = mallaPipo.skeleton.bones, aCuerpo = cuerpo.matrixWorld.clone().invert(), hueso = n => huesos.findIndex(h => h.name === n);
+  const reposo = huesos.map(h => new THREE.Matrix4().multiplyMatrices(aCuerpo, h.matrixWorld).invert()), esqueleto = new THREE.Skeleton(huesos, reposo);
+  const PUNTAS = huesos[hueso('scarf_01')], grupo = new THREE.Group(); cuerpo.add(grupo);
+  const guardado = new Map(), unaVez = (k, f) => { if (!guardado.has(k)) guardado.set(k, f().catch(err => { guardado.delete(k); throw err; })); return guardado.get(k); };
+  const pieza = url => unaVez(url, async () => {
+    const b = await bajar(url, () => {}), l = new DataView(b).getUint32(0, true), c = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, l))), g = new THREE.BufferGeometry(); let o = 4 + l;
+    const q = new Int16Array(b, o, c.v * 4), f = new Float32Array(c.v * 3); o += c.v * 8; for (let i = 0; i < c.v; i++) for (let k = 0; k < 3; k++) f[i * 3 + k] = q[i * 4 + k] / 32767 * c.s;
+    g.setAttribute('position', new THREE.BufferAttribute(f, 3));
+    g.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(b, o, c.v * 4), 4), 3, 0, true)); o += c.v * 4;
+    g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(b, o, c.v * 2), 2, true)); o += c.v * 4;
+    if (c.h) { g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(b, o, c.v * 4), 4)); o += c.v * 4; g.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(b, o, c.v * 4), 4, true)); o += c.v * 4; }
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(b, o, c.i), 1)); return g;
+  });
+  const tela = url => unaVez(url, async () => { const t = await textura(url, true); t.anisotropy = 4; return preparar(new THREE.MeshStandardMaterial({ map: t, roughness: .85, metalness: 0, side: THREE.DoubleSide }), { bosque: false, curva: false }); });
+  const conHuesos = (g, m) => { const o = new THREE.SkinnedMesh(g, m); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; grupo.add(o); o.updateWorldMatrix(true, false); o.bind(esqueleto, new THREE.Matrix4()); return o; };
+  const elenco = { pipo: mallaPipo }, puesto = {}, elegida = {}, pedido = {}; let quien = 'pipo', turno = 0;
+  const acomodar = () => { // con algo en la espalda, las puntas del pañuelo de Pipo lo atravesarían
+    PUNTAS.scale.setScalar(quien === 'pipo' && puesto.espalda ? .001 : 1);
+    const m = quien === 'pipo' && puesto.cuello || pipoC; if (matPipo.map !== m) matPipo.map = m;
+  };
+  async function personaje(n) {
+    const v = ++turno;
+    if (!elenco[n]) { const [g, m] = await Promise.all([pieza(`arte/${n}.json`), tela(`arte/${n}_color.png`)]); elenco[n] ||= conHuesos(g, m); }
+    if (v !== turno) return false; quien = n;
+    await Promise.all(['cuerpo', 'pies'].map(l => elegida[l] && vestir(l, elegida[l]))).catch(() => {}); // cada uno tiene su talle
+    if (v !== turno) return false; for (const k in elenco) elenco[k].visible = k === n; acomodar(); return true;
+  }
+  // lugar: cabeza, cara, cuello, cuerpo, espalda, pies o estela. Sin prenda, se saca lo que haya.
+  async function vestir(lugar, prenda) {
+    const v = pedido[lugar] = (pedido[lugar] || 0) + 1; let nuevo = null; elegida[lugar] = prenda;
+    if (prenda && lugar === 'estela') nuevo = cinta;
+    else if (prenda && lugar === 'cuello') nuevo = await unaVez(prenda.id, async () => { const t = await textura(`arte/ropa/${prenda.id}.webp`, true, false); return t; });
+    else if (prenda) {
+      const [g, m] = await Promise.all([pieza(`arte/ropa/${prenda.malla ? (quien === 'pipo' ? '' : quien + '/') + prenda.malla : prenda.id}.json`), tela(`arte/ropa/${prenda.tela || prenda.id}.webp`)]); if (v !== pedido[lugar]) return;
+      if (prenda.malla) nuevo = conHuesos(g, m);
+      else { const i = hueso(lugar === 'espalda' ? 'spine_02' : 'head'); nuevo = new THREE.Mesh(g, m); nuevo.castShadow = nuevo.receiveShadow = true; nuevo.matrixAutoUpdate = false; nuevo.matrix.copy(reposo[i]); huesos[i].add(nuevo); }
+    }
+    if (v !== pedido[lugar]) return;
+    if (puesto[lugar]?.isMesh && puesto[lugar] !== cinta) puesto[lugar].removeFromParent();
+    puesto[lugar] = nuevo; cinta.visible = !!puesto.estela; acomodar();
+  }
+  // Estela: seis franjas que ondulan detrás.
+  const LARGO = 26, cG = new THREE.BufferGeometry(), cP = new Float32Array(LARGO * 12 * 3), cC = new Float32Array(LARGO * 12 * 4), cI = [];
+  ['FF5E6C', 'FF9F45', 'FFD94F', '6CCB5F', '4FB4F0', '9B7BEA'].forEach((h, f) => { const c = C(h); for (let i = 0; i < LARGO; i++) for (let k = 0; k < 2; k++) { const n = (f * LARGO + i) * 2 + k; cC.set([c.r, c.g, c.b, Math.min(1, i / 3) * (1 - i / (LARGO - 1)) ** .8], n * 4); if (i && k) cI.push(n - 3, n - 2, n - 1, n - 2, n, n - 1); } });
+  cG.setAttribute('position', new THREE.BufferAttribute(cP, 3)); cG.setAttribute('color', new THREE.BufferAttribute(cC, 4)); cG.setIndex(cI);
+  const cinta = new THREE.Mesh(cG, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false, fog: false })); cinta.frustumCulled = false; cinta.visible = false; pipo.add(cinta);
+  function ondular(T) {
+    for (let f = 0; f < 6; f++) for (let i = 0; i < LARGO; i++) for (let k = 0; k < 2; k++) {
+      const n = ((f * LARGO + i) * 2 + k) * 3, s = i / (LARGO - 1), a = T * 5 - s * 6.5, w = s * .16;
+      cP[n] = Math.sin(a * .7) * w * 1.3 + (k + f - 3) * .012 * s; cP[n + 1] = .62 - (f + k) * .062 + Math.sin(a) * w; cP[n + 2] = .2 + s * 2.1;
+    }
+    cG.attributes.position.needsUpdate = true;
+  }
+
   // ---------- luciérnagas, hojas y chispas ----------
   const nB = movil ? 50 : 110, bG = new THREE.BufferGeometry(), bP = new Float32Array(nB * 3), bD = [];
   for (let i = 0; i < nB; i++) bD.push([(azar() < .5 ? -1 : 1) * entre(3, 11), entre(.3, 3), entre(0, 60), azar() * 6.28, entre(.4, 1.1)]);
@@ -296,7 +354,7 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
   function actualizar(dt, { dist, atras, miradaX = 0, miradaY = 0 }) {
     U.tiempo.value += dt; const T = U.tiempo.value;
     rehacer(Math.floor(dist / TRAMO) - atras); mundo.position.z = dist;
-    mezclador.update(dt);
+    mezclador.update(dt); if (cinta.visible) ondular(T);
     if (cabeza && (miradaX || miradaY)) { // la cabeza sigue al puntero
       cabeza.parent.getWorldQuaternion(padre); giroM.setFromEuler(e3.set(miradaY, miradaX, 0));
       cabeza.quaternion.premultiply(giroM.premultiply(padre.clone().invert()).multiply(padre));
@@ -312,5 +370,5 @@ export async function crearMundo(lienzo, avanceUI, ganadas = new Set()) {
     for (let i = 0; i < 7; i++) U.bandaF.value[i] += ((ganadas.has(i) ? 1 : 0) - U.bandaF.value[i]) * Math.min(1, dt * 1.6);
     cuidar(dt);
   }
-  return { escena, camara, render, pipo, clips, animar, actualizar, encuadrar, ponerHora, chispas, suelto, copias, matriz, lambert, matFijo, matEstrella, dibujar: () => render.render(escena, camara), actual: () => actual };
+  return { escena, camara, render, pipo, clips, animar, actualizar, encuadrar, ponerHora, chispas, suelto, copias, matriz, lambert, matFijo, matEstrella, dibujar: () => render.render(escena, camara), actual: () => actual, personaje, vestir, quien: () => quien, puesto };
 }

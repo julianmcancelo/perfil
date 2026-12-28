@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <title>PIPO: Rainbow Rush</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Conocé a Pipo, Dragoncito y el gatito Argón en el Bosque Arcoíris en 3D. Versión 0.1.7 con 3 habilidades únicas, 52 prendas + piloto OTA en el Ropero y Ranking global por personaje para Windows y Android.">
+<meta name="description" content="Explorá el Bosque Arcoíris en 3D, elegí entre Pipo, Dragoncito y Argón, y probales las 52 prendas del Ropero. PIPO: Rainbow Rush es gratis y está en Microsoft Store para Windows.">
 <link rel="canonical" href="https://juliancancelo.com.ar/pipo">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="PIPO: Rainbow Rush">
-<meta property="og:description" content="Ayudá a Pipo, Dragoncito y Argón a devolverle los colores al arcoíris. Versión 0.1.7 con 3 habilidades únicas, 52 prendas + piloto OTA y Ranking por personaje con apodos seguros.">
+<meta property="og:description" content="Elegí entre Pipo, Dragoncito y Argón, vestilos y ayudalos a devolverle los colores al arcoíris. Gratis para Windows.">
 <meta property="og:url" content="https://juliancancelo.com.ar/pipo">
 <meta property="og:image" content="https://juliancancelo.com.ar/pipo/arte/compartir.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=017">
+<link rel="stylesheet" href="/pipo/estilo.css?v=5f52a391">
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -24,7 +24,7 @@
 
 <header id="barra">
  <nav aria-label="Secciones">
-  <a href="#pipo">Pipo</a><a href="#bosque">Bosque</a><a href="#novedades">v0.1.7</a><a href="#descarga">Descarga</a>
+  <a href="#personajes">Personajes</a><a href="#ropero">Ropero</a><a href="#bosque">Bosque</a><a href="#descarga">Descarga</a>
  </nav>
  <div class="der">
   <button id="colores" class="chico" aria-expanded="false" aria-controls="faltan"><svg class="arco" viewBox="0 0 100 54" aria-hidden="true" style="--an:5"><path data-color="0" d="M4 52A46 46 0 0 1 96 52"/><path data-color="1" d="M9 52A41 41 0 0 1 91 52"/><path data-color="2" d="M14 52A36 36 0 0 1 86 52"/><path data-color="3" d="M19 52A31 31 0 0 1 81 52"/><path data-color="4" d="M24 52A26 26 0 0 1 76 52"/><path data-color="5" d="M29 52A21 21 0 0 1 71 52"/><path data-color="6" d="M34 52A16 16 0 0 1 66 52"/></svg><span id="cuantos">0 de 7</span></button>
@@ -44,7 +44,7 @@
   <div class="panel">
    <p class="grande">El arcoíris del bosque perdió sus siete colores. ¿Ayudás a Pipo a encontrarlos?</p>
    <a class="jugar" href="#pipo">Explorar el bosque</a>
-   <p class="nota" id="aviso">Versión 0.1.7: llegó el gatito Argón con Doble Salto, Pipo con Imán Arcoíris, Dragoncito con Planeo, 52 prendas + Estela Cometa OTA y Ranking por personaje. <a href="#descarga">Ver descarga</a></p>
+   <p class="nota" id="aviso">Nuevo: llegaron Dragoncito, Argón y un ropero con 52 prendas. <a href="#descarga">Ver el juego para Windows</a></p>
   </div>
  </div>
 </section>
@@ -59,6 +59,31 @@
    <button data-gesto="Run">Correr</button>
    <button data-gesto="Cosquillas">Cosquillas</button>
   </div>
+ </div>
+</section>
+
+<section class="ventana" id="personajes" data-modo="amigos">
+ <div class="panel">
+  <h2>¿Con quién corrés?</h2>
+  <p>Cada uno tiene su habilidad. El que elijas te acompaña por todo el bosque.</p>
+  <div class="elenco" role="group" aria-label="Personaje">
+   <button data-quien="pipo" aria-pressed="true"><img src="/pipo/arte/cara_pipo.webp" width="260" height="260" loading="lazy" alt="">Pipo</button>
+   <button data-quien="dragoncito" aria-pressed="false"><img src="/pipo/arte/cara_dragoncito.webp" width="260" height="260" loading="lazy" alt="">Dragoncito</button>
+   <button data-quien="argon" aria-pressed="false"><img src="/pipo/arte/cara_argon.webp" width="260" height="260" loading="lazy" alt="">Argón</button>
+  </div>
+  <div class="consejo" aria-live="polite"><p id="poder"></p><p id="llega"></p></div>
+  <p class="fila"><button id="lucir">Ver su habilidad</button></p>
+ </div>
+</section>
+
+<section class="ventana" id="ropero" data-modo="ropero">
+ <div class="panel">
+  <h2>El Ropero</h2>
+  <p>Son las 52 prendas del juego. Acá las probás todas, sin juntar estrellas.</p>
+  <div id="solapas" role="group" aria-label="Parte del cuerpo"></div>
+  <div id="prendas" role="group" aria-label="Prendas"></div>
+  <p id="prenda" class="consejo" aria-live="polite"></p>
+  <p class="fila"><button id="azar">Vestir al azar</button><button id="sacar" class="suave">Sacar todo</button></p>
  </div>
 </section>
 
@@ -91,7 +116,7 @@
 <section class="ventana" id="obstaculos" data-modo="obst">
  <div class="panel">
   <h2>Tres obstáculos, dos maneras de pasarlos</h2>
-  <p>Elegí uno y mirá cómo lo resuelve Pipo.</p>
+  <p>Elegí uno y mirá cómo se pasa.</p>
   <div class="opciones" role="group" aria-label="Obstáculo">
    <button data-obst="log" aria-pressed="true">Tronco</button>
    <button data-obst="puddle" aria-pressed="false">Charco</button>
@@ -104,7 +129,7 @@
 <section class="ventana" id="niveles" data-modo="niveles">
  <div class="panel">
   <h2>Un nivel para cada uno</h2>
-  <p>Elegí uno y mirá qué rápido corre Pipo.</p>
+  <p>Elegí uno y mirá qué rápido se corre.</p>
   <div class="opciones" role="group" aria-label="Nivel">
    <button data-nivel="0" aria-pressed="false">Tranquilo</button>
    <button data-nivel="1" aria-pressed="true">Normal</button>
@@ -134,10 +159,11 @@
    <p class="pie">Video real del juego en desarrollo.</p>
   </div>
   <div>
-   <h2>El juego se descarga a la compu</h2>
-   <p class="grande">Es gratis para Windows y Android. Se juega sin internet y, si hay conexión, suma Ranking global anónimo con apodos curados.</p>
-   <p class="estado"><b>Versión 0.1.7 · Disponible en Windows</b>Con 3 personajes con habilidades únicas (Pipo, Dragoncito y Argón), 52 prendas + piloto OTA y Ranking global por personaje. <a class="jugar chico-cta" href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Ver en Microsoft Store</a></p>
-   <div id="muestra"><p>Mientras tanto, acá hay una carrera cortita para probar sin bajar nada.</p>
+   <h2>Ya está en Microsoft Store</h2>
+   <p class="grande">Es gratis, se baja a la compu y se juega sin internet.</p>
+   <p><a class="jugar tienda" href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Descargar para Windows</a></p>
+   <p class="estado">La última versión es la 0.1.7. Si la tienda te da una anterior, Dragoncito, Argón y el Ropero completo llegan con una actualización. Para Android lo estamos preparando.</p>
+   <div id="muestra"><p>¿Querés probar antes? Acá hay una carrera cortita, sin bajar nada.</p>
    <button id="jugar" disabled>Probar una mini carrera</button></div>
   </div>
  </div>
@@ -145,89 +171,36 @@
 
 <section class="banda novedades" id="novedades" aria-labelledby="novedades-title">
  <div class="ancho">
-  <div class="personajes-bloque" id="personajes">
-   <p class="etiqueta">Novedad en versión 0.1.7 · 0 botones nuevos</p>
-   <h2 id="novedades-title">Personajes y Habilidades</h2>
-   <p class="grande">Elegí entre los 3 personajes jugables —todos vestibles en el Ropero (52 prendas + piloto OTA) y con Ranking global filtrado por personaje— y conocé las siluetas de quienes llegan pronto:</p>
-   <div class="chars-grid">
-    <article class="char-card">
-     <img src="/pipo/arte/nivel_tranquilo.webp" width="290" height="290" loading="lazy" alt="Pipo, zorrito del Bosque Arcoíris">
-     <span class="char-meta">0 ★ · Inicio</span>
-     <b>Pipo</b>
-     <div class="char-hab">Imán Arcoíris</div>
-     <p>Atrae suavemente las estrellas cercanas mientras corre por el bosque.</p>
-    </article>
-    <article class="char-card">
-     <img src="/pipo/arte/dragoncito.png" width="512" height="512" loading="lazy" alt="Dragoncito con alas esculpidas">
-     <span class="char-meta">2.000 ★ acumuladas</span>
-     <b>Dragoncito</b>
-     <div class="char-hab">Planeo con Alas</div>
-     <p>Planea suave (~0,8 s) al bajar del salto. Quienes lo ganaron en 0.1.6 lo conservan.</p>
-    </article>
-    <article class="char-card">
-     <img src="/pipo/arte/argon.png" width="512" height="512" loading="lazy" alt="Argón, gatito jugable de PIPO: Rainbow Rush">
-     <span class="char-meta">4.000 ★ acumuladas</span>
-     <b>Argón</b>
-     <div class="char-hab">Doble Salto Felino</div>
-     <p>Hace un salto extra en el aire con pirueta y chispas, respetando siempre la roca.</p>
-    </article>
+  <h2 id="novedades-title">Lo nuevo de la 0.1.7</h2>
+  <div class="solo-sin3d elenco"><p><img src="/pipo/arte/cara_pipo.webp" width="260" height="260" loading="lazy" alt="">Pipo atrae estrellas</p><p><img src="/pipo/arte/cara_dragoncito.webp" width="260" height="260" loading="lazy" alt="">Dragoncito planea</p><p><img src="/pipo/arte/cara_argon.webp" width="260" height="260" loading="lazy" alt="">Argón salta dos veces</p></div>
+  <div class="dupla">
+   <div>
+    <h3>Un ranking para compararse</h3>
+    <p>Con internet, el juego suma tu mejor carrera a una tabla mundial. Hay una por nivel, otra de estrellas, y se puede mirar cada personaje por separado.</p>
+    <p>Nadie escribe su nombre: el apodo se elige de una lista. Tampoco hay chat ni cuentas.</p>
    </div>
-   <h3 class="soon-sub">Próximamente en el Bosque Arcoíris</h3>
-   <div class="chars-grid">
-    <article class="soon-card">
-     <div class="silueta" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><ellipse cx="38" cy="24" rx="9" ry="22" transform="rotate(-10 38 24)"/><ellipse cx="62" cy="24" rx="9" ry="22" transform="rotate(10 62 24)"/><circle cx="50" cy="52" r="22"/><ellipse cx="50" cy="79" rx="18" ry="15"/><circle cx="72" cy="80" r="7"/></svg>
-      <span class="q">?</span>
-     </div>
-     <span class="soon-badge">Próximamente</span>
-     <b>Conejito Saltarín</b>
-     <p>¡Muy pronto en próximas actualizaciones!</p>
-    </article>
-    <article class="soon-card">
-     <div class="silueta" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M22 64 C22 36, 78 36, 78 64 Z"/><circle cx="79" cy="55" r="11"/><ellipse cx="34" cy="72" rx="8" ry="6"/><ellipse cx="64" cy="72" rx="8" ry="6"/><ellipse cx="18" cy="62" rx="6" ry="4"/></svg>
-      <span class="q">?</span>
-     </div>
-     <span class="soon-badge">Próximamente</span>
-     <b>Tortuguita Mágica</b>
-     <p>¡Muy pronto en próximas actualizaciones!</p>
-    </article>
-    <article class="soon-card">
-     <div class="silueta" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><circle cx="31" cy="29" r="11"/><circle cx="69" cy="29" r="11"/><circle cx="50" cy="46" r="22"/><ellipse cx="50" cy="76" rx="22" ry="17"/><circle cx="29" cy="70" r="8"/><circle cx="71" cy="70" r="8"/></svg>
-      <span class="q">?</span>
-     </div>
-     <span class="soon-badge">Próximamente</span>
-     <b>Osito Nube</b>
-     <p>¡Muy pronto en próximas actualizaciones!</p>
-    </article>
+   <div>
+    <h3>Los próximos amigos</h3>
+    <ul class="siluetas"><li><svg viewBox="0 0 100 100"><ellipse cx="38" cy="24" rx="9" ry="22" transform="rotate(-10 38 24)"/><ellipse cx="62" cy="24" rx="9" ry="22" transform="rotate(10 62 24)"/><circle cx="50" cy="52" r="22"/><ellipse cx="50" cy="79" rx="18" ry="15"/><circle cx="72" cy="80" r="7"/></svg>Conejito Saltarín</li><li><svg viewBox="0 0 100 100"><path d="M22 64 C22 36, 78 36, 78 64 Z"/><circle cx="79" cy="55" r="11"/><ellipse cx="34" cy="72" rx="8" ry="6"/><ellipse cx="64" cy="72" rx="8" ry="6"/><ellipse cx="18" cy="62" rx="6" ry="4"/></svg>Tortuguita Mágica</li><li><svg viewBox="0 0 100 100"><circle cx="31" cy="29" r="11"/><circle cx="69" cy="29" r="11"/><circle cx="50" cy="46" r="22"/><ellipse cx="50" cy="76" rx="22" ry="17"/><circle cx="29" cy="70" r="8"/><circle cx="71" cy="70" r="8"/></svg>Osito Nube</li></ul>
+    <p>Todavía se están preparando.</p>
    </div>
   </div>
-  <div class="ropero-bloque">
-   <h3>El Ropero: 52 prendas base + piloto OTA verificado</h3>
-   <p>Las estrellas de cada carrera se guardan para canjear ropa y accesorios 100 % estéticos en 7 solapas (Cabeza, Cara, Cuello, Cuerpo, Espalda, Pies y Estela), sin plata real ni cajas al azar:</p>
-   <div class="sets-grid">
-    <div class="tarjeta"><b>Guardianes del Bosque</b><p>Gorrito tortuguita, antiparras de burbujas, buzo de dragoncito, mochila caparazón y botitas de rayito.</p></div>
-    <div class="tarjeta"><b>Explorador de Flora</b><p>Gorrito explorador, lentes de botánico, chaleco de guardabosques, alitas de pétalos y botitas de explorador.</p></div>
-    <div class="tarjeta"><b>Pijama Dragoncito + Estela Cometa OTA</b><p>Capucha Dragoncito con cuernitos, pijama con llamita, alitas, pantuflas y la nueva Estela Cometa OTA verificada con SHA-256.</p></div>
-   </div>
-  </div>
-  <div class="actualizaciones-bloque" id="actualizaciones">
-   <h3>Actualizaciones</h3>
+  <div class="bloque" id="actualizaciones">
+   <h3>Cómo actualizar el juego</h3>
    <p>En «Acerca de» podés ver qué versión tenés. Para consultar si hay una nueva, pedile ayuda a una persona adulta.</p>
    <details>
-    <summary class="chico-cta">Soy una persona adulta y quiero ver las opciones</summary>
-    <div class="sets-grid">
-     <div class="tarjeta">
+    <summary>Soy una persona adulta y quiero ver las opciones</summary>
+    <div class="canales">
+     <div>
       <b>Microsoft Store</b>
       <p>Si instalaste PIPO desde la tienda de Windows, abrí la ficha y elegí «Actualizar» si aparece. La tienda puede ofrecer una versión distinta de la que ves acá.</p>
-      <a class="chico-cta" href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Ver en Microsoft Store</a>
+      <a href="https://apps.microsoft.com/detail/9npvwfqjmqg6" rel="noreferrer">Ver en Microsoft Store</a>
      </div>
-     <div class="tarjeta">
+     <div>
       <b>Windows portátil</b>
       <p>Si abrís el juego desde una carpeta, consultá a quien te pasó la copia. Conservá la carpeta anterior y usá una nueva para la próxima versión. La tienda no actualiza esa copia.</p>
      </div>
-     <div class="tarjeta">
+     <div>
       <b>Android</b>
       <p>Si usás un APK de prueba, no desinstales PIPO ni borres sus datos. Podés perder la partida. Pedí una actualización con la misma firma. Por ahora no hay una ficha pública confirmada en Google Play.</p>
      </div>
@@ -243,10 +216,10 @@
   <div>
    <h2>Tranquilidad para quien acompaña</h2>
    <dl>
-    <div><dt>Sin publicidad ni compras</dt><dd>Tampoco pide crear una cuenta ni tiene chat ni texto libre.</dd></div>
-    <div><dt>Jugable sin internet</dt><dd>Funciona offline; con conexión, el Ranking usa solo un apodo curado y un UUID anónimo.</dd></div>
-    <div><dt>Perder da risa</dt><dd>Pipo tropieza, se levanta y se vuelve a intentar enseguida.</dd></div>
-    <div><dt>Enlaces con permiso</dt><dd>Para abrir una página, una persona adulta resuelve una cuenta. <a href="/pipo/privacidad">Ver política de privacidad</a>.</dd></div>
+    <div><dt>Sin publicidad ni compras</dt><dd>La ropa y los personajes se consiguen solo con las estrellas de cada carrera.</dd></div>
+    <div><dt>Sin cuentas ni datos personales</dt><dd>Se juega sin internet. Con conexión, el ranking manda el puntaje con un apodo de fantasía y un número al azar. <a href="/pipo/privacidad">Leer la privacidad</a></dd></div>
+    <div><dt>Perder da risa</dt><dd>Un tropezón, un salto para levantarse y a intentarlo otra vez.</dd></div>
+    <div><dt>Enlaces con permiso</dt><dd>Para abrir una página, una persona adulta tiene que resolver una multiplicación.</dd></div>
    </dl>
   </div>
  </div>
@@ -294,6 +267,6 @@
 <div id="nombre" hidden></div>
 <div id="logro" role="status"></div>
 <audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
-<script type="module" src="/pipo/pagina.js?v=4a2de0de"></script>
+<script type="module" src="/pipo/pagina.js?v=5f52a391"></script>
 </body>
 </html>

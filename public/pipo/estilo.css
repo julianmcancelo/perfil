@@ -102,7 +102,7 @@ button:disabled{cursor:progress}
 .banda{--c:var(--banda);background:var(--c);padding:clamp(56px,7vw,96px) max(5vw,16px) clamp(76px,9vw,128px);position:relative}
 /* Borde ondulado, como el pasto junto al camino. */
 .banda::before,.firma::before,.noche::after{content:"";position:absolute;left:0;right:0;top:-27px;height:28px;background:var(--c);--m:radial-gradient(circle 38px at 50% 38px,#000 97%,#0000) 50% 0/62px 28px repeat-x;-webkit-mask:var(--m);mask:var(--m)}
-.sin3d{background:url(arte/juego_atardecer.webp) 50% 0/cover fixed}.sin3d #escena,.sin3d #obstaculos,.sin3d #pipo,.sin3d #bosque,.sin3d #hongos,.sin3d #niveles,.sin3d #barra,.sin3d .arco{display:none}
+.sin3d{background:url(arte/juego_atardecer.webp) 50% 0/cover fixed}.sin3d #escena,.sin3d #obstaculos,.sin3d #pipo,.sin3d #personajes,.sin3d #ropero,.sin3d #bosque,.sin3d #hongos,.sin3d #niveles,.sin3d #barra,.sin3d .arco{display:none}
 .clara{--c:var(--clara);padding-bottom:0}
 .ancho{max-width:1240px;margin:auto;position:relative}
 .ancho h2+p{margin-top:12px}
@@ -204,32 +204,33 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
 }
 @media(max-width:400px){dl{grid-template-columns:minmax(0,1fr);gap:20px}}
 .novedades{--c:#ffe5b8}
-.novedades .ancho{display:grid;gap:34px}
-.dragon-card{background:var(--crema);border-radius:30px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center}
-.dragon-card img{width:100%;max-width:200px;margin:0 auto;border-radius:24px;background:#fff;padding:10px}
-.etiqueta{display:inline-block;background:#fff0a3;border:2px solid var(--mango);border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px;margin-bottom:10px}
-.ropero-bloque,.actualizaciones-bloque,.personajes-bloque{background:var(--crema);border-radius:30px;padding:clamp(22px,3vw,34px)}
-.ropero-bloque h3,.actualizaciones-bloque h3,.personajes-bloque h3{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);display:block}
-.chars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:20px}
-.char-card{background:#fff;border-radius:24px;padding:20px 18px;text-align:center;box-shadow:0 5px 0 #ead7b7;display:flex;flex-direction:column;align-items:center}
-.char-card img{width:144px;height:144px;object-fit:contain;border-radius:20px;background:#fff8ea;padding:8px;margin-bottom:12px}
-.char-meta{display:inline-block;background:#fff0a3;border:2px solid var(--mango);border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
-.char-card b{display:block;font-size:23px;line-height:1.15;margin-bottom:4px}
-.char-hab{font-weight:700;font-size:17px;margin-bottom:6px}
-.char-card p{font-size:16px;margin:0 auto}
-.soon-sub{margin:26px 0 6px;font-size:clamp(20px,2.4vw,25px);display:block}
-.soon-card{background:#f7efe1;border:2.5px dashed #c8b093;border-radius:22px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.silueta{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff6e2,#ead7bc);display:grid;place-items:center;margin-bottom:10px;position:relative}
-.silueta svg{width:84px;height:84px;fill:#4a3228}
-.silueta .q{position:absolute;right:4px;bottom:4px;width:30px;height:30px;border-radius:50%;background:var(--mango);color:var(--tinta);font-weight:700;font-size:18px;display:grid;place-items:center;border:2px solid #fff}
-.soon-badge{display:inline-block;background:#e7dffc;color:var(--tinta);border-radius:99px;padding:2px 12px;font-weight:700;font-size:13px;margin-bottom:6px}
-.soon-card b{display:block;font-size:19px;margin-bottom:4px}
-.soon-card p{font-size:15px;margin:0 auto}
-.sets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:18px}
-.tarjeta{background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 4px 0 #ead7b7}
-.tarjeta b{display:block;font-size:20px;margin-bottom:6px}
-.chico-cta{display:inline-block;margin-top:14px;font:700 17px/1.2 Fredoka,"Trebuchet MS",sans-serif;color:var(--tinta);background:var(--mango);border-radius:99px;padding:11px 22px;text-decoration:none;box-shadow:0 4px 0 var(--mangos);cursor:pointer}
-.chico-cta:hover{background:#ffb75c}
-.actualizaciones-bloque details summary{display:list-item;list-style-position:inside;width:fit-content}
-@media(max-width:680px){.dragon-card{grid-template-columns:minmax(0,1fr);text-align:center}.dragon-card p{margin-inline:auto}}
+.novedades h3{margin:0;font-size:clamp(22px,2.4vw,28px);display:block;line-height:1.15}
+.novedades h3+*,.novedades p+p{margin-top:10px}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(32px,6vw,90px);margin-top:30px}
+.siluetas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-weight:700;line-height:1.2}
+.siluetas svg{display:block;width:min(100%,116px);margin:0 auto 6px;fill:#c79a63}
+.siluetas+p{margin-top:12px}
+.bloque{background:var(--crema);border-radius:30px;padding:clamp(20px,2.6vw,34px);margin-top:44px}
+.bloque summary{cursor:pointer;font-weight:700;margin-top:14px;padding:10px 0;min-height:44px;width:fit-content;text-decoration:underline;text-underline-offset:4px}
+.canales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px;margin-top:12px}.canales b{font-size:20px}.canales a{display:inline-block;padding:10px 0;font-weight:700}
+.elenco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.elenco button{border-radius:22px;padding:8px 4px 11px;display:grid;gap:4px;justify-items:center;font-size:16px}
+.elenco img{width:min(100%,104px)}.elenco .baja img{animation:late .5s infinite alternate}@keyframes late{to{transform:scale(.88)}}
+.solo-sin3d{display:none}.sin3d .solo-sin3d{display:grid;text-align:center;font-weight:700}.solo-sin3d img{margin:0 auto 6px;width:min(100%,170px)}
+#poder b{display:block;font-size:20px;line-height:1.2}#llega{font-size:15px;margin-top:4px}
+#solapas,#prendas{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--b));padding-inline:var(--b);--b:clamp(20px,2.6vw,34px);touch-action:pan-x pan-y;position:relative}
+#solapas::-webkit-scrollbar,#prendas::-webkit-scrollbar{display:none}
+#solapas{gap:4px;margin-top:14px}
+#solapas button{flex:none;background:none;box-shadow:none;padding:8px 13px;min-height:44px;font-size:16px;position:relative}
+#solapas button[aria-pressed=true]{background:#ffe2ae}
+#solapas .lleva::after{content:"";position:absolute;right:5px;top:7px;width:9px;height:9px;border-radius:50%;background:#ff6f9f}
+#prendas{gap:9px;padding-block:8px 10px}
+#prendas button{flex:none;width:76px;height:76px;border-radius:20px;padding:0;position:relative}
+#prendas button::before{content:"";position:absolute;inset:6px;background-size:800% 700%;background-position:calc(var(--x)/7*100%) calc(var(--y)/6*100%)}
+#prendas.ya button::before{background-image:url(arte/ropa/iconos.webp)}
+#prenda{margin-top:6px}#prenda b{display:block;font-size:19px;line-height:1.2}
+#personajes .fila,#ropero .fila{margin-top:16px;align-items:center}
+.tienda{margin-top:20px}#descarga .estado{font-size:16px}
+@media(min-width:861px){#prendas{flex-wrap:wrap;max-height:196px;overflow:auto;scrollbar-width:thin}#solapas{flex-wrap:wrap}#personajes,#ropero{cursor:grab}#personajes:active,#ropero:active{cursor:grabbing}}
+@media(max-width:860px){.elenco{margin-top:12px}.elenco img{width:min(100%,74px)}#ropero .panel,#personajes .panel{--b:18px}#solapas,#prendas{--b:18px}#prendas button{width:68px;height:68px}#solapas{margin-top:8px}#ropero .panel>p:first-of-type{font-size:15px;line-height:1.3;margin-top:4px}#personajes .fila,#ropero .fila{margin-top:12px}.dupla,.canales{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

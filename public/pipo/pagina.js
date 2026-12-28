@@ -1,6 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=4a2de0de';
-import { crearCarrera } from './carrera.js?v=4a2de0de';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=5f52a391';
+import { crearCarrera } from './carrera.js?v=5f52a391';
+import { PRENDAS, LUGARES } from './ropero.js?v=5f52a391';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -115,6 +116,51 @@ function iniciar() {
   const hacer = n => { if (n === 'Cosquillas') { ganar(1); SON.risa(); decir('¡Ja, ja! ¡Cosquillas!'); n = 'Celebrate'; } if (n === 'Jump') { if (!e.aire) K.saltar(); gesto = .75; } else { W.animar(n, .15); gesto = DURA[n]; } if (n === 'Celebrate') { SON.logro(); W.chispas(0, 1.3, 0, 40, ['FF83B5', 'FFC935', '68CFF5', '76C95C', 'AD96EF'], 3, 1.3, 1.4); } if (n === 'Stumble') SON.choque(); if (n === 'Jump') SON.salto(); };
   $$('[data-gesto]').forEach(b => b.onclick = () => hacer(b.dataset.gesto));
 
+  // ----- personajes: el elegido sigue por toda la página, también en la mini carrera -----
+  const ELENCO = {
+    pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Está desde el principio.'],
+    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'En el juego llega al juntar 2.000 estrellas.'],
+    argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'En el juego llega al juntar 4.000 estrellas.'],
+  };
+  let quienes = 'pipo', lejosDe = 0, espera = 0; const nombre = () => ELENCO[quienes][0];
+  const contar = n => { const c = ELENCO[n]; $('#poder').innerHTML = `<b>${c[1]}</b>`; $('#poder').append(c[2]); $('#llega').textContent = c[3]; $$('[data-quien]').forEach(b => b.setAttribute('aria-pressed', b.dataset.quien === n)); };
+  const lucirse = () => { if (e.aire) return; gesto = 2.6; lejosDe = 1; setTimeout(() => { if (visible === 'amigos' && !e.aire) K.lucirse(); }, quieto ? 0 : 420); }; // primero se aleja la cámara
+  $$('[data-quien]').forEach(b => b.onclick = async () => {
+    const n = b.dataset.quien; contar(n); b.classList.add('baja'); clearTimeout(espera);
+    try { if (!await W.personaje(n)) return; } catch { contar(quienes); decir('No pude llamarlo. Probá otra vez.'); return; } finally { b.classList.remove('baja'); }
+    const nuevo = quienes !== n; quienes = n; e.poder = n; giroPipo = 0; K.soltar(); pintarRopero();
+    if (nuevo) { W.chispas(e.x, .7, 0, 34, ['FFE27A', 'FF83B5', '9BE07F', '7FD4FA'], 2.8, .8, 1.3); decir(`¡Hola! Soy ${nombre()}.`); SON.logro(); }
+    espera = setTimeout(() => { if (visible === 'amigos') lucirse(); }, nuevo ? 900 : 0);
+  });
+  $('#lucir').onclick = lucirse; contar('pipo');
+
+  // ----- ropero -----
+  const lleva = {}; let solapa = 'cabeza'; const cajon = $('#prendas'), etiqueta = $('#prenda'), claveDe = t => t.toLowerCase();
+  $('#solapas').innerHTML = LUGARES.map(t => `<button data-lugar="${claveDe(t)}">${t}</button>`).join('');
+  const GIRO = { espalda: 2.5, estela: 1.15 }; // lo de atrás se muestra de atrás
+  function pintarRopero() {
+    $$('[data-lugar]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lugar === solapa); b.classList.toggle('lleva', !!lleva[b.dataset.lugar]); });
+    const ajeno = solapa === 'cuello' && quienes !== 'pipo';
+    if (cajon.dataset.de !== solapa) { cajon.dataset.de = solapa; cajon.scrollLeft = 0; cajon.innerHTML = PRENDAS.filter(p => p.lugar === solapa).map(p => `<button data-prenda="${p.i}" aria-label="${p.nombre}" style="--x:${p.i % 8};--y:${Math.floor(p.i / 8)}"></button>`).join(''); }
+    $$('[data-prenda]').forEach(b => { b.disabled = ajeno; b.setAttribute('aria-pressed', lleva[solapa]?.i === +b.dataset.prenda); });
+    const p = lleva[solapa]; etiqueta.innerHTML = ''; if (ajeno) etiqueta.textContent = 'Los pañuelos son solo para Pipo.'; else if (p) { const b = document.createElement('b'); b.textContent = p.nombre; etiqueta.append(b, ` ${p.cuesta} estrellas en el juego`); } else etiqueta.textContent = 'Tocá una prenda para probarla.';
+    $('#sacar').disabled = !Object.values(lleva).some(Boolean);
+  }
+  async function poner(lugar, p) {
+    const antes = lleva[lugar]; lleva[lugar] = p; pintarRopero();
+    try { await W.vestir(lugar, p); return true; } catch { if (lleva[lugar] === p) { lleva[lugar] = antes; pintarRopero(); decir('No pude traer esa prenda. Probá otra vez.'); } return false; }
+  }
+  const brillar = () => { SON.estrella(); W.chispas(e.x, .75, -.1, 18, ['FFE27A', 'FFC935', 'FFFFFF', 'FF83B5'], 2, .6, 1.1); };
+  $('#solapas').onclick = ev => { const b = ev.target.closest('[data-lugar]'); if (!b) return; solapa = b.dataset.lugar; giroPipo = GIRO[solapa] || 0; giroV = 0; SON.carril(); pintarRopero(); const c = $('#solapas'); c.scrollTo({ left: b.offsetLeft - (c.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' }); };
+  cajon.onclick = async ev => { const b = ev.target.closest('[data-prenda]'); if (!b) return; const p = PRENDAS[+b.dataset.prenda], sacar = lleva[solapa] === p; giroPipo = GIRO[solapa] || 0; giroV = 0; if (await poner(solapa, sacar ? null : p) && !sacar) brillar(); };
+  $('#azar').onclick = async () => {
+    const cuales = LUGARES.map(claveDe).filter(l => !(l === 'cuello' && quienes !== 'pipo')), va = cuales.filter(l => Math.random() < (l === 'cuerpo' || l === 'cabeza' ? .95 : .6));
+    giroPipo = 0; giroV = quieto ? 0 : .5; await Promise.all(cuales.map(l => { const t = PRENDAS.filter(p => p.lugar === l); return poner(l, va.includes(l) ? t[Math.floor(Math.random() * t.length)] : null); }));
+    brillar(); if (visible === 'ropero' && !e.aire) hacer('Celebrate'); decir(['¿Qué tal estoy?', '¡Me encanta!', '¡Listo para correr!'][Math.floor(Math.random() * 3)]);
+  };
+  $('#sacar').onclick = () => { LUGARES.forEach(l => poner(claveDe(l), null)); giroPipo = 0; };
+  pintarRopero();
+
   // ----- animalitos -----
   const BICHOS = [['Bunny_01', 'Conejo', 3.95, 0, -4.4, 1.25, .5], ['Snail_01', 'Caracol', -3.7, .02, -2.6, 1.7, .3], ['Ladybug_01', 'Vaquita', 3.3, .02, -1.5, 1.7, .25], ['Bird_01', 'Pajarito', -4.3, .66, -6.2, 1.25, .4], ['Duck_01', 'Pato', 3.1, .02, -9.5, 1.6, .5], ['Butterfly_01', 'Mariposa', -2.2, 1.5, -4.2, 2.2, .35]];
   const claro = new THREE.Group(); W.escena.add(claro); const vistos = new Set();
@@ -157,8 +203,9 @@ function iniciar() {
     }
     if (visible === 'hongos') { const h = hongos.map((h, i) => ({ i, p: h.o.position, s: h.s })).filter(({ p, s }) => toca(p.x * coro.scale.x, 1.35 * s * coro.scale.x, coro.position.z + p.z * coro.scale.x, 1.15 * s * coro.scale.x)).sort((a, b) => b.p.z - a.p.z)[0]; if (h) { pulsar(h.i); return; } }
     if (toca(e.x, e.y + .62, 0, .62)) {
-      if (visible === 'inicio') { ganar(0); decir(['¡Hola! Soy Pipo.', '¿Vamos al bosque?', '¡Seguime!'][saludos++ % 3]); if (quieto) hacer('Celebrate'); else hacer('Jump'); return; }
-      if (visible === 'pipo') {
+      if (visible === 'inicio') { ganar(0); decir([`¡Hola! Soy ${nombre()}.`, '¿Vamos al bosque?', '¡Seguime!'][saludos++ % 3]); if (quieto) hacer('Celebrate'); else hacer('Jump'); return; }
+      if (visible === 'amigos') { lucirse(); return; }
+      if (visible === 'pipo' || visible === 'ropero') {
         const y = rayo.ray.origin.y + rayo.ray.direction.y * Math.hypot(rayo.ray.origin.x, rayo.ray.origin.z), deEspaldas = Math.cos(W.pipo.rotation.y) < -.2;
         if (deEspaldas && y < .7) { decir('¡Ey, mi cola!'); hacer('Jump'); } else if (y > .78) { SON.risa(); decir('¡Cuidado con el jopo!'); gesto = 0; giroV = .22; } else if (y < .27) { decir('¡Boing!'); hacer('Jump'); } else hacer('Cosquillas'); return;
       }
@@ -169,15 +216,15 @@ function iniciar() {
   }
 
   // ----- arrastrar y tocar en las secciones -----
-  let ap = null;
+  let ap = null; const deFrente = m => m === 'pipo' || m === 'amigos' || m === 'ropero';
   $$('.ventana').forEach(s => {
     s.addEventListener('pointerdown', ev => { if (ev.target.closest('.panel,button,a')) return; ap = { x: ev.clientX, y: ev.clientY, mx: 0, id: ev.pointerId }; });
   });
-  addEventListener('pointermove', ev => { px = ev.clientX / innerWidth * 2 - 1; py = ev.clientY / innerHeight * 2 - 1; if (!ap || ev.pointerId !== ap.id || modo === 'juego') return; const d = ev.clientX - ap.x; ap.x = ev.clientX; ap.mx += Math.abs(d) + Math.abs(ev.movementY || 0) * .5; if (visible === 'pipo') { giroPipo += d * .011; giroV = d * .011; } if (visible === 'bosque' || visible === 'hongos') vista = Math.max(-.75, Math.min(.75, vista + d * .003)); });
+  addEventListener('pointermove', ev => { px = ev.clientX / innerWidth * 2 - 1; py = ev.clientY / innerHeight * 2 - 1; if (!ap || ev.pointerId !== ap.id || modo === 'juego') return; const d = ev.clientX - ap.x; ap.x = ev.clientX; ap.mx += Math.abs(d) + Math.abs(ev.movementY || 0) * .5; if (deFrente(visible)) { giroPipo += d * .011; giroV = d * .011; } if (visible === 'bosque' || visible === 'hongos') vista = Math.max(-.75, Math.min(.75, vista + d * .003)); });
   addEventListener('pointerup', ev => { if (ap && ap.mx < 9 && modo !== 'juego') tocar(ev.clientX, ev.clientY); ap = null; }); addEventListener('pointercancel', () => ap = null);
 
   // ----- qué sección se ve -----
-  const PARADAS = ['pipo', 'bosque', 'hongos'], secciones = $$('.ventana'); let hayVentana = true;
+  const PARADAS = ['pipo', 'amigos', 'ropero', 'bosque', 'hongos'], secciones = $$('.ventana'); let hayVentana = true;
   function mirar() {
     let mejor = 0, cual = null;
     for (const s of secciones) { const r = s.getBoundingClientRect(), v = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if (v > mejor) { mejor = v; cual = s.dataset.modo; } }
@@ -187,6 +234,7 @@ function iniciar() {
   function entrar() {
     gesto = 0; giroPipo = 0; vista = 0; cuanto = 0; callar(); K.soltar();
     if (visible === 'inicio' && !ganados.has(0)) decir('¡Tocame!', 6);
+    if (visible === 'amigos' || visible === 'ropero') cajon.classList.add('ya'); // recién ahí se bajan los dibujos
     if (visible === 'niveles') { vioNivel.add(nivel); K.demostrar('mezcla', NIVEL[nivel][0]); W.animar('Run', .2, 1.1); }
     if (visible === 'obst') { K.demostrar($('[data-obst][aria-pressed=true]').dataset.obst); W.animar('Run', .2, 1.1); }
     if (PARADAS.includes(visible)) { // frenar en un claro, nunca sobre el puente
@@ -207,7 +255,7 @@ function iniciar() {
     const a = $('#ayuda'); a.textContent = tactil ? 'Deslizá a los costados para esquivar. Tocá para saltar.' : 'Flechas o A y D para esquivar. Espacio para saltar.'; a.style.opacity = 1; setTimeout(() => a.style.opacity = 0, 4200); jugar.blur();
   }
   const mostrar = (t, x, b) => { $('#ct').textContent = t; $('#cx').textContent = x; $('#otra').textContent = b; cartel.hidden = false; $('#otra').focus({ preventScroll: true }); };
-  const pausar = () => { if (modo !== 'juego' || e.fin || pausa) return; pausa = true; mostrar('Pausa', 'Pipo recupera el aire.', 'Seguir'); };
+  const pausar = () => { if (modo !== 'juego' || e.fin || pausa) return; pausa = true; mostrar('Pausa', `${nombre()} recupera el aire.`, 'Seguir'); };
   window.terminarCarrera = () => {
     if (modo !== 'juego') return;
     const m = Math.floor(e.corridos), total = m + e.puntos * 10, antes = +leer('record') || 0, nuevo = total > antes; if (nuevo) { guardar('record', total); W.chispas(e.x, 1.6, 0, 60, ['FF83B5', 'FFC935', '68CFF5', '76C95C', 'AD96EF'], 3.6, 1.6, 1.5); SON.logro(); }
@@ -250,6 +298,8 @@ function iniciar() {
     inicio: (a, T) => a ? (d => ({ pos: [-d * .09, .85, -d], mira: [0, .62, 0], fov: 38, dy: centro() }))(lejos(1.26, 38)) : { pos: [-1.1 + px * .3 + Math.sin(T * .25) * .15, 1.0 - py * .1, -3.9], mira: [0, .82, 0], fov: 38, dx: -.2, dy: .03 },
     obst: a => a ? { pos: [-2.3, 2.7, 5.6], mira: [.5, .5, -2], fov: 46, dy: centro() + .02 } : { pos: [-2.5, 2.3, 4.3], mira: [.4, .6, -1.8], fov: 44, dx: -.17 },
     pipo: a => ({ pos: [0, .9, a ? -lejos(1.26, 32) : -3.1], mira: [0, .62, 0], fov: 32, dx: a ? 0 : -.17, dy: a ? centro() : 0 }),
+    amigos: a => { const h = 1.45 + lejosDe * 1.35, d = a ? lejos(h, 32) : 2.9 + lejosDe * 2.9; return { pos: [0, .9 + lejosDe * .4, -d], mira: [0, .64 + lejosDe * .62, 0], fov: 32, dx: a ? 0 : -.17, dy: a ? centro() : 0, rapidez: 5 }; },
+    ropero: a => ({ pos: [0, .9, a ? -lejos(1.5, 32) : -3.2], mira: [0, .66, 0], fov: 32, dx: a ? 0 : -.18, dy: a ? centro() : 0 }),
     bosque: a => ({ pos: [0, 2, a ? 6 : 5], mira: [0, .8, -4], fov: a ? 50 : 46, dx: a ? 0 : -.17, dy: a ? centro() + .1 : 0 }),
     hongos: a => ({ pos: [0, 1.75, a ? 1 + Math.max(lejos(1.5, 40), 3.3 / (.728 * innerWidth / innerHeight)) : 5.5], mira: [0, .62, .4], fov: 40, dx: a ? 0 : -libre() / 2, dy: a ? centro() : 0 }),
     niveles: a => ({ pos: [0, 2.6 + e.y * .1, a ? 6.2 : 4.9], mira: [e.x * .3, .7, -2.6], fov: (a ? 50 : 44) + Math.max(0, e.vel - 5) * 1.5, dx: a ? 0 : -.17, dy: a ? centro() + .04 : 0 }),
@@ -266,18 +316,19 @@ function iniciar() {
     const parado = PARADAS.includes(m) || (quieto && m === 'inicio');
     empuje *= Math.exp(-dt * 2.2); let v = m === 'inicio' && !quieto ? 5.2 + empuje : 0; if (PARADAS.includes(m) && meta > e.dist) v = Math.min(14, (meta - e.dist) * 2.2 + .15);
     if (parado && meta > 0 && e.dist > meta - .03) { e.vel = 0; }
-    gesto = Math.max(0, gesto - dt);
-    if (modo !== 'juego' && !e.aire && !gesto) { if (e.vel > .8) W.animar('Run', .2, Math.min(1.5, .75 + e.vel * .055)); else W.animar('Idle', .25); }
+    gesto = Math.max(0, gesto - dt); if (!gesto && !e.aire) lejosDe = 0;
+    const desfila = m === 'ropero' && lleva.estela && solapa === 'estela' && !quieto; // la estela se ve corriendo
+    if (modo !== 'juego' && !e.aire && !gesto) { if (e.vel > .8) W.animar('Run', .2, Math.min(1.5, .75 + e.vel * .055)); else if (desfila) W.animar('Run', .2, 1); else W.animar('Idle', .25); }
     K.paso(dt, v);
     claro.visible = m === 'bosque'; if (claro.visible) claro.position.z = -(meta - e.dist);
     coro.scale.setScalar(alto ? .66 : Math.min(.82, (1 - libre()) * 1.36 * innerWidth / innerHeight / 2)); coro.visible = m === 'hongos'; if (coro.visible) coro.position.z = -(meta - e.dist);
     for (const h of hongos) { h.t += dt; const g = Math.max(0, 1 - h.t / .45), k = Math.sin(h.t * 22) * g * .16; h.brillo.value = g * .75; h.o.scale.set(h.s * (1 + k), h.s * (1 - k), h.s * (1 + k)); }
     animales.forEach((a, k) => { a.t += dt; const s = a.t < 1.2 ? Math.abs(Math.sin(a.t * 7.8)) * .35 * (1.2 - a.t) : 0, r = quieto ? 0 : Math.sin(tiempo * 2 + k * 1.7) * .03; a.o.position.y = a.y + s + (k === 5 ? Math.sin(tiempo * 1.6) * .25 : 0); a.o.rotation.z = r; if (k === 5) { a.o.position.x = -2.2 + Math.sin(tiempo * .7) * .7; a.o.scale.x = 2.2 * (.55 + .45 * Math.abs(Math.sin(tiempo * 11))); } });
-    if (!ap) { giroPipo += giroV; giroV *= Math.exp(-dt * 4); } W.pipo.rotation.y += ((m === 'pipo' ? giroPipo : m === 'bosque' || m === 'hongos' ? (e.vel > 1.2 ? 0 : Math.PI) : modo === 'juego' && !e.fin ? (e.x - e.carril * 2) * .22 : e.fin && !cartel.hidden ? Math.PI : 0) - W.pipo.rotation.y) * Math.min(1, dt * 10);
+    if (!ap) { giroPipo += giroV; giroV *= Math.exp(-dt * 4); } W.pipo.rotation.y += ((deFrente(m) ? giroPipo : m === 'bosque' || m === 'hongos' ? (e.vel > 1.2 ? 0 : Math.PI) : modo === 'juego' && !e.fin ? (e.x - e.carril * 2) * .22 : e.fin && !cartel.hidden ? Math.PI : 0) - W.pipo.rotation.y) * Math.min(1, dt * 10);
     const t = tomas[m](alto, tiempo); if (m === 'bosque') { t.mira = [-Math.sin(vista) * 9, .8, 5 - Math.cos(vista) * 9]; t.rapidez = 6; } if (m === 'hongos') t.pos[0] = -vista * 4;
     W.encuadrar(t, dt);
     // La cabeza sigue al puntero cuando se le ve la cara
-    const cara = !tactil && (m === 'inicio' || m === 'pipo') && !gesto; mx += ((cara ? -px * .45 : 0) - mx) * Math.min(1, dt * 6); my += ((cara ? -py * .22 : 0) - my) * Math.min(1, dt * 6);
+    const cara = !tactil && (m === 'inicio' || deFrente(m)) && !gesto; mx += ((cara ? -px * .45 : 0) - mx) * Math.min(1, dt * 6); my += ((cara ? -py * .22 : 0) - my) * Math.min(1, dt * 6);
     const frente = W.camara.position.z < 0; atrasV = frente ? 5 : 2;
     W.actualizar(dt, { dist: e.dist, atras: atrasV, miradaX: Math.abs(mx) > .003 ? mx : 0, miradaY: Math.abs(my) > .003 ? my : 0 });
     if (modo === 'juego') $('#metros').textContent = Math.floor(e.corridos) + ' m';
@@ -289,7 +340,7 @@ function iniciar() {
     if (window.__manual || pausa || (!hayVentana && modo !== 'juego')) return;
     avanzar(dt); W.dibujar();
   }
-  window.pipoPrueba = { W, K, e, avanzar, tocar, animales, hongos, coro, pulsar, ganar, cancion: () => cancion, ver: () => ({ modo, visible, hora }) };
+  window.pipoPrueba = { W, K, e, avanzar, tocar, animales, hongos, coro, pulsar, ganar, cancion: () => cancion, ver: () => ({ modo, visible, hora, quienes, lleva }) };
   mirar(); entrar(); requestAnimationFrame(cuadro);
 }
 function pintarHud() { window.pintarHudCarrera(); }
