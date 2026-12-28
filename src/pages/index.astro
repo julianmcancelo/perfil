@@ -1,400 +1,101 @@
 ---
-import Base from "../layouts/Base.astro";
-import Sidebar from "../components/Sidebar.astro";
-import Section from "../components/Section.astro";
-import Proyectos from "../components/Proyectos.astro";
+// Portfolio: la casa de Julián en 3D. La escena vive en public/ (app.js, entrada.js, casa.js...);
+// acá van los metadatos y el mismo contenido en texto, para buscadores y equipos sin 3D.
 import { perfil } from "../data/perfil.ts";
+import { projects, career, tech } from "../../public/datos.js";
 
-const navItems = [
-  { numero: "01", etiqueta: "proyectos", ancla: "proyectos" },
-  { numero: "02", etiqueta: "experiencia", ancla: "experiencia" },
-  { numero: "03", etiqueta: "tecnologías", ancla: "tecnologias" },
-  { numero: "04", etiqueta: "certificaciones", ancla: "certificaciones" },
-  { numero: "05", etiqueta: "contacto", ancla: "contacto" },
-];
-
-const tituloPagina = `${perfil.nombre} — ${perfil.titular}`;
+const titulo = `${perfil.nombre} | Desarrollador back-end`;
+const descripcion = "Pasá a mi mundo: mi casa en 3D y adentro mi portfolio. Desarrollo back-end, apps, mapas, un videojuego y un taller de impresión 3D.";
+const url = new URL("/", Astro.site).href;
+const imagen = new URL("/og.jpg", Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: perfil.nombre,
+  jobTitle: perfil.titular,
+  email: `mailto:${perfil.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Lanús", addressRegion: "Buenos Aires", addressCountry: "AR" },
+  url,
+  sameAs: perfil.sociales.map((s) => s.href),
+  knowsAbout: perfil.tecnologias.flatMap((g) => g.items),
+};
+const proyectos = projects.map((p) => `<article><h3>${p.n}</h3><p class="meta">${p.s}</p><p>${p.d}</p><ul>${p.p.map((x) => `<li>${x}</li>`).join("")}</ul><p class="tech">${p.t}</p>${p.l.map(([a, u]) => `<p><a href="${u}">${a}</a></p>`).join("")}</article>`).join("");
+const recorrido = career.map((c) => `<article><h3>${c.r}</h3><p class="meta">${c.h}, ${c.y.toLowerCase()}</p><p>${c.p}</p></article>`).join("");
+const tecnologias = tech.map(([a, b]) => `<article><h3>${a}</h3><p>${b}</p></article>`).join("");
 ---
 
-<Base title={tituloPagina} description={perfil.presentacion[0]}>
-  <div class="shell" id="top">
-    <Sidebar nombre={perfil.nombreCorto ?? perfil.nombre} items={navItems} />
-
-    <main class="main" id="contenido">
-      <div class="main__inner">
-        {/* ---------------------------------------------------- Hero */}
-        <header class="hero reveal">
-          <span class="halftone halftone--tr" aria-hidden="true"></span>
-          <p class="label">Perfil profesional</p>
-          <h1 class="hero__name mono">{perfil.nombre}</h1>
-          <p class="hero__titular">{perfil.titular}</p>
-          {
-            perfil.ubicacion && (
-              <p class="hero__ubicacion label">{perfil.ubicacion}</p>
-            )
-          }
-
-          <div class="hero__bio">
-            {perfil.presentacion.map((parrafo) => <p>{parrafo}</p>)}
-          </div>
-
-          <nav class="hero__links" aria-label="Enlaces de contacto">
-            {
-              perfil.sociales.map((s) => (
-                <a
-                  class="arrow-link"
-                  href={s.href}
-                  rel="me noopener"
-                  target="_blank"
-                >
-                  {s.etiqueta}
-                </a>
-              ))
-            }
-            <a class="arrow-link" href={`mailto:${perfil.email}`}>
-              Correo electrónico
-            </a>
-          </nav>
-        </header>
-
-        {/* ----------------------------------------------- Proyectos */}
-        <Proyectos proyectos={perfil.proyectos} />
-
-        {/* --------------------------------------------- Experiencia */}
-        <Section numero="02" titulo="experiencia" ancla="experiencia">
-          <ul class="timeline">
-            {
-              perfil.experiencia.map((e) => (
-                <li class="timeline__row">
-                  <span class="timeline__year mono">{e.anio}</span>
-                  <span class="timeline__body">
-                    <span class="timeline__role">{e.rol}</span>
-                    <span class="timeline__org">{e.organizacion}</span>
-                    {e.detalle && <span class="timeline__detail">{e.detalle}</span>}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-        </Section>
-
-        {/* --------------------------------------------- Tecnologías */}
-        <Section numero="03" titulo="tecnologías" ancla="tecnologias">
-          <div class="stack">
-            {
-              perfil.tecnologias.map((grupo) => (
-                <div class="stack__group">
-                  <p class="label">{grupo.titulo}</p>
-                  <ul class="stack__items">
-                    {grupo.items.map((item) => (
-                      <li class="tag">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            }
-          </div>
-        </Section>
-
-        {/* ----------------------------------------- Certificaciones */}
-        <Section numero="04" titulo="certificaciones" ancla="certificaciones">
-          <ul class="list">
-            {
-              perfil.certificaciones.map((c) => (
-                <li class="cert">
-                  <div>
-                    <h3 class="cert__name mono">{c.nombre}</h3>
-                    <p class="cert__issuer label">{c.emisor}</p>
-                  </div>
-                  {c.href ? (
-                    <a class="arrow-link" href={c.href} target="_blank" rel="noopener">
-                      Verificar
-                    </a>
-                  ) : (
-                    c.estado && <span class="cert__estado label">{c.estado}</span>
-                  )}
-                </li>
-              ))
-            }
-          </ul>
-        </Section>
-
-        {/* ------------------------------------------------ Contacto */}
-        <Section numero="05" titulo="contacto" ancla="contacto">
-          <p class="contact__lead">
-            Para consultas profesionales o propuestas de colaboración, la vía más
-            directa es el correo electrónico.
-          </p>
-          <div class="hero__links">
-            <a class="arrow-link" href={`mailto:${perfil.email}`}>
-              {perfil.email}
-            </a>
-            <button
-              class="copiar"
-              type="button"
-              data-copiar={perfil.email}
-              data-etq="Copiar"
-              data-etq-ok="Copiado"
-            >
-              Copiar
-            </button>
-            {
-              perfil.sociales.map((s) => (
-                <a class="arrow-link" href={s.href} rel="me noopener" target="_blank">
-                  {s.etiqueta}
-                </a>
-              ))
-            }
-          </div>
-        </Section>
-
-        <script>
-          // Copiar el correo al portapapeles con retorno visual.
-          document
-            .querySelectorAll<HTMLButtonElement>(".copiar[data-copiar]")
-            .forEach((btn) => {
-              btn.addEventListener("click", async () => {
-                const valor = btn.dataset.copiar ?? "";
-                try {
-                  await navigator.clipboard.writeText(valor);
-                  btn.textContent = btn.dataset.etqOk ?? "Copiado";
-                  btn.dataset.estado = "ok";
-                  window.setTimeout(() => {
-                    btn.textContent = btn.dataset.etq ?? "Copiar";
-                    delete btn.dataset.estado;
-                  }, 1800);
-                } catch {
-                  // Sin permiso de portapapeles: no hacer nada.
-                }
-              });
-            });
-        </script>
-
-        <footer class="foot">
-          <span class="halftone halftone--bl" aria-hidden="true"></span>
-          {perfil.lema && <p class="foot__lema mono">{perfil.lema}</p>}
-          <p class="label">
-            &copy; {new Date().getFullYear()} {perfil.nombre}
-          </p>
-        </footer>
-      </div>
-    </main>
-  </div>
-</Base>
-
-<style>
-  /* --- Hero ------------------------------------------------- */
-  .hero {
-    position: relative;
-    padding-bottom: 3.5rem;
-  }
-
-  .hero > :not(.halftone) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero__name {
-    font-size: clamp(2rem, 5vw, 2.75rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    margin: 0.75rem 0 0.5rem;
-  }
-
-  .hero__titular {
-    font-family: var(--font-mono);
-    font-size: 0.9375rem;
-    color: var(--color-muted);
-    margin-bottom: 0.5rem;
-  }
-
-  .hero__ubicacion {
-    margin-bottom: 2rem;
-  }
-
-  .hero__bio {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    max-width: 34rem;
-    color: rgb(var(--g700));
-  }
-
-  .hero__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem 1.75rem;
-    margin-top: 2rem;
-  }
-
-  /* --- Listas y entradas ---------------------------------- */
-  .list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .entry {
-    padding: 1.75rem 0;
-    border-top: 1px solid var(--color-line);
-  }
-  .entry:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .entry__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    border: 1px solid var(--color-line-strong);
-    border-radius: 2px;
-    padding: 0.15rem 0.5rem;
-  }
-
-  .entry__title {
-    font-size: 1.0625rem;
-    font-weight: 400;
-    margin-bottom: 0.4rem;
-  }
-
-  .entry__link {
-    text-decoration: underline;
-    text-decoration-color: var(--color-line-strong);
-    text-underline-offset: 3px;
-  }
-  .entry__link:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .entry__desc {
-    color: rgb(var(--g600));
-    max-width: 34rem;
-  }
-
-  /* --- Timeline ------------------------------------------- */
-  .timeline {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .timeline__row {
-    display: grid;
-    grid-template-columns: 4rem 1fr;
-    gap: 1.5rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--color-line);
-  }
-  .timeline__row:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .timeline__year {
-    font-size: 0.8125rem;
-    color: var(--color-faint);
-    font-variant-numeric: tabular-nums;
-    padding-top: 0.15rem;
-  }
-
-  .timeline__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .timeline__role {
-    font-weight: 500;
-  }
-
-  .timeline__org {
-    color: var(--color-muted);
-    font-size: 0.9375rem;
-  }
-
-  .timeline__detail {
-    color: rgb(var(--g600));
-    font-size: 0.9375rem;
-    margin-top: 0.35rem;
-  }
-
-  /* --- Stack --------------------------------------------- */
-  .stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-  }
-
-  .stack__group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .stack__items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  /* --- Certificaciones ---------------------------------- */
-  .cert {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--color-line);
-  }
-  .cert:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-
-  .cert__name {
-    font-size: 1rem;
-    font-weight: 400;
-    margin-bottom: 0.35rem;
-  }
-
-  .cert__issuer {
-    color: var(--color-muted);
-  }
-
-  /* --- Contacto / footer -------------------------------- */
-  .contact__lead {
-    color: rgb(var(--g700));
-    max-width: 34rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .foot {
-    position: relative;
-    padding: 3rem 0 5rem;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .foot > :not(.halftone) {
-    position: relative;
-    z-index: 1;
-  }
-
-  .foot__lema {
-    font-size: 0.8125rem;
-    color: var(--color-muted);
-    margin-bottom: 0.75rem;
-  }
-
-  .cert__estado {
-    white-space: nowrap;
-    padding-top: 0.15rem;
-  }
-</style>
+<!doctype html>
+<html lang="es-AR" class="entrada">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{titulo}</title>
+<meta name="description" content={descripcion} />
+<meta name="author" content={perfil.nombre} />
+<meta name="theme-color" content="#120b07" />
+<link rel="canonical" href={url} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
+<link rel="apple-touch-icon" href="/favicon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="profile" />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descripcion} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content="es_AR" />
+<meta property="og:image" content={imagen} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content={perfil.nombre} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+<script is:inline type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>
+<body>
+<canvas id="c" aria-label="Habitación en 3D. Las secciones también se abren desde el menú."></canvas>
+<div id="dots" aria-hidden="true"></div>
+<header><h1>Julián Manuel Cancelo</h1><p>Desarrollador back-end, analista funcional y ciberdefensa</p></header>
+<div id="rooms" role="group" aria-label="Ambientes"></div>
+<div id="tools" role="toolbar" aria-label="Cosas de la habitación">
+<button id="t-luz" type="button" aria-pressed="true">Luz</button>
+<span id="leds" role="group" aria-label="Color de los LED"></span>
+<button id="t-musica" type="button" aria-pressed="false">Música</button>
+<button id="t-puerta" type="button" aria-pressed="true">Puerta</button>
+<button id="t-full" type="button">Pantalla completa</button></div>
+<nav id="nav" aria-label="Secciones"></nav>
+<p id="hint">Arrastrá para mirar alrededor. Tocá las cosas para usarlas.</p>
+<div id="tip" aria-hidden="true" hidden></div><p id="cap" role="status" hidden></p>
+<div id="os" hidden></div>
+<div id="tv" hidden></div>
+<div id="remote" role="group" aria-label="Control remoto" hidden></div>
+<aside id="card" hidden><button class="back" type="button">Volver</button><div></div></aside>
+<button id="back" class="back" type="button" hidden>Volver a la habitación</button>
+<div id="load" role="status"><strong>Julián Manuel Cancelo</strong><span>Entrando a la habitación</span><i><b></b></i></div>
+<section id="entrada" aria-label="Entrada"><canvas id="tunel" aria-hidden="true"></canvas>
+<div class="hola"><h2>Pasá a mi mundo</h2><p>Soy Julián Cancelo, desarrollador <span>back-end</span>. Esta es mi casa, hecha en 3D, y adentro está mi portfolio.</p></div>
+<div id="marcas"></div>
+<p class="tira"><i></i>Arrastrá para entrar</p>
+<p id="carga" role="status">Prendiendo las luces de casa</p>
+<button id="directo" type="button">Entrar directo</button></section>
+<main id="cv">
+<section data-s="sobremi"><h2>Sobre mí</h2><p>Desarrollador con orientación al back-end, radicado en Lanús, provincia de Buenos Aires. Trabajo principalmente con TypeScript y Node.js, construyo interfaces con Next.js y React, y desarrollo aplicaciones móviles con Flutter y React Native.</p>
+<p>He llevado sistemas propios a producción, entre ellos plataformas de gestión académica, de comercios y de eventos institucionales.</p>
+<p>Curso la carrera de Analista Funcional y complemento mi formación con estudios en ciberdefensa. Me interesa convertir ideas en productos reales y en uso, con especial atención a la calidad del código y a la seguridad.</p></section>
+<section data-s="proyectos"><h2>Proyectos</h2><div id="plist" set:html={proyectos} /></section>
+<section data-s="experiencia"><h2>Experiencia</h2>
+<div id="elist" set:html={recorrido} /></section>
+<section data-s="tecnologias"><h2>Tecnologías</h2><div id="tech" set:html={tecnologias} /></section>
+<section data-s="formacion"><h2>Formación</h2>
+<article><h3>Analista Funcional</h3><p class="meta">En curso</p><p>Relevamiento de requerimientos, documentación técnica y análisis de sistemas.</p></article>
+<article><h3>Ciberdefensa</h3><p class="meta">En curso</p><p>Seguridad ofensiva y defensiva, análisis de redes y evaluación de vulnerabilidades.</p></article></section>
+<section data-s="contacto"><h2>Contacto</h2><p>Para consultas profesionales o propuestas de colaboración, la vía más directa es el correo.</p>
+<p><a class="big" href="mailto:jcancelo.dev@gmail.com">jcancelo.dev@gmail.com</a></p>
+<p><a href="https://github.com/julianmcancelo">GitHub</a></p><p><a href="https://www.linkedin.com/in/juliancancelo">LinkedIn</a></p></section>
+</main>
+<script is:inline type="module" src="/entrada.js"></script>
+<script is:inline type="module" src="/app.js"></script>
+</body>
+</html>
