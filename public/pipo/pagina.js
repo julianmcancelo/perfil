@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=57093e9d';
-import { crearCarrera } from './carrera.js?v=57093e9d';
-import { PRENDAS, LUGARES } from './ropero.js?v=57093e9d';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=83922769';
+import { crearCarrera } from './carrera.js?v=83922769';
+import { PRENDAS, LUGARES } from './ropero.js?v=83922769';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -66,7 +66,7 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#faltan').hid
 }
 // «Lo próximo»: el botón de la portada, el del menú y el de la sección abren lo mismo.
 {
-  const traer = ev => import('./proximo.js?v=57093e9d').then(m => m.abrir(SON, ev?.clientX || undefined, ev?.clientY || undefined)).catch(() => { $('#proximamente').classList.remove('cerrado'); $('#proximamente').scrollIntoView(); });
+  const traer = ev => import('./proximo.js?v=83922769').then(m => m.abrir(SON, ev?.clientX || undefined, ev?.clientY || undefined)).catch(() => { $('#proximamente').classList.remove('cerrado'); $('#proximamente').scrollIntoView(); });
   $$('[data-proximo]').forEach(b => b.onclick = ev => { ev.preventDefault(); b.classList.add('late'); traer(ev).finally(() => b.classList.remove('late')); });
   if (location.hash === '#proximamente') traer();
 }
@@ -124,9 +124,9 @@ function iniciar() {
 
   // ----- personajes: el elegido sigue por toda la página, también en la mini carrera -----
   const ELENCO = {
-    pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Su imán llega en la próxima actualización.'],
-    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'Ya está en el juego, al juntar 500 estrellas. Su planeo y esta cara nueva llegan en la próxima actualización.'],
-    argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'Llega en la próxima actualización, al juntar 4.000 estrellas.'],
+    pipo: ['Pipo', 'Imán Arcoíris', 'Las estrellas que pasan cerca vuelan hacia él.', 'Es el primero que te acompaña a correr.'],
+    dragoncito: ['Dragoncito', 'Planeo con Alas', 'Abre las alas al caer y baja despacito.', 'Se desbloquea al juntar 500 estrellas.'],
+    argon: ['Argón', 'Doble Salto Felino', 'Da otro salto en el aire, con pirueta y todo.', 'Se desbloquea al juntar 4.000 estrellas.'],
   };
   let quienes = 'pipo', lejosDe = 0, espera = 0; const nombre = () => ELENCO[quienes][0];
   const contar = n => { const c = ELENCO[n]; $('#poder').innerHTML = `<b>${c[1]}</b>`; $('#poder').append(c[2]); $('#llega').textContent = c[3]; $$('[data-quien]').forEach(b => b.setAttribute('aria-pressed', b.dataset.quien === n)); };
