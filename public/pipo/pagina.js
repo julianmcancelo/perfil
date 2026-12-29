@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=5fc2b202';
-import { crearCarrera } from './carrera.js?v=5fc2b202';
-import { PRENDAS, LUGARES } from './ropero.js?v=5fc2b202';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=8f8cc9cb';
+import { crearCarrera } from './carrera.js?v=8f8cc9cb';
+import { PRENDAS, LUGARES } from './ropero.js?v=8f8cc9cb';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -64,31 +64,11 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#faltan').hid
   const cuadro = t => { if (!cerca) return; requestAnimationFrame(cuadro); if (sinMovimiento && !festeja) return; let n = festeja ? Math.floor((t - t0) / 66) : Math.floor(t / 100) % 30; if (festeja && n >= 30) { festeja = false; n = 0; } n = Math.max(0, n) + (festeja ? 30 : 0); if (n === antes) return; antes = n; muneco.style.backgroundPosition = `${(n % 10) / 9 * 100}% ${Math.floor(n / 10) / 5 * 100}%`; };
   new IntersectionObserver(l => { const si = l[0].isIntersecting; if (si === cerca) return; cerca = si; if (si) { equipo.classList.add('ya'); requestAnimationFrame(cuadro); } seguir(); }, { threshold: .15 }).observe(equipo);
 }
-// La ruleta de los mundos que vienen. Las porciones van así, desde arriba y hacia la derecha: bosque, playa, Navidad, y otra vez.
+// «Lo próximo»: el botón de la portada, el del menú y el de la sección abren lo mismo.
 {
-  const MUNDOS = {
-    bosque: ['Bosque Arcoíris', 'El bosque de siempre, con sus hongos y sus animalitos.'],
-    playa: ['Playa del Sol', 'Una pasarela sobre la arena, palmeras, veleros y delfines.'],
-    navidad: ['Villa Navidad', 'Nieve, pinos con luces y una casita de jengibre.'],
-  }, VISTAS = {
-    bosque: ['/pipo/arte/juego_atardecer.webp', 'Pipo corre por el bosque al atardecer'],
-    playa_dia: ['/pipo/arte/mundo_playa_dia.webp', 'Pipo corre de día por una pasarela de madera junto al mar'], playa_tarde: ['/pipo/arte/mundo_playa_tarde.webp', 'Pipo junta estrellas en la playa al atardecer'],
-    navidad_noche: ['/pipo/arte/mundo_navidad_noche.webp', 'Pipo corre de noche entre pinos nevados y luces'], navidad_dia: ['/pipo/arte/mundo_navidad_dia.webp', 'Pipo corre de día por un camino con nieve y bastones de caramelo'],
-  };
-  const seccion = $('#proximamente'), rueda = $('#ruleta .rueda'), girar = $('#girar'), foto = $('#paisaje'), botones = $$('[data-paisaje]'), sinMovimiento = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let mundo = 'playa', giro = -60, pedido = 0;
-  const mirar = v => {
-    const n = ++pedido, src = VISTAS[v][0], i = new Image(); mundo = v.split('_')[0]; seccion.dataset.mundo = mundo;
-    botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.paisaje === v)); $('#mundo').textContent = MUNDOS[mundo][0]; $('#contado').textContent = MUNDOS[mundo][1];
-    foto.classList.add('cambia'); i.src = src; i.decode().catch(() => {}).then(() => { if (n !== pedido) return; foto.src = src; foto.alt = VISTAS[v][1]; foto.classList.remove('cambia'); });
-  };
-  botones.forEach(b => b.onclick = () => { if (girar.disabled) return; SON.carril(); mirar(b.dataset.paisaje); });
-  girar.onclick = () => { // primero se sortea y después la rueda va hasta ahí; siempre a un mundo distinto del que se ve
-    const nombres = Object.keys(MUNDOS), otros = nombres.filter(m => m !== mundo), sale = otros[Math.floor(Math.random() * otros.length)], ir = -60 * nombres.indexOf(sale) - 180 * Math.floor(Math.random() * 2) + Math.random() * 36 - 18;
-    giro += 360 * 4 + (((ir - giro) % 360) + 360) % 360; girar.disabled = true; rueda.style.setProperty('--giro', giro + 'deg');
-    const listo = () => { girar.disabled = false; girar.textContent = 'Girar otra vez'; SON.logro(); mirar(sale === 'playa' ? 'playa_dia' : sale === 'navidad' ? 'navidad_noche' : 'bosque'); };
-    if (sinMovimiento) listo(); else { [0, 110, 230, 370, 540, 750, 1020, 1370, 1850, 2450].forEach(t => setTimeout(SON.carril, t)); setTimeout(listo, 3050); }
-  };
+  const traer = ev => import('./proximo.js?v=8f8cc9cb').then(m => m.abrir(SON, ev?.clientX || undefined, ev?.clientY || undefined)).catch(() => { $('#proximamente').classList.remove('cerrado'); $('#proximamente').scrollIntoView(); });
+  $$('[data-proximo]').forEach(b => b.onclick = ev => { ev.preventDefault(); b.classList.add('late'); traer(ev).finally(() => b.classList.remove('late')); });
+  if (location.hash === '#proximamente') traer();
 }
 { const d = $('#dormilon'), DICE = ['¿Un ratito más?', '¡Ja, ja!', 'Ya casi me duermo…', '¡Buenas noches!']; let n = 0; d.onclick = () => { SON.risa(); d.classList.remove('salta'); void d.offsetWidth; d.classList.add('salta'); $('#cierre').textContent = `«${DICE[n++ % 4]}»`; }; }
 

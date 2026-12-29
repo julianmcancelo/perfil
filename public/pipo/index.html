@@ -16,7 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "PIPO: Rainbow Rush", "alternateName": "PIPO", "url": "https://juliancancelo.com.ar/pipo", "image": "https://juliancancelo.com.ar/pipo/arte/compartir.jpg", "description": "Pipo, un zorrito, corre por el Bosque Arcoíris, salta troncos y charcos y junta estrellas. Tiene tres niveles y se juega sin internet.", "inLanguage": "es", "genre": "Endless runner", "playMode": "SinglePlayer", "applicationCategory": "GameApplication", "operatingSystem": "Windows", "gamePlatform": "PC", "isAccessibleForFree": true, "installUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS", "url": "https://apps.microsoft.com/detail/9npvwfqjmqg6"}, "author": {"@type": "Organization", "name": "Jc Studio", "url": "https://juliancancelo.com.ar"}}</script>
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=5fc2b202">
+<link rel="stylesheet" href="/pipo/estilo.css?v=8f8cc9cb">
+<noscript id="sin-js"><style>#puerta{display:none!important}#viaje{display:block!important}</style></noscript>
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -26,7 +27,7 @@
 <header id="barra">
  <nav aria-label="Secciones">
   <a href="#personajes">Personajes</a><a href="#ropero">Ropero</a><a href="#bosque">Bosque</a><a href="#descarga">Descarga</a>
- </nav>
+ <a class="nuevo" href="#proximamente" data-proximo>Lo próximo</a></nav>
  <div class="der">
   <button id="colores" class="chico" aria-expanded="false" aria-controls="faltan"><svg class="arco" viewBox="0 0 100 54" aria-hidden="true" style="--an:5"><path data-color="0" d="M4 52A46 46 0 0 1 96 52"/><path data-color="1" d="M9 52A41 41 0 0 1 91 52"/><path data-color="2" d="M14 52A36 36 0 0 1 86 52"/><path data-color="3" d="M19 52A31 31 0 0 1 81 52"/><path data-color="4" d="M24 52A26 26 0 0 1 76 52"/><path data-color="5" d="M29 52A21 21 0 0 1 71 52"/><path data-color="6" d="M34 52A16 16 0 0 1 66 52"/></svg><span id="cuantos">0 de 7</span></button>
   <button id="sonido" class="chico" aria-pressed="false" aria-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lleno" d="M4 9.500h3.500L13 5v14l-5.500-4.500H4z"/><path class="on" d="M16.500 8.800a4.500 4.500 0 0 1 0 6.400M19 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16.800 9.500l5 5M21.800 9.500l-5 5"/></svg><span>Activar sonido</span></button>
@@ -45,6 +46,7 @@
   <div class="panel">
    <p class="grande">El arcoíris del bosque perdió sus siete colores. ¿Ayudás a Pipo a encontrarlos?</p>
    <a class="jugar" href="#pipo">Explorar el bosque</a>
+   <a class="espiar" href="#proximamente" data-proximo>Lo próximo</a>
    <p class="nota" id="aviso">Ya se baja gratis para Windows, con Pipo, Dragoncito y el Ropero. Argón llega en la próxima actualización. <a href="#descarga">Ver el juego</a></p>
   </div>
  </div>
@@ -171,29 +173,48 @@
  </div>
 </section>
 
-<section class="banda mundos" id="proximamente" data-mundo="playa" aria-labelledby="proximamente-title">
- <div class="ancho">
-  <h2 id="proximamente-title">Próximamente: dos mundos nuevos</h2>
+<section class="banda mundos cerrado" id="proximamente" data-mundo="playa" aria-labelledby="proximamente-title">
+ <div class="ancho" id="puerta">
+  <div>
+   <h2>¿Qué hay más allá del bosque?</h2>
+   <p class="grande">Una playa, un pueblito con nieve y un Pipo que aprende a volar. Todavía se está preparando, pero ya lo podés espiar.</p>
+   <button class="jugar" data-proximo aria-controls="viaje">Lo próximo</button>
+  </div>
+  <div class="portales" aria-hidden="true"><img class="p1" src="/pipo/arte/mundo_playa_tarde.webp" width="1280" height="720" loading="lazy" alt=""><img class="p2" src="/pipo/arte/mundo_navidad_noche.webp" width="1280" height="720" loading="lazy" alt=""><span class="corre"></span></div>
+ </div>
+ <div class="ancho" id="viaje">
+  <h2 id="proximamente-title">Lo próximo de PIPO</h2>
   <div class="viaje">
-   <div class="sorteo">
+   <div class="sorteo" data-entra>
     <p class="grande">Antes de correr, una ruleta elige a dónde van. ¡Hacela girar!</p>
     <div id="ruleta"><img class="rueda" src="/pipo/arte/ruleta.webp" width="640" height="640" loading="lazy" alt="Ruleta con el bosque, la playa y la Navidad"><img class="marco" src="/pipo/arte/ruleta_marco.webp" width="640" height="640" loading="lazy" alt=""></div>
     <button id="girar" class="jugar">¡Girar!</button>
    </div>
-   <div class="destino">
-    <div class="vista"><img id="paisaje" src="/pipo/arte/mundo_playa_dia.webp" width="1280" height="720" loading="lazy" alt="Pipo corre de día por una pasarela de madera junto al mar"></div>
+   <div class="destino" data-entra>
+    <div class="ventanal"><div id="vista"></div><canvas id="clima" aria-hidden="true"></canvas></div>
     <div class="horas" role="group" aria-label="Mundos para mirar">
      <button data-paisaje="playa_dia" aria-pressed="true">Playa de día</button><button data-paisaje="playa_tarde" aria-pressed="false">Playa al atardecer</button><button data-paisaje="navidad_noche" aria-pressed="false">Navidad de noche</button><button data-paisaje="navidad_dia" aria-pressed="false">Navidad de día</button>
     </div>
     <div class="cartel" aria-live="polite"><h3 id="mundo">Playa del Sol</h3><p id="contado">Una pasarela sobre la arena, palmeras, veleros y delfines.</p></div>
    </div>
   </div>
-  <div class="trucos">
-   <div><img class="foto" src="/pipo/arte/mundo_vuelo.webp" width="960" height="540" loading="lazy" alt="Pipo vuela sobre la playa y deja una estela de arcoíris"><h3>Pipo va a volar</h3><p>Más adelante cambiará su imán por el Vuelo Arcoíris: al juntar 25 estrellas, su próximo salto se vuelve un vuelo de cuatro segundos.</p></div>
-   <div><img class="foto" src="/pipo/arte/mundo_burbuja_playa.webp" width="960" height="540" loading="lazy" alt="Pipo corre dentro de una burbuja y un cangrejo cruza el camino"><h3>Ayudas en el camino</h3><p>Sirven para los tres personajes.</p><ul class="piezas"><li><img src="/pipo/arte/m_burbuja.webp" width="180" height="240" loading="lazy" alt="">La burbuja perdona un choque</li><li><img src="/pipo/arte/m_iman.webp" width="167" height="240" loading="lazy" alt="">El imán atrae estrellas por ocho segundos</li></ul></div>
-   <div><h3>¡Ojo, que cruzan!</h3><p>Avisan antes de pasar y se pueden saltar.</p><ul class="piezas tres"><li><img src="/pipo/arte/m_erizo.webp" width="240" height="216" loading="lazy" alt="">Un erizo en el bosque</li><li><img src="/pipo/arte/m_cangrejo.webp" width="240" height="131" loading="lazy" alt="">Un cangrejo en la playa</li><li><img src="/pipo/arte/m_bola_nieve.webp" width="236" height="240" loading="lazy" alt="">Una bola de nieve en Navidad</li></ul><p>Y para quien ya juega mucho, el Desafío será más rápido.</p></div>
+  <div class="vuelo" data-entra>
+   <div class="cabeza"><div><h3>Pipo va a volar</h3><p>Más adelante cambiará su imán por el Vuelo Arcoíris. Juntale 25 estrellas y mirá qué pasa.</p></div>
+    <div class="marcador"><p><b id="estrellas-vuelo">0 de 25</b> estrellas</p><span class="barrita"><i id="barra-vuelo"></i></span></div></div>
+   <div class="tablado"><canvas id="lienzo-vuelo" role="img" aria-label="Pipo corre por la playa, junta estrellas y vuela dejando un arcoíris"></canvas><button id="volar" class="jugar">Juntar estrellas</button></div>
   </div>
-  <p class="pie">Capturas reales de una versión de prueba para compu. Todavía no se puede bajar, no tiene fecha y puede cambiar.</p>
+  <div class="par">
+   <div class="ayudas" data-entra>
+    <div class="tablado"><canvas id="lienzo-ayudas" role="img" aria-label="Pipo corre por la nieve con una burbuja o un imán"></canvas>
+     <div class="fila"><button id="con-burbuja" aria-pressed="false"><img src="/pipo/arte/m_burbuja.webp" width="180" height="240" loading="lazy" alt="">Burbuja</button><button id="con-iman" aria-pressed="false"><img src="/pipo/arte/m_iman.webp" width="167" height="240" loading="lazy" alt="">Imán</button></div></div>
+    <h3>Ayudas en el camino</h3><p id="ayuda-dice">Son para los tres personajes. Tocá una y mirá cómo funciona.</p>
+   </div>
+   <div class="ojo" data-entra>
+    <h3>¡Ojo, que cruzan!</h3><p>Avisan antes de pasar y se pueden saltar. Tocalos.</p>
+    <ul class="cruces"><li><canvas data-cruza="erizo" aria-hidden="true"></canvas>Un erizo en el bosque</li><li><canvas data-cruza="cangrejo" aria-hidden="true"></canvas>Un cangrejo en la playa</li><li><canvas data-cruza="bola" aria-hidden="true"></canvas>Una bola de nieve en Navidad</li></ul>
+   </div>
+  </div>
+  <p class="pie">Las imágenes de los mundos son capturas reales de una versión de prueba para compu. Las escenas para tocar son dibujos de esta página. Nada de esto se puede bajar todavía, no tiene fecha y puede cambiar. El nivel Desafío también va a ser más rápido.</p>
  </div>
 </section>
 
@@ -296,6 +317,6 @@
 <div id="nombre" hidden></div>
 <div id="logro" role="status"></div>
 <audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
-<script type="module" src="/pipo/pagina.js?v=5fc2b202"></script>
+<script type="module" src="/pipo/pagina.js?v=8f8cc9cb"></script>
 </body>
 </html>
