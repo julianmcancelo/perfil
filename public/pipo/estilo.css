@@ -255,7 +255,7 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
 .ventanal,.tablado{position:relative;border-radius:30px;overflow:hidden;background:var(--crema)}.ventanal{aspect-ratio:16/9}#clima{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .capa{position:absolute;inset:0;overflow:hidden}.capa img,.capa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.capa video{opacity:0}.capa video.ve{opacity:1}
 .capa.fija img{transform-origin:50% 30%;animation:avanza 9s ease-in-out infinite alternate}@keyframes avanza{to{transform:scale(1.14)}}
-.destino .horas{background:var(--crema);border-radius:24px;padding:6px;margin-top:12px}.destino .horas button{line-height:1.15}
+.destino .horas{grid-template-columns:repeat(3,1fr);background:var(--crema);border-radius:24px;padding:6px;margin-top:12px}.destino .horas button{line-height:1.15}
 #vista{position:absolute;inset:0;transition:transform .35s ease-out}.mundos .pistas,.mundos .quienes3{background:var(--crema);border-radius:24px;padding:6px;margin-top:12px}.mundos .pistas{max-width:420px}
 .mundos .pistas{grid-template-columns:repeat(2,1fr)}.mundos .quienes3{grid-template-columns:repeat(3,1fr);margin-bottom:18px}.quienes3 button{display:flex;align-items:center;justify-content:center;gap:8px}.quienes3 i{width:36px;height:40px;flex:none;background:var(--t) 0 0/auto 62px no-repeat;background-position:-9px 0}
 .cartel{margin-top:16px}.mundos h3{margin:0;display:block;font-size:clamp(23px,2.6vw,31px);line-height:1.15}.mundos h3+p{margin-top:6px}

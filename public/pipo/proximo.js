@@ -70,17 +70,18 @@ const MUNDOS = {
   navidad: ['Villa Navidad', 'Nieve, pinos con luces y una casita de jengibre.'],
 }, VISTAS = { // foto, descripción y, si hay, video
   bosque: ['juego_atardecer', 'Pipo corre por el bosque al atardecer', 'video_atardecer'],
-  playa_dia: ['mundo_playa_dia', 'Pipo corre de día por una pasarela de madera junto al mar'], playa_tarde: ['mundo_playa_tarde', 'Pipo junta estrellas en la playa al atardecer'],
-  navidad_noche: ['mundo_navidad_noche', 'Pipo corre de noche entre pinos nevados y luces'], navidad_dia: ['mundo_navidad_dia', 'Pipo corre de día por un camino con nieve y bastones de caramelo'],
+  playa_dia: ['mundo_playa_dia', 'Pipo corre de día por una pasarela de madera junto al mar', 'video_playa_dia'], playa_tarde: ['mundo_playa_tarde', 'Pipo junta estrellas en la playa al atardecer', 'video_playa_tarde'],
+  navidad_noche: ['mundo_navidad_noche', 'Pipo corre de noche entre pinos nevados y luces', 'video_navidad_noche'], navidad_dia: ['mundo_navidad_dia', 'Pipo corre de día por un camino nevado, entre regalos y guirnaldas', 'video_navidad_dia'],
+  playa_vuelo: ['mundo_vuelo', 'Pipo vuela sobre la playa y deja una estela de arcoíris', 'video_vuelo', 'Vuelo Arcoíris', 'Así se ve en el juego: Pipo despega, pasa por encima de todo y aterriza.'], playa_burbuja: ['mundo_burbuja', 'Pipo corre por la playa dentro de una burbuja', 'video_burbuja', 'La burbuja', 'Así se ve en el juego: choca, la burbuja explota y Pipo sigue corriendo.'],
 };
 function mundos(SON) {
   const seccion = $('#proximamente'), rueda = $('#ruleta .rueda'), girar = $('#girar'), vista = $('#vista'), botones = $$('[data-paisaje]'), festejo = papelitos(); let mundo = 'playa', giro = -60, pedido = 0, cerca = true, tam = [0, 0];
   const ver = () => vista.querySelectorAll('video').forEach(v => cerca && !quieto ? v.play().catch(() => {}) : v.pause());
   let solo = true, reloj = 0; const PAR = { playa_dia: 'playa_tarde', playa_tarde: 'playa_dia', navidad_noche: 'navidad_dia', navidad_dia: 'navidad_noche' };
   const mirar = async (v, suave) => {
-    clearTimeout(reloj); if (solo && !quieto && PAR[v]) { const pasa = () => { reloj = setTimeout(() => cerca && !girar.disabled && !document.hidden ? mirar(PAR[v], true) : pasa(), 6500); }; pasa(); }
-    const n = ++pedido, [f, dice, video] = VISTAS[v], capa = document.createElement('div'), i = new Image(); capa.className = 'capa'; i.alt = dice; i.src = A + f + '.webp'; capa.append(i);
-    mundo = v.split('_')[0]; seccion.dataset.mundo = mundo; botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.paisaje === v)); if ($('#mundo').textContent !== MUNDOS[mundo][0]) { $('#mundo').textContent = MUNDOS[mundo][0]; $('#contado').textContent = MUNDOS[mundo][1]; }
+    clearTimeout(reloj); if (solo && !quieto && PAR[v]) { const pasa = () => { reloj = setTimeout(() => cerca && !girar.disabled && !document.hidden ? mirar(PAR[v], true) : pasa(), 7600); }; pasa(); }
+    const n = ++pedido, [f, dice, video, nombre, cuenta] = VISTAS[v], capa = document.createElement('div'), i = new Image(); capa.className = 'capa'; i.alt = dice; i.src = A + f + '.webp'; capa.append(i);
+    mundo = v.split('_')[0]; const [titulo, texto] = nombre ? [nombre, cuenta] : MUNDOS[mundo]; seccion.dataset.mundo = mundo; botones.forEach(b => b.setAttribute('aria-pressed', b.dataset.paisaje === v)); if ($('#mundo').textContent !== titulo) { $('#mundo').textContent = titulo; $('#contado').textContent = texto; }
     await i.decode().catch(() => {}); if (n !== pedido) return;
     if (video && !quieto) { const x = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, src: A + video + '.mp4' }); x.setAttribute('aria-hidden', 'true'); x.onplaying = () => x.classList.add('ve'); capa.append(x); } else capa.classList.add('fija');
     const viejas = [...vista.children]; vista.append(capa); ver(); if (quieto) { viejas.forEach(x => x.remove()); return; }
@@ -96,11 +97,7 @@ function mundos(SON) {
     if (quieto) return listo(); $('#ruleta').classList.add('gira'); [0, 110, 230, 370, 540, 750, 1020, 1370, 1850, 2450].forEach(t => setTimeout(SON.carril, t)); setTimeout(() => { $('#ruleta').classList.remove('gira'); listo(); }, 3050);
   };
   girar.onclick = () => { solo = true; jugar(); };
-  lienzo($('#clima'), (g, w, h, dt, T) => { // lo que cae o flota delante de la foto
-    tam = [w, h]; if (mundo === 'navidad') copos(g, w, h, T, 60);
-    else for (let i = 0; i < 16; i++) { const k = (T * (.1 + i % 5 * .02) + i * .37) % 1, X = (i * 157) % w + Math.sin(T + i) * 14; g.globalAlpha = Math.sin(k * Math.PI) * .8; if (mundo === 'playa') { g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(X, h * (1 - k), 3 + i % 4 * 2.2, 0, PI2); g.stroke(); disco(g, X - 1.5, h * (1 - k) - 1.5, 1.4, '#fff'); } else disco(g, X, h * (.95 - k * .7), 2 + i % 3, '#ffe27a'); }
-    g.globalAlpha = 1; festejo.pintar(g, dt);
-  });
+  lienzo($('#clima'), (g, w, h, dt) => { tam = [w, h]; festejo.pintar(g, dt); }); // los papelitos de la ruleta
   mirar('playa_dia'); return jugar;
 }
 
