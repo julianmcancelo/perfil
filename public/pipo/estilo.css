@@ -235,4 +235,20 @@ footer{overflow-x:clip;color:#fff;background:#14153a}
 .tienda{margin-top:20px}.trae{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}.trae>div{background:var(--crema);border-radius:24px;padding:16px 20px}.trae h3{margin:0 0 4px}.trae p{font-size:16px;line-height:1.4}@media(max-width:480px){.trae{grid-template-columns:minmax(0,1fr)}}#descarga .estado{margin-top:14px}#descarga .estado{font-size:16px}
 @media(min-width:861px){#prendas{flex-wrap:wrap;max-height:196px;overflow:auto;scrollbar-width:thin}#solapas{flex-wrap:wrap}#personajes,#ropero{cursor:grab}#personajes:active,#ropero:active{cursor:grabbing}}
 @media(max-width:860px){.elenco{margin-top:12px}.elenco img{width:min(100%,74px)}#ropero .panel,#personajes .panel{--b:18px}#solapas,#prendas{--b:18px}#prendas button{width:68px;height:68px}#solapas{margin-top:8px}#ropero .panel>p:first-of-type{font-size:15px;line-height:1.3;margin-top:4px}#personajes .fila,#ropero .fila{margin-top:12px}.dupla,.canales{grid-template-columns:minmax(0,1fr)}}
+.mundos{--c:#b9ebf3}.mundos[data-mundo=navidad]{--c:#ccd6fb}.mundos[data-mundo=bosque]{--c:#ffd0bd}
+.viaje{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:26px}
+.sorteo{display:grid;justify-items:center;gap:18px;text-align:center}
+#ruleta{position:relative;overflow:hidden;width:min(100%,320px);aspect-ratio:1}#ruleta img{position:absolute;inset:0;width:100%;height:100%}
+#ruleta .rueda{pointer-events:none;rotate:var(--giro,-60deg);transition:rotate 3s cubic-bezier(.12,.72,.12,1)}
+#girar:disabled{opacity:.6;cursor:default}
+.vista{border-radius:30px;overflow:hidden;background:#fff3dc;aspect-ratio:16/9}.vista img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}.vista .cambia{opacity:0}
+.destino .horas{background:var(--crema);border-radius:24px;padding:6px;margin-top:12px}.destino .horas button{line-height:1.15}
+.cartel{margin-top:16px}.mundos h3{margin:0;display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.15}.cartel p,.trucos h3+p{margin-top:6px}
+.trucos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(22px,3vw,44px);margin-top:46px}
+.foto{width:100%;border-radius:24px;margin-bottom:16px}
+.piezas{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}.piezas li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;align-items:center;line-height:1.3}.piezas img{width:58px;height:58px;object-fit:contain}
+.piezas.tres li{grid-template-columns:92px minmax(0,1fr)}.piezas.tres img{width:92px;height:80px}.piezas+p{margin-top:16px}
+.mundos .pie{margin-top:34px;text-align:left}
+@media(max-width:860px){.viaje{grid-template-columns:minmax(0,1fr)}.trucos{grid-template-columns:minmax(0,1fr)}#ruleta{width:min(76vw,290px)}}
+@media(max-width:480px){.destino .horas{grid-template-columns:repeat(2,1fr)}.vista{border-radius:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
