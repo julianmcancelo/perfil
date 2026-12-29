@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "SoftwareApplication"], "name": "PIPO: Rainbow Rush", "alternateName": "PIPO", "url": "https://juliancancelo.com.ar/pipo", "image": "https://juliancancelo.com.ar/pipo/arte/compartir.jpg", "description": "Pipo, un zorrito, corre por el Bosque Arcoíris, salta troncos y charcos y junta estrellas. Tiene tres niveles y se juega sin internet.", "inLanguage": "es", "genre": "Endless runner", "playMode": "SinglePlayer", "applicationCategory": "GameApplication", "operatingSystem": "Windows", "gamePlatform": "PC", "isAccessibleForFree": true, "installUrl": "https://apps.microsoft.com/detail/9npvwfqjmqg6", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS", "url": "https://apps.microsoft.com/detail/9npvwfqjmqg6"}, "author": {"@type": "Organization", "name": "Jc Studio", "url": "https://juliancancelo.com.ar"}}</script>
 <link rel="icon" href="/pipo/arte/icono.png">
-<link rel="stylesheet" href="/pipo/estilo.css?v=8f8cc9cb">
+<link rel="stylesheet" href="/pipo/estilo.css?v=ecbdb88d">
 <noscript id="sin-js"><style>#puerta{display:none!important}#viaje{display:block!important}</style></noscript>
 </head>
 <body>
@@ -199,15 +199,17 @@
    </div>
   </div>
   <div class="vuelo" data-entra>
-   <div class="cabeza"><div><h3>Pipo va a volar</h3><p>Más adelante cambiará su imán por el Vuelo Arcoíris. Juntale 25 estrellas y mirá qué pasa.</p></div>
-    <div class="marcador"><p><b id="estrellas-vuelo">0 de 25</b> estrellas</p><span class="barrita"><i id="barra-vuelo"></i></span></div></div>
-   <div class="tablado"><canvas id="lienzo-vuelo" role="img" aria-label="Pipo corre por la playa, junta estrellas y vuela dejando un arcoíris"></canvas><button id="volar" class="jugar">Juntar estrellas</button></div>
+   <div class="cabeza"><div><h3>Pipo va a volar</h3><p>Más adelante cambiará su imán por el Vuelo Arcoíris. Tocá para saltar, juntá 25 estrellas y tu próximo salto será un vuelo.</p></div>
+    <div class="marcador"><p><b id="estrellas-vuelo">0 de 25</b> estrellas <span id="vuelos"></span></p><span class="barrita"><i id="barra-vuelo"></i></span></div></div>
+   <div class="tablado"><canvas id="lienzo-vuelo" role="img" aria-label="Minijuego: Pipo corre, salta, junta estrellas y vuela dejando un arcoíris"></canvas><button id="volar" class="jugar">¡Jugar!</button></div>
+   <div class="horas pistas" role="group" aria-label="Dónde corre Pipo"><button data-pista="playa" aria-pressed="true">En la playa</button><button data-pista="navidad" aria-pressed="false">En la nieve</button></div>
   </div>
   <div class="par">
    <div class="ayudas" data-entra>
-    <div class="tablado"><canvas id="lienzo-ayudas" role="img" aria-label="Pipo corre por la nieve con una burbuja o un imán"></canvas>
+    <div class="tablado"><canvas id="lienzo-ayudas" role="img" aria-label="El personaje elegido corre por la nieve con una burbuja o un imán"></canvas>
      <div class="fila"><button id="con-burbuja" aria-pressed="false"><img src="/pipo/arte/m_burbuja.webp" width="180" height="240" loading="lazy" alt="">Burbuja</button><button id="con-iman" aria-pressed="false"><img src="/pipo/arte/m_iman.webp" width="167" height="240" loading="lazy" alt="">Imán</button></div></div>
-    <h3>Ayudas en el camino</h3><p id="ayuda-dice">Son para los tres personajes. Tocá una y mirá cómo funciona.</p>
+    <div class="horas quienes3" role="group" aria-label="Quién corre"><button data-quien="t_corre" aria-pressed="true"><i style="--t:url(/pipo/arte/t_corre.webp)"></i>Pipo</button><button data-quien="t_dragoncito" aria-pressed="false"><i style="--t:url(/pipo/arte/t_dragoncito.webp)"></i>Dragoncito</button><button data-quien="t_argon" aria-pressed="false"><i style="--t:url(/pipo/arte/t_argon.webp)"></i>Argón</button></div>
+    <h3>Ayudas en el camino</h3><p id="ayuda-dice" aria-live="polite">Son para los tres personajes. Tocá una y mirá cómo funciona.</p>
    </div>
    <div class="ojo" data-entra>
     <h3>¡Ojo, que cruzan!</h3><p>Avisan antes de pasar y se pueden saltar. Tocalos.</p>
@@ -317,6 +319,6 @@
 <div id="nombre" hidden></div>
 <div id="logro" role="status"></div>
 <audio id="musica" src="/pipo/arte/musica.mp3" loop preload="none"></audio>
-<script type="module" src="/pipo/pagina.js?v=8f8cc9cb"></script>
+<script type="module" src="/pipo/pagina.js?v=ecbdb88d"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Une la página con el bosque: secciones, controles, animalitos, sonido y mini carrera.
-import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=8f8cc9cb';
-import { crearCarrera } from './carrera.js?v=8f8cc9cb';
-import { PRENDAS, LUGARES } from './ropero.js?v=8f8cc9cb';
+import { crearMundo, HORAS, quieto, THREE } from './mundo.js?v=ecbdb88d';
+import { crearCarrera } from './carrera.js?v=ecbdb88d';
+import { PRENDAS, LUGARES } from './ropero.js?v=ecbdb88d';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const guardar = (k, v) => { try { localStorage.setItem('pipo-' + k, v); } catch {} }, leer = k => { try { return localStorage.getItem('pipo-' + k); } catch { return null; } };
 
@@ -66,7 +66,7 @@ addEventListener('keydown', ev => { if (ev.key === 'Escape' && !$('#faltan').hid
 }
 // «Lo próximo»: el botón de la portada, el del menú y el de la sección abren lo mismo.
 {
-  const traer = ev => import('./proximo.js?v=8f8cc9cb').then(m => m.abrir(SON, ev?.clientX || undefined, ev?.clientY || undefined)).catch(() => { $('#proximamente').classList.remove('cerrado'); $('#proximamente').scrollIntoView(); });
+  const traer = ev => import('./proximo.js?v=ecbdb88d').then(m => m.abrir(SON, ev?.clientX || undefined, ev?.clientY || undefined)).catch(() => { $('#proximamente').classList.remove('cerrado'); $('#proximamente').scrollIntoView(); });
   $$('[data-proximo]').forEach(b => b.onclick = ev => { ev.preventDefault(); b.classList.add('late'); traer(ev).finally(() => b.classList.remove('late')); });
   if (location.hash === '#proximamente') traer();
 }
