@@ -5,6 +5,10 @@ export const projects = [
     d: 'Videojuego 3D infantil hecho de punta a punta: un zorrito corre por el Bosque Arcoíris, esquiva obstáculos y junta estrellas. Se juega sin conexión, sin publicidad, sin compras y sin cuentas.',
     p: ['Tres personajes con habilidades propias: Pipo, Dragoncito y Argón', 'Ropero con 52 prendas que se canjean con estrellas', 'Interfaz y animación en C++, arte modelado con scripts de Blender', 'Ranking anónimo sobre Cloudflare Workers y D1'],
     l: [['Bajarlo gratis', 'https://apps.microsoft.com/detail/9npvwfqjmqg6'], ['Sitio de PIPO', 'https://www.pipo.com.ar/']] },
+  { k: 'ojo', n: 'Ojo de Sal: El pueblo olvidado', s: 'Videojuego en desarrollo', t: 'Unreal Engine 5, C++, MetaHuman', c: '#5b4a35',
+    d: 'Terror y supervivencia en tercera persona. Octubre de 1974, un pueblo ferroviario de la Puna salteña que lleva tres días sin responder al telégrafo. Irene entra caminando a buscar a su hermano.',
+    p: ['El Quieto, un enemigo ciego que persigue el ruido', 'Las paredes amortiguan el sonido: caminar, agacharse o correr cambia todo', 'Introducción jugable, «Kilómetro 212»', 'En camino: una demo de 25 a 40 minutos que se puede terminar sin disparar'],
+    l: [] },
   { k: 'sigic', n: 'SiGIC', s: 'En producción', t: 'Next.js, PostgreSQL, Flutter, Vercel', c: '#7a2f73',
     d: 'Sistema de Gestión Integral de Colación y Ceremonias. Cubre el ciclo completo de un acto de colación, desde el padrón de graduados hasta la puerta del teatro.',
     p: ['Editor visual del anfiteatro con butacas en tiempo real', 'Autogestión de invitados para cada graduado', 'Acreditación por QR y autorizaciones de portería', 'Proyecto final del Instituto Tecnológico Beltrán'],
@@ -47,7 +51,7 @@ export const tech = [
 // Trayectoria: y cuándo, h dónde, r rol, p qué hice, m puntos, v proyectos relacionados, i imagen de fondo
 export const career = [
   { y: 'Actualidad', h: 'Municipio de Lanús', r: 'Sistemas para el sector público', p: 'Desarrollo de sistemas para la gestión municipal.', m: ['Credenciales', 'Habilitaciones comerciales', 'Inspecciones municipales'], v: ['surgis'], i: 'surgis' },
-  { y: '2026', h: 'Jc Studio', r: 'Estudio propio de videojuegos', p: 'Diseño, código, arte y música de PIPO: Rainbow Rush, publicado gratis en Microsoft Store.', m: ['Unreal Engine 5 y C++', 'Arte 3D en Blender', 'Publicación en tiendas'], v: ['pipo'], i: 'pipo_noche' },
+  { y: '2026', h: 'Jc Studio', r: 'Estudio propio de videojuegos', p: 'Diseño, código, arte y música de PIPO: Rainbow Rush, publicado gratis en Microsoft Store. Ahora desarrollo Ojo de Sal, un juego de terror ambientado en la Puna.', m: ['Unreal Engine 5 y C++', 'Arte 3D en Blender', 'Publicación en tiendas'], v: ['pipo', 'ojo'], i: 'pipo_noche' },
   { y: '2026', h: 'Instituto Tecnológico Beltrán', r: 'Práctica profesionalizante y proyecto final', p: 'Desarrollo y despliegue en producción de SiGIC, plataforma de gestión de ceremonias de colación.', m: ['Análisis con usuarios reales', 'Web y app móvil', 'Puesta en producción'], v: ['sigic'], i: 'sigic' },
   { y: 'Desde 2020', h: 'Grana 3D', r: 'Emprendimiento propio de impresión 3D', p: 'Diseño, impresión y venta de piezas propias. También programé la app con la que lo gestiono y Kipi, para diseñar llaveros NFC.', m: ['Diseño e impresión 3D', 'Venta directa', 'App propia de ventas y stock'], v: ['grana', 'kipi'], i: 'grana' },
   { y: 'En curso', h: 'Analista Funcional', r: 'Formación', p: 'Relevamiento de requerimientos, documentación técnica y análisis de sistemas.', m: ['Requerimientos', 'Documentación', 'Modelado de procesos'], v: ['bitacora'], i: 'bitacora' },
