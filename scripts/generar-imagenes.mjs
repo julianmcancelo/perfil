@@ -1,6 +1,6 @@
 /* Genera versiones PNG de los recursos SVG para clientes que no
    renderizan SVG (imagen Open Graph en redes, iconos antiguos).
-   Se ejecuta antes de `astro build`. */
+   Se ejecuta antes de `next build`. */
 
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,6 @@ import sharp from "sharp";
 const raiz = new URL("../public/", import.meta.url);
 
 const tareas = [
-  { entrada: "og.svg", salida: "og.png", ancho: 1200, alto: 630 },
   { entrada: "favicon.svg", salida: "favicon.png", ancho: 180, alto: 180 },
 ];
 

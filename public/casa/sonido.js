@@ -25,6 +25,7 @@ const raw = {
   wood: () => { on(); const t = ax.currentTime; tone(t, 185, .1, .35, 'triangle', 900); noise(t, .04, 420, .8); },
   rattle: () => { on(); const t = ax.currentTime; for (let i = 0; i < 3; i++) { noise(t + i * .11, .06, 300, 1.2, 'lowpass'); noise(t + i * .11, .03, 2300, .25); } },
   pencils: () => { on(); const t = ax.currentTime; for (let i = 0; i < 5; i++) noise(t + i * .05, .03, 2200 + Math.random() * 1500, .3); },
+  nota: hz => { on(); const t = ax.currentTime; tone(t, hz, 1.5, .1, 'sine', 3200); tone(t, hz * 2, .7, .025, 'sine', 5200); },
   star: () => { on(); const t = ax.currentTime; tone(t, 880, .12, .07, 'sine', 4000); tone(t + .06, 1320, .2, .07, 'sine', 4000); },
   jump: () => { on(); const t = ax.currentTime; tone(t, 330, .1, .06, 'sine', 3000); tone(t + .05, 495, .14, .06, 'sine', 3000); },
   // cuerda pulsada (Karplus-Strong): un ruido corto que se va apagando dentro de un lazo
