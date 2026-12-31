@@ -142,25 +142,35 @@ article{padding:.8em 0;border-top:1px solid #ffffff2b}article p{margin:.35em 0}.
  .gmenu{right:.6em;left:.6em;width:auto;top:auto;bottom:.6em;transform:none}.eli img{height:3.6em}#cap{bottom:142px;white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center}#tip{display:none}
 }
 @media(min-width:761px) and (max-width:1180px){#rooms{top:62px}.sala #rooms{top:18px}.sala #leds{display:none}header p{display:none}h1{font-size:22px}#tools button{padding:0 9px;font-size:14px}#leds button{width:26px;padding:0}}
+@media(min-width:761px) and (max-width:980px){h1{font-size:17px}}@media(min-width:761px) and (max-width:870px){h1{opacity:0}}
 @media(max-height:620px) and (min-width:761px){#rooms{top:62px}.sala #rooms{top:18px}header p{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.spin i{animation-duration:4s}}
 
 /* entrada: el tunel */
 #entrada{touch-action:none;position:fixed;inset:0;z-index:12;overflow:hidden;transition:opacity .8s;background:none}#entrada.ida{opacity:0;pointer-events:none}
 #tunel{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}.agarra #tunel{cursor:grabbing}#tunel.toca{cursor:pointer}
-.entrada:not(.flat) :is(header,#rooms,#tools,#nav,#hint,#dots,#tip,#cap){visibility:hidden}.entrada #load{z-index:1}.flat #entrada{display:none}
+.entrada:not(.flat) :is(body>header,#rooms,#tools,#nav,#hint,#dots,#tip,#cap,#os,#tv,#remote,#card,#back){visibility:hidden!important}.entrada #load{z-index:1}.flat #entrada{display:none}
 .entrada #c{transform:scale(1.22)}#c{transition:transform 1.8s cubic-bezier(.16,.8,.24,1)}
 #entrada.simple{background:radial-gradient(circle at 50% 45%,#ffcf8f 0 6%,#7a3a16 22%,#1a0d08 70%)}
-.hola{position:absolute;left:clamp(22px,5vw,80px);bottom:clamp(120px,15vh,170px);width:min(640px,calc(100% - 44px));pointer-events:none;transition:opacity .7s,transform .9s cubic-bezier(.3,0,.2,1);text-shadow:0 2px 26px #000c,0 0 4px #0008}
-.hola h2{font-size:clamp(52px,8.6vw,124px);line-height:.92;letter-spacing:-.035em}.hola p{margin:20px 0 0;font-size:clamp(17px,1.5vw,21px);max-width:31em}
-.va .hola{opacity:0;transform:translateY(-34px) scale(1.06)}
-.tira{position:absolute;left:clamp(22px,5vw,80px);bottom:34px;margin:0;display:flex;align-items:center;gap:14px;font-weight:600;font-size:18px;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 10px #000}
+.hola{position:absolute;left:clamp(22px,4vw,64px);bottom:92px;width:min(430px,calc(100% - 44px));pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.3,0,.2,1);text-shadow:0 1px 16px #000,0 0 4px #000a}
+.hola h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.hola p{margin:0;font-size:clamp(17px,1.45vw,20px)}
+.simple .hola h2{position:static;width:auto;height:auto;clip-path:none;font-size:clamp(52px,8.6vw,124px);line-height:.92;margin-bottom:20px}
+.va .hola{opacity:0;transform:translateY(-24px)}
+#arriba{all:unset;position:absolute;inset:18px clamp(16px,4vw,64px) auto;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:2;visibility:visible!important;pointer-events:none}
+#arriba strong{font:700 21px/1 "Familjen Grotesk",system-ui,sans-serif;text-shadow:0 1px 10px #000}#arriba nav{display:flex;pointer-events:auto;background:var(--glass);border-radius:14px;padding:4px}#arriba button{font-weight:500}#arriba button:hover{background:#ffffff1c}
+#musica::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid #fff8;margin-right:8px;vertical-align:1px}#musica[aria-pressed=true]::before{background:var(--hot);border-color:var(--hot)}
+#hilo{position:absolute;right:clamp(22px,4vw,64px);top:50%;height:min(46vh,400px);width:44px;transform:translateY(-54%);--p:0%}#hilo::before,#hilo::after{content:"";position:absolute;left:21px;top:0;width:3px;border-radius:2px;height:100%;background:#ffffff3a}#hilo::after{height:var(--p);background:var(--hot);box-shadow:0 0 12px var(--hot)}
+#hilo button{position:absolute;left:0;width:44px;height:44px;min-height:0;margin-top:-22px;padding:0;z-index:1}#hilo button::before{content:"";position:absolute;left:17px;top:17px;width:11px;height:11px;border-radius:50%;background:#e9dccb;transition:transform .2s}#hilo button:hover::before,#hilo .aca::before{transform:scale(1.5);background:var(--hot)}
+#hilo span{position:absolute;right:42px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:15px;opacity:0;transition:opacity .2s;text-shadow:0 1px 8px #000,0 0 3px #000}#hilo:hover span{opacity:.75}#hilo button:hover span,#hilo .aca span,#hilo :focus-visible span{opacity:1}
+.frase{position:absolute;left:clamp(22px,4vw,64px);bottom:44px;margin:0;width:min(760px,calc(100% - 260px));font:700 clamp(27px,3.7vw,52px)/1.06 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;pointer-events:none;text-shadow:0 2px 24px #000,0 0 5px #0008}
+.hola span{white-space:nowrap}
+.tira{position:absolute;left:clamp(22px,4vw,64px);bottom:34px;margin:0;display:flex;align-items:center;gap:14px;font-weight:600;font-size:18px;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 10px #000}
 .tira i{width:74px;height:32px;border-radius:16px;border:2px solid #fff9;position:relative;background:#0004}.tira i::before{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--hot);box-shadow:0 0 16px var(--hot);animation:tira 2.4s cubic-bezier(.6,0,.2,1) infinite}@keyframes tira{0%,12%{transform:none}62%,82%{transform:translateX(42px)}100%{transform:none}}
 .va .tira{opacity:0}
 #directo{position:absolute;right:clamp(16px,3vw,40px);bottom:26px;background:var(--glass)}#directo:hover{background:#3a2719}
-#carga{position:absolute;left:50%;top:22px;transform:translateX(-50%);margin:0;color:var(--soft);font-size:15px;white-space:nowrap;text-shadow:0 1px 8px #000;font-variant-numeric:tabular-nums}#carga.espera{top:auto;bottom:92px;color:var(--ink);font-weight:600;font-size:18px}
+#carga{position:absolute;right:clamp(22px,4vw,64px);top:auto;bottom:88px;pointer-events:none;margin:0;color:var(--soft);font-size:15px;white-space:nowrap;text-shadow:0 1px 8px #000;font-variant-numeric:tabular-nums}#carga.espera{color:var(--ink);font-weight:600;font-size:18px}
 .marca{touch-action:none;position:absolute;left:0;top:0;height:auto;min-height:44px;width:max-content;max-width:min(320px,calc(100vw - 28px));padding:10px 16px;text-align:center;background:#140c08c9;border-radius:12px;line-height:1.3;will-change:transform}
 .marca strong{display:block;font:700 19px/1.15 "Familjen Grotesk",system-ui,sans-serif}.marca span{display:block;color:var(--k);filter:brightness(1.35);font-weight:500;font-size:14px;margin-top:3px}.marca em{display:none;font-style:normal;font-weight:400;margin-top:8px}.marca.abre em{display:block}
-@media(max-width:760px){.hola{bottom:150px}.tira{bottom:88px}#directo{left:22px;right:auto;bottom:24px}}
+@media(max-width:760px){.hola{bottom:146px}.tira{bottom:88px}#directo{left:22px;right:auto;bottom:24px}.frase{bottom:92px;width:calc(100% - 44px)}#arriba{flex-wrap:wrap;gap:10px}#arriba nav{width:100%;justify-content:space-between}#arriba button{padding:0 9px;font-size:14px}#hilo{right:4px;transform:translateY(-60%)}#hilo span{display:none}#carga{right:22px;bottom:auto;top:112px}#carga.espera{bottom:auto;top:112px}}
 @media(prefers-reduced-motion:reduce){.tira i::before{animation:none}#c,#entrada,.hola{transition:none}}
 .hola span{white-space:nowrap}
