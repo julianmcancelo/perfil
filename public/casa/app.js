@@ -148,7 +148,7 @@ async function start() {
     current: () => st.corriente, state: () => ({ ...st }), stats: () => ({ fps, tris: Math.round(tris) }), gpu, leds: LEDS,
     go: k => { location.hash = k; },
   };
-  $('t-luz').onclick = room.light; $('t-musica').onclick = room.music; $('t-puerta').onclick = room.door;
+  $('t-luz').onclick = room.light; $('t-musica').onclick = room.music; $('t-portada').onclick = () => { location.href = document.querySelector('base') ? '/' : '../index.html'; }; $('t-puerta').onclick = room.door;
   $('leds').onclick = e => { const i = [...$('leds').children].indexOf(e.target.closest('button')); if (i >= 0) room.led(i); };
   if (!document.fullscreenEnabled) $('t-full').hidden = true;
   $('t-full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => { $('t-full').hidden = true; });

@@ -1,18 +1,27 @@
 {
   "name": "perfil",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
+    "dev": "next dev",
     "prebuild": "node scripts/generar-imagenes.mjs",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.2.1",
-    "astro": "^4.16.18",
-    "sharp": "^0.33.5"
+    "motion": "15.0.3",
+    "next": "16.5.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "^0.33.5",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.170.0",
+    "typescript": "^5"
   }
 }

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head>
+<base href="/casa/"><meta charset="utf-8"><title>La casa de Julián Cancelo</title>
+<meta name="description" content="Recorré la casa de Julián Cancelo en 3D: la pieza con la PC, el comedor, la cocina y el taller de impresión 3D.">
+<link rel="canonical" href="https://juliancancelo.com.ar/casa"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:image" content="https://juliancancelo.com.ar/og.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" aria-label="Habitación en 3D. Las secciones también se abren desde el menú."></canvas>
+<div id="dots" aria-hidden="true"></div>
+<header><h1>Julián Manuel Cancelo</h1><p>Desarrollador back-end, analista funcional y ciberdefensa</p></header>
+<div id="rooms" role="group" aria-label="Ambientes"></div>
+<div id="tools" role="toolbar" aria-label="Cosas de la habitación">
+<button id="t-luz" type="button" aria-pressed="true">Luz</button>
+<span id="leds" role="group" aria-label="Color de los LED"></span>
+<button id="t-musica" type="button" aria-pressed="false">Música</button>
+<button id="t-puerta" type="button" aria-pressed="true">Puerta</button>
+<button id="t-portada" type="button">Salir</button>
+<button id="t-full" type="button">Pantalla completa</button></div>
+<nav id="nav" aria-label="Secciones"></nav>
+<p id="hint">Arrastrá para mirar alrededor. Tocá las cosas para usarlas.</p>
+<div id="tip" aria-hidden="true" hidden></div><p id="cap" role="status" hidden></p>
+<div id="os" hidden></div>
+<div id="tv" hidden></div>
+<div id="remote" role="group" aria-label="Control remoto" hidden></div>
+<aside id="card" hidden><button class="back" type="button">Volver</button><div></div></aside>
+<button id="back" class="back" type="button" hidden>Volver a la habitación</button>
+<div id="load" role="status"><strong>Julián Manuel Cancelo</strong><span>Entrando a la habitación</span><i><b></b></i></div>
+
+<main id="cv">
+<section data-s="sobremi"><h2>Sobre mí</h2><p>Desarrollador con orientación al back-end, radicado en Lanús, provincia de Buenos Aires. Trabajo principalmente con TypeScript y Node.js, construyo interfaces con Next.js y React, y desarrollo aplicaciones móviles con Flutter y React Native.</p>
+<p>He llevado sistemas propios a producción, entre ellos plataformas de gestión académica, de comercios y de eventos institucionales.</p>
+<p>Curso la carrera de Analista Funcional y complemento mi formación con estudios en ciberdefensa. Me interesa convertir ideas en productos reales y en uso, con especial atención a la calidad del código y a la seguridad.</p></section>
+<section data-s="proyectos"><h2>Proyectos</h2><div id="plist"></div></section>
+<section data-s="experiencia"><h2>Experiencia</h2>
+<div id="elist"></div></section>
+<section data-s="tecnologias"><h2>Tecnologías</h2><div id="tech"></div></section>
+<section data-s="formacion"><h2>Formación</h2>
+<article><h3>Analista Funcional</h3><p class="meta">En curso</p><p>Relevamiento de requerimientos, documentación técnica y análisis de sistemas.</p></article>
+<article><h3>Ciberdefensa</h3><p class="meta">En curso</p><p>Seguridad ofensiva y defensiva, análisis de redes y evaluación de vulnerabilidades.</p></article></section>
+<section data-s="contacto"><h2>Contacto</h2><p>Para consultas profesionales o propuestas de colaboración, la vía más directa es el correo.</p>
+<p><a class="big" href="mailto:jcancelo.dev@gmail.com">jcancelo.dev@gmail.com</a></p>
+<p><a href="https://github.com/julianmcancelo">GitHub</a></p><p><a href="https://www.linkedin.com/in/juliancancelo">LinkedIn</a></p></section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,5 @@
+// node scripts/cv.mjs: imprime out/cv.html en public/julian-cancelo-cv.pdf (necesita playwright instalado).
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join } from 'node:path'; import { createRequire } from 'node:module';
+const { chromium } = createRequire(process.env.PLAYWRIGHT_DESDE ?? import.meta.url)('playwright'), raiz = new URL('../', import.meta.url).pathname, T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
+const s = createServer(async (q, r) => { try { let p = q.url.split('?')[0]; if (!extname(p)) p += '.html'; r.writeHead(200, { 'content-type': T[extname(p)] ?? 'application/octet-stream' }).end(await readFile(join(raiz, 'out', p))); } catch { r.writeHead(404).end(); } }).listen(0);
+const b = await chromium.launch(), p = await b.newPage(); await p.goto(`http://127.0.0.1:${s.address().port}/cv`); await p.evaluate(() => document.fonts.ready); await p.pdf({ path: join(raiz, 'public/julian-cancelo-cv.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true }); await b.close(); s.close();
