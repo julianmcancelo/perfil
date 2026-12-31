@@ -1,14 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { esNoche, poner, usar } from '@/lib/estado';
-import { suena } from '@/lib/sonido';
+import { ACTOS, CV, proyecto } from '@/lib/datos';
 export default function Barra() {
-  const sonido = usar(e => e.sonido), noche = usar(e => esNoche(e.hora)), entrando = usar(e => e.entrando), cerca = usar(e => e.vista === 'portero'), [bajo, setBajo] = useState(false);
-  useEffect(() => { document.documentElement.classList.toggle('noche', noche); }, [noche]);
-  useEffect(() => { const f = () => setBajo(scrollY > innerHeight * .7); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
-  return <header className="barra" data-bajo={bajo || cerca} data-va={entrando}>
-    <a className="nombre" href="#frente">Julián Cancelo</a>
-    <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#recorrido">Recorrido</a><a href="#tecnologias">Tecnologías</a><a href="#contacto">Contacto</a></nav>
-    <button type="button" className="son" aria-pressed={sonido} onClick={() => { poner({ sonido: !sonido }); if (!sonido) suena.clic(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" />{sonido ? <path className="l" d="M15 9c1.700 1.700 1.700 4.300 0 6M17.600 6.500c3 3 3 8 0 11" /> : <path className="l" d="m15.500 9.500 5 5m0-5-5 5" />}</svg><span>Sonido</span></button>
-  </header>;
+  const [e, setE] = useState({ tono: 'oscuro', acto: '' });
+  useEffect(() => {
+    const f = () => { const en = (y: number) => [...document.querySelectorAll<HTMLElement>('[data-tono]')].find(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }), a = en(innerHeight * .5), s = document.querySelector('.solido')!.getBoundingClientRect(), tapa = s.top <= 0 && s.bottom >= innerHeight; document.body.dataset.tapado = tapa ? '1' : '0'; const b = document.documentElement.dataset.gl && !(s.top <= 36 && s.bottom > 36) ? (a?.classList.contains('solido') ? en(36) : a) : en(36); setE(x => { const n = { tono: b?.dataset.tono ?? 'oscuro', acto: a?.classList.contains('acto') ? a.id : '' }; return n.tono === x.tono && n.acto === x.acto ? x : n; }); };
+    f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); return () => { removeEventListener('scroll', f); removeEventListener('resize', f); };
+  }, []);
+  const enCaso = ACTOS.some(([k]) => k === e.acto);
+  return <header className="barra" data-tono={e.tono}><a className="yo" href="#inicio" data-ve={e.acto !== 'inicio' && e.acto !== ''  || e.acto === ''}>Julián Cancelo</a><nav aria-label="Secciones"><a href="#todos">Proyectos</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a><a className="cv" href={CV} download>CV</a></nav>
+    <nav className="indice" aria-label="Proyectos destacados" data-ve={enCaso}>{ACTOS.map(([k]) => <a key={k} href={`#${k}`} aria-current={e.acto === k ? 'true' : undefined}><span>{proyecto(k).n.split(':')[0]}</span><i /></a>)}</nav></header>;
 }

@@ -1,11 +1,12 @@
 # juliancancelo.com.ar
 
-Portada en Next.js 16, React 19, React Three Fiber y Motion. Se exporta como sitio estático.
+Portfolio en Next.js 16, React 19, Three.js y Motion. Se exporta como sitio estático.
 
-- `app/` y `components/`: la portada. `Escena.tsx` es el frente en 3D (puerta, persiana, portero, sol y sombras).
-- `lib/estado.ts`: hora, vista, timbre y filtro, compartidos entre la escena y la página.
+- `components/Bloques.tsx`: el lienzo 3D. Los mismos bloques arman una forma por sección mientras se baja.
+- `lib/formas.ts`: dónde va cada bloque en cada forma. Para sumar una, agregarla acá y en `ACTOS` (`lib/datos.ts`).
+- `public/casa/datos.js`: proyectos, trayectoria y tecnologías. Lo usan la portada, el CV y la casa.
+- `app/cv/`: el CV en una hoja A4. Después de cambiar datos: `npm run build && node scripts/cv.mjs` regenera el PDF (necesita Playwright).
 - `public/casa/`: la casa 3D completa, sin compilar. Se abre en `/casa`.
-- `public/casa/datos.js`: proyectos, recorrido y tecnologías. Lo usan la portada y la casa.
 - `public/pipo/`: fuente de www.pipo.com.ar. No se publica con este sitio.
 
 `npm run dev` para trabajar, `npm run build` para generar `out/`.

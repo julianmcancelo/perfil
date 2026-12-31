@@ -1,0 +1,17 @@
+'use client';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { filtros, proyectos, tecnologias, usa } from '@/lib/datos';
+const suave = { type: 'spring', stiffness: 260, damping: 32 } as const;
+export default function Proyectos() {
+  const [f, setF] = useState(''), [ab, setAb] = useState(''), [ve, setVe] = useState(''), foto = useRef<HTMLDivElement>(null), van = proyectos.filter(p => !f || usa(p, f));
+  const elige = (t: string) => { setF(t === f ? '' : t); setAb(''); }, mueve = (e: React.PointerEvent) => { if (e.pointerType === 'mouse' && foto.current) foto.current.style.translate = `${e.clientX}px ${e.clientY}px`; };
+  return <MotionConfig reducedMotion="user"><section id="todos" className="ancho todos"><div className="cabeza"><h2>Todos los proyectos</h2><p aria-live="polite">{f ? `${van.length} de ${proyectos.length} usan ${f}` : `${proyectos.length} proyectos, de sistemas públicos a impresión 3D`}</p></div>
+    <div className="filtros" role="group" aria-label="Filtrar por tecnología"><button type="button" aria-pressed={!f} onClick={() => elige('')}>Todos</button>{filtros.map(([t, n]) => <button type="button" key={t} aria-pressed={f === t} onClick={() => elige(t)}>{t}<small>{n}</small></button>)}</div>
+    <ul className="tabla" onPointerMove={mueve} onPointerLeave={() => setVe('')}><AnimatePresence initial={false} mode="popLayout">{van.map(p => { const a = ab === p.k; return <motion.li layout="position" key={p.k} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={suave} data-abierto={a} style={{ '--c': p.c } as React.CSSProperties}>
+      <h3><button type="button" id={`b-${p.k}`} aria-expanded={a} aria-controls={`d-${p.k}`} onClick={() => { setAb(a ? '' : p.k); setVe(''); }} onPointerEnter={e => { if (e.pointerType === 'mouse' && !a) setVe(p.k); }}><span className="n">{p.n}</span><span className="s">{p.s}</span><span className="t">{p.t}</span><span className="mas" aria-hidden="true" /></button></h3>
+      <AnimatePresence initial={false}>{a && <motion.div id={`d-${p.k}`} role="region" aria-labelledby={`b-${p.k}`} className="detalle" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={suave}><div className="dentro"><img src={`./casa/tapas/${p.k}.jpg`} alt="" width={960} height={540} /><div><p className="que">{p.d}</p><ul>{p.p.map(x => <li key={x}>{x}</li>)}</ul><p className="menor">{p.t}</p>{p.l.length > 0 && <p className="fila">{p.l.map(([x, u], i) => <a className={i ? 'enlace' : 'boton lleno'} key={u} href={u} target="_blank" rel="noopener">{x}</a>)}</p>}</div></div></motion.div>}</AnimatePresence></motion.li>; })}</AnimatePresence></ul>
+    <div ref={foto} className="foto" aria-hidden="true" data-ve={!!ve}>{proyectos.map(p => <img key={p.k} src={`./casa/tapas/${p.k}.jpg`} alt="" loading="lazy" data-ve={ve === p.k} width={960} height={540} />)}</div>
+    <div className="tecno"><h2>Con qué trabajo</h2><dl>{tecnologias.map(([g, ts]) => <div key={g}><dt>{g}</dt><dd>{ts.split(', ').map(t => { const hay = proyectos.some(p => usa(p, t)); return hay ? <button type="button" key={t} aria-label={`Ver proyectos con ${t}`} onClick={() => { setF(t); setAb(''); document.getElementById('todos')!.scrollIntoView(); }}>{t}</button> : <span key={t}>{t}</span>; })}</dd></div>)}</dl></div>
+  </section></MotionConfig>;
+}
